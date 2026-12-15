@@ -89,11 +89,13 @@ app.get('/auth/steam', (req, res) => {
   const q = new URLSearchParams({
     'openid.ns': 'http://specs.openid.net/auth/2.0',
     'openid.mode': 'checkid_setup',
-    'openid.return_to': o + '/auth/steam/return' + (req.query.popup === '1' ? '?popup=1' : ''),
+    'openid.return_to': o + '/auth/steam/return',
     'openid.realm': o,
     'openid.identity': id,
     'openid.claimed_id': id
   });
+  if (req.query.popup === '1') res.cookie('dc_popup', '1', { httpOnly: true, sameSite: 'lax', secure: req.secure, maxAge: 10 * 60 * 1000, path: '/' });
+  else res.clearCookie('dc_popup', { path: '/' });
   res.redirect('https://steamcommunity.com/openid/login?' + q);
 });
 
@@ -102,8 +104,9 @@ app.get('/auth/steam/return', async (req, res) => {
     if (!pool) return res.status(503).send('Database is not configured');
     const q = req.query;
     if (q['openid.mode'] !== 'id_res') return res.redirect('/');
-    const popup = q.popup === '1';
-    if (q['openid.return_to'] !== origin(req) + '/auth/steam/return' + (popup ? '?popup=1' : '')) return res.status(400).send('Bad return_to');
+    const popup = getCookie(req, 'dc_popup') === '1';
+    res.clearCookie('dc_popup', { path: '/' });
+    if (q['openid.return_to'] !== origin(req) + '/auth/steam/return') return res.status(400).send('Bad return_to');
     const m = String(q['openid.claimed_id'] || '').match(/^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/);
     if (!m) return res.status(400).send('Bad claimed_id');
 
