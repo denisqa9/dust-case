@@ -95,10 +95,9 @@
 
   .sub {
     height: 48px; display: grid; grid-template-columns: 284px 1fr 284px; align-items: center;
-    overflow: hidden; transition: height .35s ease, opacity .3s ease;
+    overflow: hidden;
   }
-  .header.nosub .sub { height: 0; opacity: 0; pointer-events: none; }
-  .top { transition: border-color .35s ease; }
+  .header.nosub .sub { display: none; }
   .header.nosub .top { border-bottom-color: transparent; }
   .online {
     height: 100%; display: flex; align-items: center; gap: 36px; padding: 0 24px;
