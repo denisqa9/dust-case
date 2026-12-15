@@ -129,7 +129,8 @@
   .ld-logo .layer { display: inline-flex; align-items: center; }
   .ld-logo .base { color: rgba(255,255,255,.16); }
   .ld-logo .base img { opacity: .16; }
-  .ld-logo .fill { position: absolute; left: 0; top: 0; color: #fff; clip-path: inset(calc(100% - var(--p, 0%)) 0 0 0); filter: drop-shadow(0 0 14px rgba(255,255,255,.35)); }
+  .ld-logo .fillwrap { position: absolute; left: 0; top: 0; filter: drop-shadow(0 0 12px rgba(255,255,255,.3)); }
+  .ld-logo .fill { color: #fff; clip-path: inset(calc(100% - var(--p, 0%)) 0 0 0); }
   .ld-logo img { display: inline-block; height: 1.3em; width: auto; vertical-align: -0.28em; margin: 0 4px 0 .02em; }
   @media (max-width: 600px) { .ld-logo { font-size: 44px; } }
 
@@ -167,7 +168,7 @@
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></div></div>
+<div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="fillwrap"><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></span></div></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
   <div class="top">
