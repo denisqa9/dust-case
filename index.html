@@ -57,9 +57,18 @@
   .login-wrap { display: flex; justify-content: flex-end; }
   .login {
     display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(31,143,95,.35); border: 1px solid #2fbf85; color: #3fe0a0;
-    font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .3px;
-    padding: 0 22px; height: 44px; cursor: pointer; border-radius: 2px;
+    background: linear-gradient(180deg, #1d5c43 0%, #134531 100%);
+    border: 1px solid #2f9a6c; color: #5be3a8;
+    box-shadow: inset 0 0 14px rgba(63,224,160,.18);
+    font-family: "Inter", Arial, sans-serif; font-weight: 700; font-size: 14px;
+    text-transform: uppercase; letter-spacing: .2px;
+    padding: 0 22px; height: 44px; cursor: pointer; border-radius: 3px;
+    transition: background .2s, box-shadow .2s, border-color .2s, color .2s;
+  }
+  .login:hover {
+    background: linear-gradient(180deg, #2a7f5d 0%, #1b6347 100%);
+    border-color: #4fd6a0; color: #8ff5c8;
+    box-shadow: inset 0 0 22px rgba(63,224,160,.6);
   }
   .login svg { width: 22px; height: 22px; }
 
@@ -111,7 +120,7 @@
     </nav>
     <div class="login-wrap">
       <button class="login">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3fe0a0"/><circle cx="14.5" cy="9.5" r="3" fill="#0f5a3d"/><circle cx="8.5" cy="15.5" r="2.2" fill="#0f5a3d"/><path d="M9 14l5-3" stroke="#0f5a3d" stroke-width="1.6"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#5be3a8"/><circle cx="14.5" cy="9.5" r="3" fill="#0f5a3d"/><circle cx="8.5" cy="15.5" r="2.2" fill="#0f5a3d"/><path d="M9 14l5-3" stroke="#0f5a3d" stroke-width="1.6"/></svg>
         Войти через Steam
       </button>
     </div>
