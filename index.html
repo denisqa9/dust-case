@@ -354,7 +354,10 @@
         'openid.identity': id,
         'openid.claimed_id': id
       });
-      var win = window.open(url, 'steamLogin');
+      var w = 700, h = 800;
+      var left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      var win = window.open(url, 'steamLogin', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
       if (!win) { location.href = '/auth/steam'; return; }
       var tries = 0, timer = setInterval(function () {
         tries++; loadUser();
