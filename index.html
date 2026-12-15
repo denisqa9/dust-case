@@ -97,7 +97,11 @@
 
   .sub {
     height: 48px; display: grid; grid-template-columns: 284px 1fr 284px; align-items: center;
+    overflow: hidden; transition: height .35s ease, opacity .3s ease;
   }
+  .header.nosub .sub { height: 0; opacity: 0; pointer-events: none; }
+  .top { transition: border-color .35s ease; }
+  .header.nosub .top { border-bottom-color: transparent; }
   .online {
     height: 100%; display: flex; align-items: center; gap: 36px; padding: 0 24px;
     border-right: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.12);
@@ -233,7 +237,7 @@
     document.querySelectorAll('.chip').forEach(function (a) {
       a.classList.toggle('active', a.dataset.page === path);
     });
-    document.querySelector('.filters').hidden = section !== 'cases';
+    document.querySelector('.header').classList.toggle('nosub', section !== 'cases');
     document.title = 'DUST CASE';
   }
 
