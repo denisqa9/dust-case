@@ -57,10 +57,14 @@
   }
   .nav a { isolation: isolate; }
   .nav a.active { color: var(--accent); }
-  .nav a.active::after {
-    content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -22px; bottom: -22px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='white'%3E%3Crect x='1' y='1' width='17' height='17' fill-opacity='0.05'/%3E%3Crect x='19' y='1' width='17' height='17' fill-opacity='0.13'/%3E%3Crect x='37' y='1' width='17' height='17' fill-opacity='0.06'/%3E%3Crect x='55' y='1' width='17' height='17' fill-opacity='0.1'/%3E%3Crect x='1' y='19' width='17' height='17' fill-opacity='0.11'/%3E%3Crect x='19' y='19' width='17' height='17' fill-opacity='0.04'/%3E%3Crect x='37' y='19' width='17' height='17' fill-opacity='0.12'/%3E%3Crect x='55' y='19' width='17' height='17' fill-opacity='0.05'/%3E%3Crect x='1' y='37' width='17' height='17' fill-opacity='0.05'/%3E%3Crect x='19' y='37' width='17' height='17' fill-opacity='0.1'/%3E%3Crect x='37' y='37' width='17' height='17' fill-opacity='0.04'/%3E%3Crect x='55' y='37' width='17' height='17' fill-opacity='0.12'/%3E%3Crect x='1' y='55' width='17' height='17' fill-opacity='0.12'/%3E%3Crect x='19' y='55' width='17' height='17' fill-opacity='0.05'/%3E%3Crect x='37' y='55' width='17' height='17' fill-opacity='0.09'/%3E%3Crect x='55' y='55' width='17' height='17' fill-opacity='0.04'/%3E%3C/g%3E%3C/svg%3E") center / 72px 72px repeat-x;
+  .sq {
+    position: absolute; z-index: -1; left: -18px; top: -22px; height: 72px;
+    display: grid; grid-auto-rows: 18px; overflow: hidden; pointer-events: none;
   }
+  .sq i { display: block; margin: 0 1px 1px 0; background: rgb(110,190,205); opacity: 0; }
+  .nav a { transition: color .3s; }
+  .page.active { animation: pagein .35s ease-out; }
+  @keyframes pagein { from { opacity: 0; } to { opacity: 1; } }
 
   .login-wrap { display: flex; justify-content: flex-end; }
   .login {
@@ -158,6 +162,57 @@
   <section class="page" id="page-rewards"><h1>Награды</h1></section>
 </main>
 <script>
+
+  /* Pixel squares behind the active nav tab */
+  var CELL = 18, ROWS = 4, TEAL = 'rgb(110,190,205)', MINT = '#5ff0b8';
+  function buildGrid(a) {
+    var old = a.querySelector('.sq'); if (old) old.remove();
+    var w = a.offsetWidth + 36, cols = Math.ceil(w / CELL);
+    var box = document.createElement('div'); box.className = 'sq';
+    box.style.width = cols * CELL + 'px';
+    box.style.gridTemplateColumns = 'repeat(' + cols + ',' + CELL + 'px)';
+    var cells = [], active = a.classList.contains('active');
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < cols; c++) {
+      var el = document.createElement('i');
+      el.base = Math.random() < .3 ? 0 : .06 + Math.random() * .24;
+      el.col = c;
+      el.style.opacity = active ? el.base : 0;
+      box.appendChild(el); cells.push(el);
+    }
+    a.appendChild(box); a._cells = cells;
+  }
+  function burst(a) {
+    var cols = Math.ceil((a.offsetWidth + 36) / CELL), colDelay = [];
+    for (var i = 0; i < cols; i++) colDelay.push(Math.random() * 200);
+    (a._cells || []).forEach(function (c) {
+      var bright = Math.random() < .55, delay = colDelay[c.col] + Math.random() * 90;
+      var frames = bright
+        ? [{ opacity: 0, backgroundColor: MINT }, { opacity: .85, backgroundColor: MINT, offset: .15 }, { opacity: c.base, backgroundColor: TEAL }]
+        : [{ opacity: 0, backgroundColor: TEAL }, { opacity: c.base, backgroundColor: TEAL }];
+      var an = c.animate(frames, { duration: bright ? 560 : 300, delay: delay, fill: 'both', easing: 'ease-out' });
+      an.onfinish = function () { c.style.opacity = c.base; c.style.backgroundColor = ''; an.cancel(); };
+    });
+  }
+  function fadeOut(a) {
+    (a._cells || []).forEach(function (c) {
+      var from = parseFloat(getComputedStyle(c).opacity) || 0;
+      var an = c.animate([{ opacity: from }, { opacity: 0 }], { duration: 350, delay: Math.random() * 200, fill: 'both', easing: 'ease-in' });
+      an.onfinish = function () { c.style.opacity = 0; an.cancel(); };
+    });
+  }
+  setInterval(function () {
+    var a = document.querySelector('.nav a.active'); if (!a || !a._cells) return;
+    for (var k = 0; k < 3; k++) {
+      var c = a._cells[Math.floor(Math.random() * a._cells.length)];
+      var hi = Math.min(.4, c.base + .14);
+      c.animate([{ opacity: c.base }, { opacity: hi }, { opacity: c.base }], { duration: 700 });
+    }
+  }, 450);
+  var navLinks = document.querySelectorAll('.nav a');
+  navLinks.forEach(buildGrid);
+  function rebuildGrids() { navLinks.forEach(buildGrid); }
+  window.addEventListener('resize', rebuildGrids);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuildGrids);
   function route() {
     var path = location.hash.replace(/^#\//, '') || 'cases';
     if (!document.getElementById('page-' + path.replace('/', '-'))) path = 'cases';
@@ -166,7 +221,9 @@
       el.classList.toggle('active', el.id === 'page-' + path.replace('/', '-'));
     });
     document.querySelectorAll('.nav a').forEach(function (a) {
-      a.classList.toggle('active', a.dataset.page === section);
+      var was = a.classList.contains('active'), now = a.dataset.page === section;
+      a.classList.toggle('active', now);
+      if (a._cells) { if (now && !was) burst(a); else if (!now && was) fadeOut(a); }
     });
     document.querySelectorAll('.chip').forEach(function (a) {
       a.classList.toggle('active', a.dataset.page === path);
