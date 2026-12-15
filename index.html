@@ -174,7 +174,7 @@
     var cells = [], active = a.classList.contains('active');
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < cols; c++) {
       var el = document.createElement('i');
-      el.base = Math.random() < .3 ? 0 : .06 + Math.random() * .24;
+      el.base = Math.random() < .3 ? 0 : .03 + Math.random() * .12;
       el.col = c;
       el.style.opacity = active ? el.base : 0;
       box.appendChild(el); cells.push(el);
@@ -187,7 +187,7 @@
     (a._cells || []).forEach(function (c) {
       var bright = Math.random() < .55, delay = colDelay[c.col] + Math.random() * 90;
       var frames = bright
-        ? [{ opacity: 0, backgroundColor: MINT }, { opacity: .85, backgroundColor: MINT, offset: .15 }, { opacity: c.base, backgroundColor: TEAL }]
+        ? [{ opacity: 0, backgroundColor: MINT }, { opacity: .42, backgroundColor: MINT, offset: .15 }, { opacity: c.base, backgroundColor: TEAL }]
         : [{ opacity: 0, backgroundColor: TEAL }, { opacity: c.base, backgroundColor: TEAL }];
       var an = c.animate(frames, { duration: bright ? 560 : 300, delay: delay, fill: 'both', easing: 'ease-out' });
       an.onfinish = function () { c.style.opacity = c.base; c.style.backgroundColor = ''; an.cancel(); };
@@ -204,7 +204,7 @@
     var a = document.querySelector('.nav a.active'); if (!a || !a._cells) return;
     for (var k = 0; k < 3; k++) {
       var c = a._cells[Math.floor(Math.random() * a._cells.length)];
-      var hi = Math.min(.4, c.base + .14);
+      var hi = Math.min(.2, c.base + .07);
       c.animate([{ opacity: c.base }, { opacity: hi }, { opacity: c.base }], { duration: 700 });
     }
   }, 450);
