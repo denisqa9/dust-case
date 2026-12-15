@@ -19,6 +19,7 @@
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", Arial, sans-serif; }
 
   .header {
+    position: relative; overflow: hidden;
     zoom: 0.7;
     background:
       linear-gradient(180deg, rgba(60,62,90,.55), rgba(40,40,60,.55)),
@@ -26,6 +27,8 @@
     border-bottom: 1px solid rgba(255,255,255,.08);
   }
 
+  .topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .22; }
+  .top, .sub { position: relative; z-index: 1; }
   .top {
     height: 72px;
     display: grid;
@@ -52,7 +55,12 @@
     content: ""; position: absolute; left: 0; top: 50%; height: 28px; width: 1px;
     background: rgba(255,255,255,.3); transform: translateY(-50%);
   }
+  .nav a { isolation: isolate; }
   .nav a.active { color: var(--accent); }
+  .nav a.active::after {
+    content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -22px; bottom: -22px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='white'%3E%3Crect x='1' y='1' width='22' height='22' fill-opacity='.05'/%3E%3Crect x='25' y='1' width='22' height='22' fill-opacity='.13'/%3E%3Crect x='49' y='1' width='22' height='22' fill-opacity='.06'/%3E%3Crect x='1' y='25' width='22' height='22' fill-opacity='.11'/%3E%3Crect x='25' y='25' width='22' height='22' fill-opacity='.04'/%3E%3Crect x='49' y='25' width='22' height='22' fill-opacity='.12'/%3E%3Crect x='1' y='49' width='22' height='22' fill-opacity='.05'/%3E%3Crect x='25' y='49' width='22' height='22' fill-opacity='.1'/%3E%3Crect x='49' y='49' width='22' height='22' fill-opacity='.05'/%3E%3C/g%3E%3C/svg%3E") center / 72px 72px repeat-x;
+  }
 
   .login-wrap { display: flex; justify-content: flex-end; }
   .login {
@@ -104,6 +112,14 @@
 </head>
 <body>
 <header class="header">
+  <svg class="topo" aria-hidden="true" preserveAspectRatio="none">
+    <filter id="contours" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.012" numOctaves="3" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0"/></feComponentTransfer>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#contours)"/>
+  </svg>
   <div class="top">
     <a class="logo" href="#/cases">
       <svg viewBox="0 0 42 36" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
