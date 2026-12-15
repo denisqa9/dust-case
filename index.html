@@ -84,7 +84,7 @@
     box-shadow: inset 0 0 14px rgba(63,224,160,.18);
     font-family: "Inter", Arial, sans-serif; font-weight: 700; font-size: 14px;
     text-transform: uppercase; letter-spacing: .2px;
-    padding: 0 22px; height: 44px; cursor: pointer; border-radius: 3px;
+    padding: 0 22px; height: 44px; cursor: pointer; border-radius: 3px; text-decoration: none;
     transition: background .2s, box-shadow .2s, border-color .2s, color .2s;
   }
   .login:hover {
@@ -93,6 +93,27 @@
     box-shadow: inset 0 0 22px rgba(63,224,160,.6);
   }
   .login svg { width: 22px; height: 22px; }
+
+
+  /* logged-in panel */
+  .userbox { display: flex; align-items: center; gap: 0; height: 44px; }
+  .bal { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px; background: rgba(0,0,0,.28); font-weight: 600; font-size: 20px; }
+  .bal svg { width: 24px; height: 24px; }
+  .bal.coins { color: #5db4e8; }
+  .bal.keys { color: #3fe0a0; }
+  .bal.coins + .bal.keys { padding-left: 4px; }
+  .plus { width: 44px; height: 100%; border: 1px solid #2fbf85; background: linear-gradient(180deg, #236a4d, #185238); color: #66eab0; font-size: 26px; font-weight: 700; line-height: 1; cursor: pointer; border-radius: 0; margin-left: 0; transition: box-shadow .2s, background .2s; }
+  .plus:hover { box-shadow: inset 0 0 18px rgba(63,224,160,.55); background: linear-gradient(180deg, #2a7f5d, #1b6347); }
+  .bell { width: 48px; height: 100%; background: none; border: 0; cursor: pointer; display: grid; place-items: center; }
+  .bell svg { width: 24px; height: 24px; fill: #fff; }
+  .ava-wrap { position: relative; height: 100%; }
+  .ava { width: 44px; height: 44px; padding: 0; border: 2px solid #a5e22a; background: #d63aa0; cursor: pointer; overflow: hidden; display: block; }
+  .ava img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .menu { position: absolute; right: 0; top: 52px; min-width: 190px; background: rgba(20,22,32,.92); border: 1px solid rgba(255,255,255,.12); padding: 10px; display: none; z-index: 10; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .menu.open { display: block; }
+  .menu .nick { font-weight: 700; font-size: 15px; margin-bottom: 8px; word-break: break-word; }
+  .menu button { width: 100%; padding: 8px; background: rgba(255,255,255,.08); border: 0; color: #fff; font: 600 14px Inter, Arial, sans-serif; cursor: pointer; text-align: left; }
+  .menu button:hover { background: rgba(255,255,255,.16); }
 
   .sub {
     height: 48px; display: grid; grid-template-columns: 284px 1fr 284px; align-items: center;
@@ -141,10 +162,10 @@
       <a href="#/rewards" data-page="rewards">Награды</a>
     </nav>
     <div class="login-wrap">
-      <button class="login">
+      <a class="login" id="loginBtn" href="/auth/steam">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
         Войти через Steam
-      </button>
+      </a>
     </div>
   </div>
   <div class="sub">
@@ -278,6 +299,41 @@
     }
     draw();
     window.addEventListener('resize', draw);
+  })();
+
+  /* auth state */
+  (function () {
+    var wrap = document.querySelector('.login-wrap');
+    var loginBtn = document.getElementById('loginBtn');
+    var GUN = '<svg viewBox="0 0 24 24" fill="#5db4e8"><path d="M2 7h15l1.5 1.5H22v4h-3.2l-.8 5.5h-3.5l.6-4H9.3L8 17.2H4.6L5.7 12.5H2z"/></svg>';
+    var CUBE = '<svg viewBox="0 0 24 24" fill="#3fe0a0"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M12 11.5V22M12 11.5L3.7 7M12 11.5l8.3-4.5" stroke="#0f5a3d" stroke-width="1.3" fill="none"/></svg>';
+    var BELL = '<svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6.5V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v4.5L3 17.5V19h18v-1.5z"/></svg>';
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function render(u) {
+      var box = document.createElement('div'); box.className = 'userbox';
+      box.innerHTML =
+        '<span class="bal coins">' + GUN + '<span class="v1"></span></span>' +
+        '<span class="bal keys">' + CUBE + '<span class="v2"></span></span>' +
+        '<button class="plus" type="button" title="Пополнить">+</button>' +
+        '<button class="bell" type="button" title="Уведомления">' + BELL + '</button>' +
+        '<div class="ava-wrap"><button class="ava" type="button"><img alt=""></button>' +
+        '<div class="menu"><div class="nick"></div><button type="button" class="logout">Выйти</button></div></div>';
+      box.querySelector('.v1').textContent = fmt(u.coins);
+      box.querySelector('.v2').textContent = fmt(u.keys);
+      box.querySelector('.nick').textContent = u.name;
+      var img = box.querySelector('.ava img');
+      if (/^https:\/\//.test(u.avatar)) img.src = u.avatar; else img.remove();
+      var menu = box.querySelector('.menu');
+      box.querySelector('.ava').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
+      document.addEventListener('click', function () { menu.classList.remove('open'); });
+      box.querySelector('.logout').addEventListener('click', function () {
+        fetch('/auth/logout', { method: 'POST' }).then(function () { location.reload(); });
+      });
+      loginBtn.replaceWith(box);
+    }
+    fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.user) render(d.user); })
+      .catch(function () {});
   })();
   window.addEventListener('hashchange', route);
   route();
