@@ -345,14 +345,24 @@
     loadUser();
     loginBtn.addEventListener('click', function (e) {
       e.preventDefault();
+      var o = location.origin, id = 'http://specs.openid.net/auth/2.0/identifier_select';
+      var url = 'https://steamcommunity.com/openid/login?' + new URLSearchParams({
+        'openid.ns': 'http://specs.openid.net/auth/2.0',
+        'openid.mode': 'checkid_setup',
+        'openid.return_to': o + '/auth/steam/return',
+        'openid.realm': o,
+        'openid.identity': id,
+        'openid.claimed_id': id
+      });
       var w = 700, h = 800;
       var left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
       var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
-      var win = window.open('/auth/steam?popup=1', 'steamLogin', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
+      var win = window.open(url, 'steamLogin', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
       if (!win) { location.href = '/auth/steam'; return; }
-      var timer = setInterval(function () {
-        if (win.closed) { clearInterval(timer); loadUser(); }
-      }, 500);
+      var tries = 0, timer = setInterval(function () {
+        tries++; loadUser();
+        if (rendered || tries > 120) clearInterval(timer);
+      }, 1500);
     });
     window.addEventListener('message', function (e) {
       if (e.origin === location.origin && e.data && e.data.type === 'steam-login') loadUser();

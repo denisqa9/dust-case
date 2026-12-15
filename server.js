@@ -94,8 +94,6 @@ app.get('/auth/steam', (req, res) => {
     'openid.identity': id,
     'openid.claimed_id': id
   });
-  if (req.query.popup === '1') res.cookie('dc_popup', '1', { httpOnly: true, sameSite: 'lax', secure: req.secure, maxAge: 10 * 60 * 1000, path: '/' });
-  else res.clearCookie('dc_popup', { path: '/' });
   res.redirect('https://steamcommunity.com/openid/login?' + q);
 });
 
@@ -104,8 +102,6 @@ app.get('/auth/steam/return', async (req, res) => {
     if (!pool) return res.status(503).send('Database is not configured');
     const q = req.query;
     if (q['openid.mode'] !== 'id_res') return res.redirect('/');
-    const popup = getCookie(req, 'dc_popup') === '1';
-    res.clearCookie('dc_popup', { path: '/' });
     if (q['openid.return_to'] !== origin(req) + '/auth/steam/return') return res.status(400).send('Bad return_to');
     const m = String(q['openid.claimed_id'] || '').match(/^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/);
     if (!m) return res.status(400).send('Bad claimed_id');
@@ -127,14 +123,14 @@ app.get('/auth/steam/return', async (req, res) => {
       [steamId, p.name, p.avatar]
     );
     setSession(req, res, steamId);
-    if (popup) {
-      const target = JSON.stringify(origin(req));
-      return res.type('html').send('<!DOCTYPE html><meta charset="utf-8"><title>DUST CASE</title>' +
-        '<body style="background:#0d0d0f;color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;height:100vh;margin:0">' +
-        '<p>Вход выполнен. Это окно закроется автоматически.</p>' +
-        '<script>try{window.opener&&window.opener.postMessage({type:"steam-login"},' + target + ')}catch(e){}window.close();setTimeout(function(){location.href="/"},1500)</script>');
-    }
-    res.redirect('/');
+    const target = JSON.stringify(origin(req));
+    return res.type('html').send('<!DOCTYPE html><meta charset="utf-8"><title>DUST CASE</title>' +
+      '<body style="background:#0d0d0f;color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;height:100vh;margin:0">' +
+      '<p>Вход выполнен…</p>' +
+      '<script>(function(){if(window.name!=="steamLogin"){location.replace("/");return}' +
+      'try{window.opener&&window.opener.postMessage({type:"steam-login"},' + target + ')}catch(e){}' +
+      'window.close();setTimeout(function(){location.replace("/")},1500)})()</script>');
+
   } catch (e) {
     console.error('steam return error:', e);
     res.status(500).send('Login error');
