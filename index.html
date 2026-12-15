@@ -119,23 +119,6 @@
   .menu button { width: 100%; padding: 8px; background: rgba(255,255,255,.08); border: 0; color: #fff; font: 600 14px Inter, Arial, sans-serif; cursor: pointer; text-align: left; }
   .menu button:hover { background: rgba(255,255,255,.16); }
 
-  /* cases catalogue */
-  #page-cases { padding: 36px 24px 80px; }
-  .cases-wrap { max-width: 1380px; margin: 0 auto; }
-  .cases-wrap h2 { margin: 0 0 22px; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 30px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.55); }
-  .cases-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 44px; }
-  .case-card { display: block; text-decoration: none; color: #fff; background: #3b3f5c; transition: transform .18s ease, box-shadow .18s ease; cursor: pointer; }
-  .case-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
-  .case-img { height: 185px; background: linear-gradient(180deg, #858585 0%, #55555a 100%); display: grid; place-items: center; overflow: hidden; }
-  .case-img svg { width: 100%; height: 100%; display: block; }
-  .case-info { padding: 15px 16px 17px; background: linear-gradient(180deg, #41455f, #373a55); }
-  .case-name { font-weight: 700; font-size: 16px; margin-bottom: 9px; letter-spacing: .1px; }
-  .case-price { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 16px; }
-  .case-price svg { width: 17px; height: 17px; }
-  @media (max-width: 1200px) { .cases-grid { grid-template-columns: repeat(4, 1fr); } }
-  @media (max-width: 900px) { .cases-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 620px) { .cases-grid { grid-template-columns: repeat(2, 1fr); } .case-img { height: 140px; } }
-
   .sub {
     height: 48px; display: grid; grid-template-columns: 284px 1fr 284px; align-items: center;
     overflow: hidden;
@@ -201,7 +184,7 @@
 </header>
 <main>
   <section class="page" id="page-inventory"><h1>Инвентарь</h1></section>
-  <section class="page" id="page-cases"><div id="casesRoot"></div></section>
+  <section class="page" id="page-cases"></section>
   <section class="page" id="page-cases-author"><h1>Авторские кейсы</h1></section>
   <section class="page" id="page-upgrades"><h1>Апгрейды</h1></section>
   <section class="page" id="page-rewards"><h1>Награды</h1></section>
@@ -322,82 +305,6 @@
     window.addEventListener('resize', draw);
   })();
 
-
-  /* cases catalogue */
-  (function () {
-    var SECTIONS = [
-      { title: 'Классические кейсы', items: [
-        ['CS:GO Weapon Case', 29, '#4f5a63', '#e0a93a'],
-        ['CS:GO Weapon Case 2', 29, '#5b6b4a', '#d9c36a'],
-        ['CS:GO Weapon Case 3', 29, '#6a5a4a', '#e8d39a'],
-        ['eSports 2013 Case', 49, '#3c5a8c', '#f0f0f0'],
-        ['Winter Offensive Case', 99, '#2f6f8f', '#bfe8ff'],
-        ['Operation Bravo Case', 149, '#8a2f2f', '#f2c14e'],
-        ['Operation Breakout Case', 199, '#55606a', '#ff8a3c'],
-        ['Operation Phoenix Case', 199, '#9a3a2a', '#ffb347'],
-        ['Operation Vanguard Case', 199, '#3f6a4a', '#d8e86a'],
-        ['Operation Wildfire Case', 249, '#b5532a', '#ffd166']
-      ]},
-      { title: 'Кейсы Chroma и Spectrum', items: [
-        ['Chroma Case', 59, '#2a2f4a', '#ff4fa0'],
-        ['Chroma 2 Case', 59, '#2f4a55', '#7be0ff'],
-        ['Chroma 3 Case', 79, '#3a2a55', '#b46bff'],
-        ['Gamma Case', 99, '#2d5a3d', '#9dff7a'],
-        ['Gamma 2 Case', 99, '#5a2d4a', '#ff9de0'],
-        ['Spectrum Case', 129, '#1f4a6a', '#5be3ff'],
-        ['Spectrum 2 Case', 129, '#6a3a1f', '#ffae5b'],
-        ['Glove Case', 349, '#3a3a3f', '#e8e8f0'],
-        ['Clutch Case', 149, '#4a2f2f', '#ff6b6b'],
-        ['Danger Zone Case', 169, '#6a5a1f', '#ffe14d']
-      ]},
-      { title: 'Новые кейсы', items: [
-        ['Prisma Case', 189, '#2a4a6a', '#6bf0ff'],
-        ['Prisma 2 Case', 199, '#4a2a6a', '#e06bff'],
-        ['Fracture Case', 249, '#5a3a2a', '#ffb36b'],
-        ['Horizon Case', 249, '#2a5a5a', '#6bffd8'],
-        ['Snakebite Case', 299, '#2f5a2f', '#b8ff6b'],
-        ['Recoil Case', 299, '#5a2a2a', '#ff7b7b'],
-        ['Dreams & Nightmares Case', 349, '#2a2a5a', '#9b8bff'],
-        ['Revolution Case', 399, '#5a4a2a', '#ffd36b'],
-        ['Kilowatt Case', 449, '#2a3a5a', '#ffe94d'],
-        ['CS20 Case', 499, '#33405a', '#ff9d3c']
-      ]}
-    ];
-    var CUBE = '<svg viewBox="0 0 24 24"><path d="M12 1.5l9 5.2v10.6l-9 5.2-9-5.2V6.7z" fill="#e9ebf2"/><path d="M12 12.2L3 6.7M12 12.2l9-5.5M12 12.2v10.3" stroke="#3b3f5c" stroke-width="1.8" fill="none"/><path d="M12 12.2l9-5.5v10.6l-9 5.2z" fill="#aab0c4"/></svg>';
-    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
-    function crate(base, accent, uid) {
-      return '<svg viewBox="35 30 195 139" xmlns="http://www.w3.org/2000/svg">' +
-        '<defs><linearGradient id="m' + uid + '" x1="0" x2="1"><stop offset="0" stop-color="#e9ebef"/><stop offset=".5" stop-color="#9ea3ad"/><stop offset="1" stop-color="#d4d7de"/></linearGradient></defs>' +
-        '<ellipse cx="132" cy="160" rx="100" ry="12" fill="rgba(0,0,0,.35)"/>' +
-        '<polygon points="48,86 188,86 188,150 48,150" fill="' + base + '"/>' +
-        '<polygon points="48,86 78,58 218,58 188,86" fill="' + base + '"/><polygon points="48,86 78,58 218,58 188,86" fill="#fff" opacity=".22"/>' +
-        '<polygon points="188,86 218,58 218,122 188,150" fill="' + base + '"/><polygon points="188,86 218,58 218,122 188,150" fill="#000" opacity=".32"/>' +
-        '<rect x="66" y="86" width="12" height="64" fill="url(#m' + uid + ')"/><rect x="158" y="86" width="12" height="64" fill="url(#m' + uid + ')"/>' +
-        '<polygon points="66,86 96,58 108,58 78,86" fill="url(#m' + uid + ')" opacity=".9"/><polygon points="158,86 188,58 200,58 170,86" fill="url(#m' + uid + ')" opacity=".9"/>' +
-        '<rect x="48" y="86" width="140" height="6" fill="#000" opacity=".18"/>' +
-        '<circle cx="118" cy="116" r="15" fill="#0d0d12" opacity=".55"/><circle cx="118" cy="116" r="11" fill="none" stroke="' + accent + '" stroke-width="3"/><circle cx="118" cy="116" r="4" fill="' + accent + '"/>' +
-        '<rect x="196" y="82" width="14" height="22" rx="3" fill="#0d0d12" opacity=".55" transform="skewY(-40) translate(0,168)"/>' +
-        '<rect x="48" y="140" width="140" height="10" fill="#000" opacity=".25"/>' +
-        '</svg>';
-    }
-    var root = document.getElementById('casesRoot'), uid = 0;
-    var wrap = document.createElement('div'); wrap.className = 'cases-wrap';
-    SECTIONS.forEach(function (sec) {
-      var h = document.createElement('h2'); h.textContent = sec.title; wrap.appendChild(h);
-      var grid = document.createElement('div'); grid.className = 'cases-grid';
-      sec.items.forEach(function (it) {
-        var a = document.createElement('a'); a.className = 'case-card'; a.href = '#/cases';
-        var img = document.createElement('div'); img.className = 'case-img'; img.innerHTML = crate(it[2], it[3], ++uid);
-        var info = document.createElement('div'); info.className = 'case-info';
-        var name = document.createElement('div'); name.className = 'case-name'; name.textContent = it[0];
-        var price = document.createElement('div'); price.className = 'case-price'; price.innerHTML = '<span></span>' + CUBE;
-        price.firstChild.textContent = fmt(it[1]);
-        info.appendChild(name); info.appendChild(price); a.appendChild(img); a.appendChild(info); grid.appendChild(a);
-      });
-      wrap.appendChild(grid);
-    });
-    root.appendChild(wrap);
-  })();
 
   /* auth state */
   (function () {
