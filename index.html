@@ -78,8 +78,12 @@
   .filters svg { width: 24px; height: 24px; cursor: pointer; }
   .chip {
     font-weight: 700; font-size: 15px; text-transform: uppercase; color: #fff;
-    padding: 7px 10px; border-radius: 3px; cursor: pointer;
+    padding: 7px 10px; border-radius: 3px; cursor: pointer; text-decoration: none;
   }
+  .filters[hidden] { display: none; }
+  .page { display: none; padding: 32px 24px; }
+  .page.active { display: block; }
+  .page h1 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 28px; text-transform: uppercase; color: var(--muted); }
   .chip.active { background: rgba(110,198,242,.3); color: var(--accent); }
 
   @media (max-width: 1000px) {
@@ -92,7 +96,7 @@
 <body>
 <header class="header">
   <div class="top">
-    <a class="logo" href="#">
+    <a class="logo" href="#/cases">
       <svg viewBox="0 0 42 36" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
         <path d="M3 4h24l12 14-12 14H3l10-14z"/>
         <path d="M14 12h10l5 6-5 6H14"/>
@@ -100,10 +104,10 @@
       <span>Dust Case</span>
     </a>
     <nav class="nav">
-      <a href="#">Инвентарь</a>
-      <a href="#" class="active">Кейсы</a>
-      <a href="#">Апгрейды</a>
-      <a href="#">Награды</a>
+      <a href="#/inventory" data-page="inventory">Инвентарь</a>
+      <a href="#/cases" data-page="cases">Кейсы</a>
+      <a href="#/upgrades" data-page="upgrades">Апгрейды</a>
+      <a href="#/rewards" data-page="rewards">Награды</a>
     </nav>
     <div class="login-wrap">
       <button class="login">
@@ -122,11 +126,38 @@
     </div>
     <div class="filters">
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
-      <span class="chip active">Все кейсы</span>
-      <span class="chip">Авторские кейсы</span>
+      <a class="chip" href="#/cases" data-page="cases">Все кейсы</a>
+      <a class="chip" href="#/cases/author" data-page="cases/author">Авторские кейсы</a>
     </div>
     <div></div>
   </div>
 </header>
+<main>
+  <section class="page" id="page-inventory"><h1>Инвентарь</h1></section>
+  <section class="page" id="page-cases"><h1>Все кейсы</h1></section>
+  <section class="page" id="page-cases-author"><h1>Авторские кейсы</h1></section>
+  <section class="page" id="page-upgrades"><h1>Апгрейды</h1></section>
+  <section class="page" id="page-rewards"><h1>Награды</h1></section>
+</main>
+<script>
+  function route() {
+    var path = location.hash.replace(/^#\//, '') || 'cases';
+    if (!document.getElementById('page-' + path.replace('/', '-'))) path = 'cases';
+    var section = path.split('/')[0];
+    document.querySelectorAll('.page').forEach(function (el) {
+      el.classList.toggle('active', el.id === 'page-' + path.replace('/', '-'));
+    });
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      a.classList.toggle('active', a.dataset.page === section);
+    });
+    document.querySelectorAll('.chip').forEach(function (a) {
+      a.classList.toggle('active', a.dataset.page === path);
+    });
+    document.querySelector('.filters').hidden = section !== 'cases';
+    document.title = 'DUST CASE';
+  }
+  window.addEventListener('hashchange', route);
+  route();
+</script>
 </body>
 </html>
