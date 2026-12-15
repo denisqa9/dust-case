@@ -27,7 +27,7 @@
     border-bottom: 1px solid rgba(255,255,255,.08);
   }
 
-  .topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .22; }
+  .topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .top, .sub { position: relative; z-index: 1; }
   .top {
     height: 72px;
@@ -59,7 +59,7 @@
   .nav a.active { color: var(--accent); }
   .nav a.active::after {
     content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -22px; bottom: -22px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='white'%3E%3Crect x='1' y='1' width='22' height='22' fill-opacity='.05'/%3E%3Crect x='25' y='1' width='22' height='22' fill-opacity='.13'/%3E%3Crect x='49' y='1' width='22' height='22' fill-opacity='.06'/%3E%3Crect x='1' y='25' width='22' height='22' fill-opacity='.11'/%3E%3Crect x='25' y='25' width='22' height='22' fill-opacity='.04'/%3E%3Crect x='49' y='25' width='22' height='22' fill-opacity='.12'/%3E%3Crect x='1' y='49' width='22' height='22' fill-opacity='.05'/%3E%3Crect x='25' y='49' width='22' height='22' fill-opacity='.1'/%3E%3Crect x='49' y='49' width='22' height='22' fill-opacity='.05'/%3E%3C/g%3E%3C/svg%3E") center / 72px 72px repeat-x;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='white'%3E%3Crect x='1' y='1' width='17' height='17' fill-opacity='0.05'/%3E%3Crect x='19' y='1' width='17' height='17' fill-opacity='0.13'/%3E%3Crect x='37' y='1' width='17' height='17' fill-opacity='0.06'/%3E%3Crect x='55' y='1' width='17' height='17' fill-opacity='0.1'/%3E%3Crect x='1' y='19' width='17' height='17' fill-opacity='0.11'/%3E%3Crect x='19' y='19' width='17' height='17' fill-opacity='0.04'/%3E%3Crect x='37' y='19' width='17' height='17' fill-opacity='0.12'/%3E%3Crect x='55' y='19' width='17' height='17' fill-opacity='0.05'/%3E%3Crect x='1' y='37' width='17' height='17' fill-opacity='0.05'/%3E%3Crect x='19' y='37' width='17' height='17' fill-opacity='0.1'/%3E%3Crect x='37' y='37' width='17' height='17' fill-opacity='0.04'/%3E%3Crect x='55' y='37' width='17' height='17' fill-opacity='0.12'/%3E%3Crect x='1' y='55' width='17' height='17' fill-opacity='0.12'/%3E%3Crect x='19' y='55' width='17' height='17' fill-opacity='0.05'/%3E%3Crect x='37' y='55' width='17' height='17' fill-opacity='0.09'/%3E%3Crect x='55' y='55' width='17' height='17' fill-opacity='0.04'/%3E%3C/g%3E%3C/svg%3E") center / 72px 72px repeat-x;
   }
 
   .login-wrap { display: flex; justify-content: flex-end; }
@@ -112,14 +112,7 @@
 </head>
 <body>
 <header class="header">
-  <svg class="topo" aria-hidden="true" preserveAspectRatio="none">
-    <filter id="contours" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.012" numOctaves="3" seed="11"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>
-      <feComponentTransfer><feFuncA type="table" tableValues="0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0"/></feComponentTransfer>
-    </filter>
-    <rect width="100%" height="100%" filter="url(#contours)"/>
-  </svg>
+  <canvas class="topo" aria-hidden="true"></canvas>
   <div class="top">
     <a class="logo" href="#/cases">
       <svg viewBox="0 0 42 36" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
@@ -181,6 +174,51 @@
     document.querySelector('.filters').hidden = section !== 'cases';
     document.title = 'DUST CASE';
   }
+
+  (function () {
+    var canvas = document.querySelector('.topo');
+    var ctx = canvas.getContext('2d');
+    var waves = [[.021,.011,.4,1],[-.013,.027,2.1,.9],[.008,-.019,4.3,.8],[.033,.006,1.2,.5],[-.006,.041,5.5,.4],[.017,.017,3.3,.7]];
+    function field(x, y) {
+      var v = 0;
+      for (var i = 0; i < waves.length; i++) v += waves[i][3] * Math.sin(waves[i][0] * x + waves[i][1] * y + waves[i][2]);
+      return v;
+    }
+    function draw() {
+      var dpr = window.devicePixelRatio || 1;
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+      ctx.lineWidth = 1;
+      var step = 5, level = 0.2;
+      var cols = Math.ceil(w / step) + 1, rows = Math.ceil(h / step) + 1;
+      var g = [];
+      for (var j = 0; j < rows; j++) { g[j] = []; for (var i = 0; i < cols; i++) g[j][i] = field(i * step, j * step); }
+      ctx.beginPath();
+      for (j = 0; j < rows - 1; j++) for (i = 0; i < cols - 1; i++) {
+        var a = g[j][i], b = g[j][i + 1], c = g[j + 1][i + 1], d = g[j + 1][i];
+        var lo = Math.min(a, b, c, d), hi = Math.max(a, b, c, d);
+        for (var L = Math.ceil(lo / level) * level; L <= hi; L += level) {
+          var pts = [];
+          function edge(v1, v2, x1, y1, x2, y2) {
+            if ((v1 < L) !== (v2 < L)) { var t = (L - v1) / (v2 - v1); pts.push([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]); }
+          }
+          var x = i * step, y = j * step;
+          edge(a, b, x, y, x + step, y);
+          edge(b, c, x + step, y, x + step, y + step);
+          edge(d, c, x, y + step, x + step, y + step);
+          edge(a, d, x, y, x, y + step);
+          if (pts.length >= 2) { ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); }
+          if (pts.length === 4) { ctx.moveTo(pts[2][0], pts[2][1]); ctx.lineTo(pts[3][0], pts[3][1]); }
+        }
+      }
+      ctx.stroke();
+    }
+    draw();
+    window.addEventListener('resize', draw);
+  })();
   window.addEventListener('hashchange', route);
   route();
 </script>
