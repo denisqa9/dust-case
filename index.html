@@ -336,9 +336,27 @@
       });
       loginBtn.replaceWith(box);
     }
-    fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); })
-      .then(function (d) { if (d && d.user) render(d.user); })
-      .catch(function () {});
+    var rendered = false;
+    function loadUser() {
+      return fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.user && !rendered) { rendered = true; render(d.user); } })
+        .catch(function () {});
+    }
+    loadUser();
+    loginBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var w = 700, h = 800;
+      var left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      var win = window.open('/auth/steam?popup=1', 'steamLogin', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
+      if (!win) { location.href = '/auth/steam'; return; }
+      var timer = setInterval(function () {
+        if (win.closed) { clearInterval(timer); loadUser(); }
+      }, 500);
+    });
+    window.addEventListener('message', function (e) {
+      if (e.origin === location.origin && e.data && e.data.type === 'steam-login') loadUser();
+    });
   })();
   window.addEventListener('hashchange', route);
   route();

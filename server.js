@@ -89,7 +89,7 @@ app.get('/auth/steam', (req, res) => {
   const q = new URLSearchParams({
     'openid.ns': 'http://specs.openid.net/auth/2.0',
     'openid.mode': 'checkid_setup',
-    'openid.return_to': o + '/auth/steam/return',
+    'openid.return_to': o + '/auth/steam/return' + (req.query.popup === '1' ? '?popup=1' : ''),
     'openid.realm': o,
     'openid.identity': id,
     'openid.claimed_id': id
@@ -102,7 +102,8 @@ app.get('/auth/steam/return', async (req, res) => {
     if (!pool) return res.status(503).send('Database is not configured');
     const q = req.query;
     if (q['openid.mode'] !== 'id_res') return res.redirect('/');
-    if (q['openid.return_to'] !== origin(req) + '/auth/steam/return') return res.status(400).send('Bad return_to');
+    const popup = q.popup === '1';
+    if (q['openid.return_to'] !== origin(req) + '/auth/steam/return' + (popup ? '?popup=1' : '')) return res.status(400).send('Bad return_to');
     const m = String(q['openid.claimed_id'] || '').match(/^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/);
     if (!m) return res.status(400).send('Bad claimed_id');
 
@@ -123,6 +124,13 @@ app.get('/auth/steam/return', async (req, res) => {
       [steamId, p.name, p.avatar]
     );
     setSession(req, res, steamId);
+    if (popup) {
+      const target = JSON.stringify(origin(req));
+      return res.type('html').send('<!DOCTYPE html><meta charset="utf-8"><title>DUST CASE</title>' +
+        '<body style="background:#0d0d0f;color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;height:100vh;margin:0">' +
+        '<p>Вход выполнен. Это окно закроется автоматически.</p>' +
+        '<script>try{window.opener&&window.opener.postMessage({type:"steam-login"},' + target + ')}catch(e){}window.close();setTimeout(function(){location.href="/"},1500)</script>');
+    }
     res.redirect('/');
   } catch (e) {
     console.error('steam return error:', e);
