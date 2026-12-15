@@ -6,7 +6,7 @@
 <title>DUST CASE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Big+Shoulders+Display:wght@900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0d0d0f;
@@ -48,9 +48,10 @@
   .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
   .logo svg { width: 42px; height: 36px; }
   .logo span {
-    font-family: "Oswald", sans-serif; font-weight: 600; font-style: italic;
-    font-size: 26px; line-height: 0.95; letter-spacing: 1px; text-transform: uppercase;
+    font-family: "Big Shoulders Display", "Oswald", sans-serif; font-weight: 900;
+    font-size: 32px; line-height: 0.95; letter-spacing: 1px; text-transform: uppercase;
   }
+  .logo .knife { display: inline-block; height: 1.12em; width: auto; vertical-align: -0.2em; margin: 0 .03em; fill: #fff; }
 
   .nav { display: flex; align-items: center; }
   .nav a {
@@ -131,7 +132,7 @@
   <canvas class="topo" aria-hidden="true"></canvas>
   <div class="top">
     <a class="logo" href="#/cases">
-      <span>Dust<br>Case</span>
+      <span aria-label="Dust Case">Du<svg class="knife" viewBox="0 0 24 40" aria-hidden="true"><path d="M22 1C10 5 4 15 6 27L7 31 12 30C11 21 13 12 22 1Z"/><path fill-rule="evenodd" d="M9 25.5C14.2 25.5 18 29.3 18 34S14.2 42.5 9 42.5 0 38.7 0 34 3.8 25.5 9 25.5ZM9 30C6.6 30 5 31.7 5 34S6.6 38 9 38 13 36.3 13 34 11.4 30 9 30Z" transform="translate(1 -4) scale(.95)"/></svg>t<br>Case</span>
     </a>
     <nav class="nav">
       <a href="#/inventory" data-page="inventory">Инвентарь</a>
