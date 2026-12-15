@@ -119,6 +119,20 @@
   .menu button { width: 100%; padding: 8px; background: rgba(255,255,255,.08); border: 0; color: #fff; font: 600 14px Inter, Arial, sans-serif; cursor: pointer; text-align: left; }
   .menu button:hover { background: rgba(255,255,255,.16); }
 
+  /* loading screen */
+  #loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+    background: rgba(13,13,15,.45); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px);
+    transition: opacity .6s ease, visibility .6s ease; }
+  #loader.done { opacity: 0; visibility: hidden; }
+  .ld-logo { position: relative; font-family: "Big Shoulders Display", "Oswald", sans-serif; font-weight: 900;
+    font-size: 72px; line-height: 1; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; user-select: none; }
+  .ld-logo .layer { display: inline-flex; align-items: center; }
+  .ld-logo .base { color: rgba(255,255,255,.16); }
+  .ld-logo .base img { opacity: .16; }
+  .ld-logo .fill { position: absolute; left: 0; top: 0; color: #fff; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); filter: drop-shadow(0 0 14px rgba(255,255,255,.35)); }
+  .ld-logo img { display: inline-block; height: 1.3em; width: auto; vertical-align: -0.28em; margin: 0 4px 0 .02em; }
+  @media (max-width: 600px) { .ld-logo { font-size: 44px; } }
+
   .sub {
     height: 48px; display: grid; grid-template-columns: 284px 1fr 284px; align-items: center;
     overflow: hidden;
@@ -153,6 +167,7 @@
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></div></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
   <div class="top">
@@ -342,7 +357,7 @@
         .then(function (d) { if (d && d.user && !rendered) { rendered = true; render(d.user); } })
         .catch(function () {});
     }
-    loadUser();
+    window.__authReady = loadUser();
     loginBtn.addEventListener('click', function (e) {
       e.preventDefault();
       var o = location.origin, id = 'http://specs.openid.net/auth/2.0/identifier_select';
@@ -367,6 +382,38 @@
     window.addEventListener('message', function (e) {
       if (e.origin === location.origin && e.data && e.data.type === 'steam-login') loadUser();
     });
+  })();
+
+  /* loading screen logic */
+  (function () {
+    var loader = document.getElementById('loader'), fill = document.getElementById('ldFill');
+    var started = Date.now(), MIN = 1400, total = 4, done = 0, shown = 0, finished = false;
+    function mark() { done++; }
+    function safe(p) { return Promise.resolve(p).catch(function () {}).then(mark); }
+    safe(document.fonts && document.fonts.ready);
+    safe(new Promise(function (res) { var im = new Image(); im.onload = im.onerror = res; im.src = 'assets/bg.webp'; }));
+    safe(new Promise(function (res) { if (document.readyState === 'complete') res(); else window.addEventListener('load', res); }));
+    safe(window.__authReady);
+    function tick() {
+      var elapsed = Date.now() - started;
+      var target = Math.min(done / total, 1) * 100;
+      // never let the bar sit still: creep slowly up to 90% while waiting
+      var creep = Math.min(90, elapsed / MIN * 90);
+      var goal = done >= total ? 100 : Math.max(Math.min(target, 90), Math.min(creep, 90));
+      if (done >= total && elapsed < MIN) goal = Math.min(100, Math.max(creep, 0));
+      shown += (goal - shown) * 0.08 + 0.12;
+      if (shown > goal) shown = goal;
+      fill.style.setProperty('--p', shown.toFixed(1) + '%');
+      if (shown >= 99.5 && done >= total && elapsed >= MIN) return finish();
+      if (elapsed > 9000) return finish();
+      requestAnimationFrame(tick);
+    }
+    function finish() {
+      if (finished) return; finished = true;
+      fill.style.setProperty('--p', '100%');
+      setTimeout(function () { loader.classList.add('done'); setTimeout(function () { loader.remove(); }, 700); }, 250);
+    }
+    requestAnimationFrame(tick);
   })();
   window.addEventListener('hashchange', route);
   route();
