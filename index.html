@@ -16,15 +16,24 @@
     --green: #1f8f5f;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", Arial, sans-serif; }
+  html, body { margin: 0; min-height: 100%; color: var(--text); font-family: "Inter", Arial, sans-serif; }
+  html { background: var(--bg); }
+  body {
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(13,13,15,.25) 0%, rgba(13,13,15,.55) 100%),
+      url("assets/bg.webp") center top / cover no-repeat fixed;
+  }
 
   .header {
     position: relative; overflow: hidden;
     zoom: 0.7;
     background:
-      linear-gradient(180deg, rgba(60,62,90,.55), rgba(40,40,60,.55)),
-      linear-gradient(90deg, #3a2e2e 0%, #4a4a63 40%, #55587a 100%);
-    border-bottom: 1px solid rgba(255,255,255,.08);
+      linear-gradient(180deg, rgba(60,62,90,.35), rgba(30,30,48,.45)),
+      linear-gradient(90deg, rgba(58,46,46,.35) 0%, rgba(74,74,99,.3) 40%, rgba(85,88,122,.3) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
+    border-bottom: 1px solid rgba(255,255,255,.1);
   }
 
   .topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -106,7 +115,7 @@
   .filters[hidden] { display: none; }
   .page { display: none; padding: 32px 24px; }
   .page.active { display: block; }
-  .page h1 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 28px; text-transform: uppercase; color: var(--muted); }
+  .page h1 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 28px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
   .chip.active { background: rgba(110,198,242,.3); color: var(--accent); }
 
   @media (max-width: 1000px) {
