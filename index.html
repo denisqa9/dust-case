@@ -60,6 +60,8 @@
   .sq {
     position: absolute; z-index: -1; left: -18px; top: -22px; height: 72px;
     display: grid; grid-auto-rows: 18px; overflow: hidden; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 70%, transparent 100%);
   }
   .sq i { display: block; margin: 0 1px 1px 0; background: rgb(110,190,205); opacity: 0; }
   .nav a { transition: color .3s; }
