@@ -192,7 +192,7 @@
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = 'rgba(255,255,255,0.09)';
       ctx.lineWidth = 1;
-      var step = 5, level = 0.2;
+      var step = 5, level = 0.5;
       var cols = Math.ceil(w / step) + 1, rows = Math.ceil(h / step) + 1;
       var g = [];
       for (var j = 0; j < rows; j++) { g[j] = []; for (var i = 0; i < cols; i++) g[j][i] = field(i * step, j * step); }
