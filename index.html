@@ -149,29 +149,8 @@
   :root { --glass: linear-gradient(180deg, rgba(110,115,150,.32), rgba(80,85,120,.32)); }
   .lv1 #live { height: 96px; background: var(--glass); gap: 6px; padding: 0 6px; }
   .lv1 .drop { background: rgba(255,255,255,.07); border-bottom: 3px solid var(--c); }
-  .lv1 .drop span { font-family: "Oswald", sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; font-size: 14px; }
-
-  .lv2 #live { height: 96px; background: rgba(10,12,24,.45); gap: 0; }
-  .lv2 .drop { background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--c) 55%, transparent) 0%, transparent 65%); border-right: 1px solid rgba(255,255,255,.07); }
-
-  .lv3 #live { height: 60px; background: var(--glass); gap: 0; }
-  .lv3 .drop { width: 170px; flex-direction: row; justify-content: flex-start; gap: 8px; padding: 6px 10px; border-left: 3px solid var(--c); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 24%, transparent), transparent); }
-  .lv3 .drop img { width: 64px; height: 44px; flex: none; }
-  .lv3 .drop span { flex: 1; text-align: left; font-size: 13px; }
-
-  .lv4 #live { height: 92px; background: var(--glass); gap: 0; }
-  .lv4 .drop { background: none; border-left: 1px solid rgba(255,255,255,.2); }
-  .lv4 .drop:first-child { border-left: 0; }
-  .lv4 .drop img { filter: drop-shadow(0 0 10px var(--c)); }
-  .lv4 .drop span { font-family: "Oswald", sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; color: color-mix(in srgb, var(--c) 55%, #fff); }
-
-  .lv5 #live { height: 108px; background: var(--glass); gap: 8px; padding: 8px; }
-  .lv5 .drop { border-radius: 10px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, rgba(255,255,255,.06)), rgba(255,255,255,.05)); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
-
-  #livePick { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 900; display: flex; align-items: center; gap: 8px;
-    background: rgba(13,13,15,.88); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px 12px; font: 600 13px Inter, Arial, sans-serif; color: #fff; }
-  #livePick button { background: #232738; border: 1px solid #343a52; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font: inherit; }
-  #livePick button.on { background: #1f8f5f; border-color: #2fbf85; }
+  .lv1 .drop { padding-bottom: 9px; }
+  .lv1 .drop span { font-family: "Oswald", sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; font-size: 14px; line-height: 1.3; padding-bottom: 1px; }
 
   .sub {
     height: 48px; display: grid; grid-template-columns: 284px 1fr 284px; align-items: center;
@@ -206,9 +185,8 @@
   }
 </style>
 </head>
-<body>
+<body class="lv1">
 <div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="fillwrap"><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></span></div></div>
-<div id="livePick"><span>Лента:</span><button data-v="1">1 Стекло</button><button data-v="2">2 Свечение</button><button data-v="3">3 Компакт</button><button data-v="4">4 Линии</button><button data-v="5">5 Плитки</button></div>
 <div id="live" aria-label="Живая лента"></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
@@ -458,19 +436,6 @@
     requestAnimationFrame(tick);
   })();
 
-
-  /* live feed variant picker (temporary) */
-  (function () {
-    var btns = document.querySelectorAll('#livePick button');
-    function set(v) {
-      document.body.className = document.body.className.replace(/\blv\d\b/g, '').trim() + ' lv' + v;
-      btns.forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(v)); });
-      try { localStorage.setItem('liveVariant', v); } catch (e) {}
-    }
-    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.v); }); });
-    var saved = 1; try { saved = parseInt(localStorage.getItem('liveVariant'), 10) || 1; } catch (e) {}
-    set(saved >= 1 && saved <= 5 ? saved : 1);
-  })();
 
   /* live feed (demo drops from the skins catalogue) */
   (function () {
