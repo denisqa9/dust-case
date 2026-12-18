@@ -6,98 +6,101 @@
 <meta name="robots" content="noindex">
 <title>Панель</title>
 <style>
+  :root { color-scheme: dark; --bg: #18181b; --card: #212124; --tx: #f4f4f5; --mu: #a1a1aa; --bd: rgba(255,255,255,.09); --hd: #27272a; --tx2: #c4c4ca; --hov: rgba(255,255,255,.06); --act: rgba(255,255,255,.1); --ac: #e4e4e7; --bar: #a1a1aa; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #0f1015; color: #e8eaf0; font: 14px/1.45 Inter, "Segoe UI", Arial, sans-serif; }
-  a { color: inherit; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 13px/1.4 Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
   button, input, select, textarea { font: inherit; color: inherit; }
   .hidden { display: none !important; }
-  .muted { color: #8b90a0; }
-  .btn { background: #232738; border: 1px solid #343a52; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
-  .btn:hover { background: #2c3148; }
-  .btn.primary { background: #1f8f5f; border-color: #2fbf85; }
-  .btn.primary:hover { background: #26a46d; }
-  .btn.danger { background: #8f2a2a; border-color: #bf4a4a; }
-  .btn.danger:hover { background: #a93636; }
-  input, select, textarea { background: #171a26; border: 1px solid #2c3148; border-radius: 6px; padding: 8px 10px; width: 100%; }
-  input:focus, select:focus, textarea:focus { outline: 1px solid #4a8cff; }
+  .muted { color: var(--mu); }
+  svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* buttons / inputs */
+  .btn { background: var(--hd); border: 1px solid var(--bd); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .btn:hover { background: #313136; }
+  .btn.primary { background: var(--ac); color: #18181b; border-color: var(--ac); font-weight: 600; }
+  .btn.primary:hover { background: #fff; }
+  .btn.danger { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.4); color: #fca5a5; }
+  .btn.danger:hover { background: rgba(239,68,68,.25); }
+  input, select, textarea { background: var(--bg); border: 1px solid rgba(255,255,255,.14); border-radius: 4px; padding: 6px 9px; width: 100%; outline: 0; transition: border-color .12s, box-shadow .12s; }
+  input:focus, select:focus, textarea:focus { border-color: var(--ac); box-shadow: 0 0 0 2px rgba(228,228,231,.12); }
+  input::placeholder, textarea::placeholder { color: #71717a; }
 
   /* login */
   #login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
-  .login-card { width: 340px; background: #171a26; border: 1px solid #2c3148; border-radius: 10px; padding: 26px; }
-  .login-card h1 { margin: 0 0 4px; font-size: 22px; }
-  .login-card label { display: block; margin: 14px 0 4px; font-size: 12px; color: #8b90a0; text-transform: uppercase; letter-spacing: .5px; }
-  .login-card .btn { width: 100%; margin-top: 18px; padding: 10px; }
-  .err { color: #ff7b7b; margin-top: 12px; min-height: 18px; }
+  .login-card { width: min(433px, 94vw); background: var(--card); border: 1px solid var(--bd); border-radius: 8px; padding: 36px 66px 34px; }
+  .login-card h1 { font-size: 18px; font-weight: 600; text-align: center; margin: 0 0 26px; }
+  .login-card .f { margin-bottom: 10px; display: flex; align-items: center; gap: 9px; background: var(--bg); border: 1px solid rgba(255,255,255,.14); border-radius: 4px; padding: 0 9px; }
+  .login-card .f:focus-within { border-color: var(--ac); box-shadow: 0 0 0 2px rgba(228,228,231,.12); }
+  .login-card .f svg { width: 13px; height: 13px; stroke: var(--mu); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .login-card .f input { border: 0; background: none; box-shadow: none !important; padding: 7px 0; }
+  .login-card .btn { width: 100%; margin-top: 8px; padding: 7px; }
+  .err { color: #fca5a5; font-size: 12px; min-height: 16px; margin-top: 10px; }
 
-  /* app */
-  header.top { display: flex; align-items: center; gap: 22px; padding: 0 24px; height: 56px; background: #171a26; border-bottom: 1px solid #2c3148; }
-  header.top .brand { font-weight: 800; letter-spacing: 1px; font-size: 16px; }
-  header.top nav { display: flex; gap: 6px; flex: 1; }
-  header.top nav button { background: none; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; color: #aab0c4; }
-  header.top nav button.active { background: #232738; color: #fff; }
-  main { padding: 24px; max-width: 1240px; margin: 0 auto; }
+  /* layout */
+  .layout { display: flex; min-height: 100vh; }
+  nav.side { display: flex; flex-direction: column; width: 184px; flex: none; background: var(--bg); border-right: 1px solid var(--bd); padding: 14px 10px 24px; position: sticky; top: 0; height: 100vh; }
+  nav.side button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; cursor: pointer; border-radius: 6px; color: var(--tx2); font-weight: 500; padding: 8px 10px; margin: 1px 0; }
+  nav.side button:hover { background: var(--hov); }
+  nav.side button.active { background: var(--card); color: #fff; box-shadow: 0 0 0 1px var(--bd); }
+  nav.side .bottom { margin-top: auto; }
+  main { flex: 1; min-width: 0; padding: 18px 22px; }
+  h1.pt { font-size: 18px; font-weight: 500; margin: 0 0 14px; }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
-  .card { background: #171a26; border: 1px solid #2c3148; border-radius: 10px; padding: 16px 18px; }
-  .card .k { color: #8b90a0; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
-  .card .v { font-size: 28px; font-weight: 700; margin-top: 6px; }
-  .panel { background: #171a26; border: 1px solid #2c3148; border-radius: 10px; padding: 18px; }
-  .panel h2 { margin: 0 0 14px; font-size: 16px; }
-
-  .bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; }
+  /* kpi / cards */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .kpi, .panel { background: var(--card); border: 1px solid var(--bd); border-radius: 8px; padding: 10px 14px; }
+  .kpi:hover, .panel:hover { border-color: rgba(255,255,255,.18); }
+  .kpi .v { font-size: 20px; font-weight: 700; }
+  .kpi .l { color: var(--mu); font-size: 12px; }
+  .panel h2 { font-size: 14px; margin: 0 0 12px; font-weight: 600; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; }
   .bars .b { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
-  .bars .fill { width: 100%; background: linear-gradient(180deg, #3fe0a0, #1f8f5f); border-radius: 4px 4px 0 0; min-height: 2px; }
-  .bars .n { font-size: 11px; color: #aab0c4; }
-  .bars .d { font-size: 10px; color: #6b7087; }
+  .bars .fill { width: 100%; background: var(--bar); border-radius: 3px 3px 0 0; min-height: 2px; opacity: .75; }
+  .bars .b:hover .fill { opacity: 1; }
+  .bars .n { font-size: 11px; color: var(--tx2); }
+  .bars .d { font-size: 10px; color: var(--mu); }
 
-  .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  /* table */
+  .toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .toolbar input { max-width: 300px; }
   .toolbar select { width: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #232738; }
-  th { font-size: 12px; color: #8b90a0; text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
-  tbody tr { cursor: pointer; }
-  tbody tr:hover { background: #1d2030; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--bd); border-radius: 8px; overflow: hidden; }
+  th { background: var(--hd); color: var(--mu); font-size: 12px; text-align: left; padding: 8px 12px; font-weight: 600; white-space: nowrap; }
+  td { padding: 8px 12px; border-top: 1px solid var(--bd); }
+  tbody tr { transition: background .12s; }
+  tbody tr.click { cursor: pointer; }
+  tbody tr:hover td { background: rgba(255,255,255,.05); }
   .user { display: flex; align-items: center; gap: 10px; }
-  .ava { width: 32px; height: 32px; border-radius: 4px; background: #2c3148; object-fit: cover; flex: none; }
-  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
-  .tag.ban { background: #5a2020; color: #ff9b9b; }
-  .tag.ok { background: #1c3a2c; color: #7be3b0; }
-  .pager { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 14px; }
+  .ava { width: 28px; height: 28px; border-radius: 4px; background: var(--hd); object-fit: cover; flex: none; }
+  .tag { font-size: 12px; font-weight: 600; }
+  .tag.ban { color: #ef4444; }
+  .tag.ok { color: #10b981; }
+  .pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 12px; }
 
   /* drawer */
   #drawerBg { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 20; }
-  #drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: #131621; border-left: 1px solid #2c3148; z-index: 21; overflow-y: auto; padding: 22px; }
-  #drawer h3 { margin: 22px 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .5px; color: #8b90a0; }
+  #drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%); background: var(--bg); border-left: 1px solid var(--bd); z-index: 21; overflow-y: auto; padding: 20px; }
+  #drawer h3 { margin: 22px 0 8px; font-size: 12px; font-weight: 600; color: var(--mu); }
   .phead { display: flex; gap: 14px; align-items: center; }
-  .phead .ava { width: 64px; height: 64px; }
-  .phead h2 { margin: 0; font-size: 20px; }
+  .phead .ava { width: 56px; height: 56px; }
+  .phead h2 { margin: 0; font-size: 18px; font-weight: 500; }
   .row { display: flex; gap: 8px; margin-top: 8px; }
   .row > * { flex: 1; }
   .row .btn { flex: none; }
   .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 10px; margin-top: 14px; }
-  .kv div:nth-child(odd) { color: #8b90a0; }
-  .item { background: #171a26; border: 1px solid #2c3148; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
-  .item .meta { color: #8b90a0; font-size: 12px; margin-bottom: 4px; }
-  .pos { color: #5be3a8; } .neg { color: #ff7b7b; }
+  .kv div:nth-child(odd) { color: var(--mu); }
+  .item { background: var(--card); border: 1px solid var(--bd); border-radius: 8px; padding: 8px 12px; margin-bottom: 6px; }
+  .item .meta { color: var(--mu); font-size: 12px; margin-bottom: 2px; }
+  .pos { color: #10b981; } .neg { color: #ef4444; }
   .close { float: right; }
 
-  /* flat, minimal look */
-  * { border-radius: 0 !important; }
-  body { background: #101114; font-family: Arial, Helvetica, sans-serif; }
-  header.top { background: #101114; border-bottom: 1px solid #2a2c33; }
-  header.top nav button.active { background: none; color: #fff; box-shadow: inset 0 -2px 0 #fff; }
-  .btn, .btn.primary, .btn.danger { background: none; border: 1px solid #3a3d47; }
-  .btn:hover { background: #1c1e24; }
-  .btn.primary { border-color: #5a9; } .btn.danger { border-color: #b55; }
-  input, select, textarea { background: #101114; border: 1px solid #3a3d47; }
-  .login-card, .panel, .item { background: none; border: 1px solid #2a2c33; }
-  #drawer { background: #101114; }
-  table.plain { width: 100%; max-width: 520px; border-collapse: collapse; margin-bottom: 28px; }
-  table.plain td { padding: 9px 0; border-bottom: 1px solid #2a2c33; }
-  table.plain td:last-child { text-align: right; font-weight: 700; }
-  .tag.ban, .tag.ok { background: none; padding: 0; }
-  .tag.ban { color: #e07070; } .tag.ok { color: #7bbf9a; }
+  @media (max-width: 760px) {
+    .layout { display: block; }
+    nav.side { width: auto; height: auto; position: static; flex-direction: row; gap: 4px; padding: 10px; border-right: 0; border-bottom: 1px solid var(--bd); }
+    nav.side button { width: auto; }
+    nav.side .bottom { margin: 0 0 0 auto; }
+    main { padding: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -105,27 +108,27 @@
 <section id="login" class="hidden">
   <form class="login-card" id="loginForm">
     <h1>Вход</h1>
-    <label for="lg">Логин</label><input id="lg" autocomplete="username" required>
-    <label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password" required>
+    <div class="f"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><input id="lg" placeholder="Логин" autocomplete="username" required></div>
+    <div class="f"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required></div>
     <button class="btn primary" type="submit">Войти</button>
     <div class="err" id="loginErr"></div>
   </form>
 </section>
 
-<section id="app" class="hidden">
-  <header class="top">
-    <nav>
-      <button data-tab="stats" class="active">Статистика</button>
-      <button data-tab="users">Игроки</button>
-    </nav>
-    <button class="btn" id="logout">Выйти</button>
-  </header>
+<section id="app" class="layout hidden">
+  <nav class="side">
+    <button data-tab="stats" class="active"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>Статистика</button>
+    <button data-tab="users"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 4.5a4 4 0 010 7M22 21c0-3-1.7-5-4.5-6"/></svg>Игроки</button>
+    <button class="bottom" id="logout"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Выйти</button>
+  </nav>
   <main>
     <div id="tab-stats">
-      <table class="plain" id="statTable"></table>
-      <table class="plain" id="dailyTable"></table>
+      <h1 class="pt">Статистика</h1>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel"><h2>Новые игроки за 14 дней</h2><div class="bars" id="bars"></div></div>
     </div>
     <div id="tab-users" class="hidden">
+      <h1 class="pt">Игроки</h1>
       <div class="toolbar">
         <input id="q" placeholder="Поиск по нику или Steam ID">
         <select id="sort">
@@ -137,12 +140,10 @@
         </select>
         <select id="bannedOnly"><option value="">Все</option><option value="1">Только заблокированные</option></select>
       </div>
-      <div class="panel" style="padding:0">
-        <table>
-          <thead><tr><th>Игрок</th><th>Steam ID</th><th>Пистолеты</th><th>Кубы</th><th>Регистрация</th><th>Последний вход</th><th></th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
+      <table>
+        <thead><tr><th>Игрок</th><th>Steam ID</th><th>Пистолеты</th><th>Кубы</th><th>Регистрация</th><th>Последний вход</th><th>Статус</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
       <div class="pager"><span class="muted" id="pageInfo"></span><button class="btn" id="prev">←</button><button class="btn" id="next">→</button></div>
     </div>
   </main>
@@ -176,14 +177,14 @@
       .then(function (x) {
         if (x.r.ok) { $('pw').value = ''; showApp(); return; }
         $('loginErr').textContent = x.d.error === 'too_many_attempts' ? 'Слишком много попыток, попробуйте позже' :
-          x.d.error === 'admin_not_configured' ? 'CRM не настроена: задайте ADMIN_LOGIN и ADMIN_PASSWORD в Railway' : 'Неверный логин или пароль';
+          x.d.error === 'admin_not_configured' ? 'Не заданы ADMIN_LOGIN и ADMIN_PASSWORD в Railway' : 'Неверный логин или пароль';
       });
   });
   $('logout').addEventListener('click', function () { api('POST', '/admin/api/logout').finally(showLogin); });
 
-  document.querySelectorAll('header.top nav button').forEach(function (b) {
+  document.querySelectorAll('nav.side button[data-tab]').forEach(function (b) {
     b.addEventListener('click', function () {
-      document.querySelectorAll('header.top nav button').forEach(function (x) { x.classList.toggle('active', x === b); });
+      document.querySelectorAll('nav.side button[data-tab]').forEach(function (x) { x.classList.toggle('active', x === b); });
       $('tab-stats').classList.toggle('hidden', b.dataset.tab !== 'stats');
       $('tab-users').classList.toggle('hidden', b.dataset.tab !== 'users');
       if (b.dataset.tab === 'stats') loadStats(); else loadUsers();
@@ -193,14 +194,19 @@
   /* stats */
   function loadStats() {
     api('GET', '/admin/api/stats').then(function (s) {
-      var t = $('statTable'); t.textContent = '';
+      var k = $('kpis'); k.textContent = '';
       [['Всего игроков', s.total], ['Новых за сутки', s.newDay], ['Новых за 7 дней', s.newWeek], ['Заходили за сутки', s.activeDay],
        ['Заблокировано', s.banned], ['Сумма (пистолеты)', fmt(s.coins)], ['Сумма (кубы)', fmt(s.keys)]].forEach(function (c) {
-        var tr = document.createElement('tr'); tr.appendChild(el('td', '', c[0])); tr.appendChild(el('td', '', c[1])); t.appendChild(tr);
+        var d = el('div', 'kpi'); d.appendChild(el('div', 'v', c[1])); d.appendChild(el('div', 'l', c[0])); k.appendChild(d);
       });
-      var d = $('dailyTable'); d.textContent = '';
-      s.daily.slice().reverse().forEach(function (x) {
-        var tr = document.createElement('tr'); tr.appendChild(el('td', 'muted', x.day)); tr.appendChild(el('td', '', x.n)); d.appendChild(tr);
+      var bars = $('bars'); bars.textContent = '';
+      var max = Math.max.apply(null, s.daily.map(function (x) { return x.n; }).concat([1]));
+      s.daily.forEach(function (x) {
+        var b = el('div', 'b'); b.title = x.day + ': ' + x.n;
+        b.appendChild(el('div', 'n', x.n));
+        var f = el('div', 'fill'); f.style.height = Math.max(2, Math.round(x.n / max * 100)) + '%'; b.appendChild(f);
+        b.appendChild(el('div', 'd', String(x.day).slice(5)));
+        bars.appendChild(b);
       });
     }).catch(function () {});
   }
@@ -219,15 +225,15 @@
     api('GET', '/admin/api/users' + qs).then(function (d) {
       state.pages = d.pages; var body = $('rows'); body.textContent = '';
       d.users.forEach(function (u) {
-        var tr = document.createElement('tr');
+        var tr = document.createElement('tr'); tr.className = 'click';
         var c1 = document.createElement('td'), box = el('div', 'user'); box.appendChild(ava(u.avatar)); box.appendChild(el('span', '', u.name || '—')); c1.appendChild(box);
         tr.appendChild(c1);
         [u.steamId, fmt(u.coins), fmt(u.keys), dt(u.createdAt), dt(u.lastLoginAt)].forEach(function (v, i) { var td = el('td', i === 0 ? 'muted' : '', v); tr.appendChild(td); });
-        var st = document.createElement('td'); st.appendChild(u.banned ? el('span', 'tag ban', 'бан') : el('span', 'tag ok', 'активен')); tr.appendChild(st);
+        var st = document.createElement('td'); st.appendChild(u.banned ? el('span', 'tag ban', 'Бан') : el('span', 'tag ok', 'Активен')); tr.appendChild(st);
         tr.addEventListener('click', function () { openUser(u.steamId); });
         body.appendChild(tr);
       });
-      if (!d.users.length) { var tr = document.createElement('tr'), td = el('td', 'muted', 'Игроков не найдено'); td.colSpan = 7; tr.appendChild(td); tr.style.cursor = 'default'; body.appendChild(tr); }
+      if (!d.users.length) { var tr = document.createElement('tr'), td = el('td', 'muted', 'Игроков не найдено'); td.colSpan = 7; td.style.textAlign = 'center'; tr.appendChild(td); body.appendChild(tr); }
       $('pageInfo').textContent = 'Всего: ' + d.total + ' · стр. ' + d.page + ' из ' + d.pages;
     }).catch(function () {});
   }
@@ -242,7 +248,7 @@
       var x = el('button', 'btn close', '✕'); x.addEventListener('click', closeDrawer); dr.appendChild(x);
       var head = el('div', 'phead'); head.appendChild(ava(u.avatar));
       var hb = document.createElement('div'); hb.appendChild(el('h2', '', u.name || '—')); hb.appendChild(el('div', 'muted', u.steamId));
-      var link = el('a', '', 'Профиль Steam ↗'); link.href = 'https://steamcommunity.com/profiles/' + u.steamId; link.target = '_blank'; link.rel = 'noopener'; link.style.color = '#6ec6f2';
+      var link = el('a', '', 'Профиль Steam ↗'); link.href = 'https://steamcommunity.com/profiles/' + u.steamId; link.target = '_blank'; link.rel = 'noopener'; link.style.color = '#a1a1aa';
       hb.appendChild(link); head.appendChild(hb); dr.appendChild(head);
 
       var kv = el('div', 'kv');
@@ -265,7 +271,7 @@
       });
 
       dr.appendChild(el('h3', '', u.banned ? 'Разблокировка' : 'Блокировка'));
-      var r3 = el('div', 'row'); var br = document.createElement('input'); br.placeholder = 'Причина бана'; br.maxLength = 200; br.classList.toggle('hidden', u.banned);
+      var r3 = el('div', 'row'); var br = document.createElement('input'); br.placeholder = 'Причина бана'; br.maxLength = 200;
       var bb = el('button', u.banned ? 'btn primary' : 'btn danger', u.banned ? 'Разблокировать' : 'Заблокировать');
       if (!u.banned) r3.appendChild(br); r3.appendChild(bb); dr.appendChild(r3);
       bb.addEventListener('click', function () {
@@ -294,7 +300,7 @@
   }
 
   fetch('/admin/api/session', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (s) {
-    if (s.authed) showApp(); else { showLogin(); if (!s.configured) $('loginErr').textContent = 'CRM не настроена: задайте ADMIN_LOGIN и ADMIN_PASSWORD в Railway'; }
+    if (s.authed) showApp(); else { showLogin(); if (!s.configured) $('loginErr').textContent = 'Не заданы ADMIN_LOGIN и ADMIN_PASSWORD в Railway'; }
   }).catch(showLogin);
 })();
 </script>
