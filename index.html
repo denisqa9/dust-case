@@ -196,6 +196,45 @@
   .fc:hover img { transform: scale(1.1) translateY(-6px); filter: drop-shadow(0 0 22px var(--c)); }
   .fc b { border-bottom: 2px solid var(--c); padding-bottom: 4px; }
   .fc span { display: none; }
+  .fc { position: relative; }
+  .pr { font-style: normal; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font-weight: 800; font-size: 15px; color: #fff; }
+  .pr em { font-style: normal; }
+  .pr .co { width: 15px; height: 15px; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 30%, #bfe8ff, #6ec6f2 55%, #2f7fb0); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+  .pr.free .co { display: none; }
+  .pr.free em { color: #7bf0b4; text-transform: uppercase; letter-spacing: .6px; }
+  /* price variants (temporary picker) */
+  /* 2 pill */
+  .pv2 .pr { padding: 5px 14px; border-radius: 20px; background: rgba(15,18,35,.55); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  /* 3 button */
+  .pv3 .pr { width: 84%; padding: 8px 0; border-radius: 6px; background: var(--c); color: #111; font-size: 14px; margin-top: 10px; }
+  .pv3 .pr .co { box-shadow: inset 0 0 0 2px rgba(0,0,0,.28); }
+  .pv3 .pr.free em { color: #111; }
+  /* 4 corner badge */
+  .pv4 .pr { position: absolute; top: 6px; right: 14px; margin: 0; padding: 4px 10px; border-radius: 6px; background: rgba(10,12,24,.72); border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); font-size: 13px; }
+  /* 5 ribbon */
+  .pv5 .pr { margin-top: 10px; padding: 5px 22px; font-size: 16px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 70%, #000) 20%, color-mix(in srgb, var(--c) 70%, #000) 80%, transparent); }
+  /* 6 big tier colour number */
+  .pv6 .pr { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .5px; color: color-mix(in srgb, var(--c) 55%, #fff); text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .pv6 .pr .co { width: 19px; height: 19px; }
+  /* 7 round tag */
+  .pv7 .pr { position: absolute; top: 4px; left: 18px; margin: 0; width: 54px; height: 54px; border-radius: 50%; flex-direction: column; gap: 2px; background: var(--c); color: #111; font-size: 15px; line-height: 1; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
+  .pv7 .pr .co { width: 11px; height: 11px; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.3); }
+  .pv7 .pr.free em { color: #111; font-size: 12px; }
+  /* 8 label + value */
+  .pv8 .pr { flex-direction: column; gap: 0; margin-top: 8px; font-size: 20px; }
+  .pv8 .pr::before { content: "Цена"; font-size: 10px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .pv8 .pr em { display: inline-flex; align-items: center; gap: 6px; }
+  .pv8 .pr .co { order: 1; }
+  /* 9 shown on hover */
+  .pv9 .pr { opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; padding: 6px 16px; border-radius: 6px; background: var(--c); color: #111; }
+  .pv9 .fc:hover .pr { opacity: 1; transform: none; }
+  .pv9 .pr.free em { color: #111; }
+  .pv9 .pr .co { box-shadow: inset 0 0 0 2px rgba(0,0,0,.28); }
+  /* 10 outline box */
+  .pv10 .pr { padding: 5px 16px; border: 2px solid var(--c); border-radius: 4px; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
+  #pPick { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 96vw; background: rgba(13,13,15,.9); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px 10px; font: 600 13px Inter, Arial, sans-serif; color: #fff; }
+  #pPick button { background: #232738; border: 1px solid #343a52; color: #fff; padding: 6px 11px; border-radius: 6px; cursor: pointer; font: inherit; }
+  #pPick button.on { background: #1f8f5f; border-color: #2fbf85; }
   .chip.active { background: rgba(110,198,242,.3); color: var(--accent); }
 
   @media (max-width: 1000px) {
@@ -207,6 +246,7 @@
 </head>
 <body class="lv1">
 <div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="fillwrap"><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></span></div></div>
+<div id="pPick"><span>Цены:</span><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button data-v="10">10</button></div>
 <div id="live" aria-label="Живая лента"></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
@@ -240,22 +280,22 @@
 <main>
   <section class="page" id="page-inventory"></section>
   <section class="page" id="page-cases"><div class="fsec"><div class="free">
-    <a class="fc" href="#/cases" style="--c:#cd7f32"><img src="assets/free/bronze.webp" alt="Bronze"><b>Bronze</b><span>Free</span></a>
-    <a class="fc" href="#/cases" style="--c:#c3cad6"><img src="assets/free/silver.webp" alt="Silver"><b>Silver</b><span>Free</span></a>
-    <a class="fc" href="#/cases" style="--c:#f5b83d"><img src="assets/free/gold.webp" alt="Gold"><b>Gold</b><span>Free</span></a>
-    <a class="fc" href="#/cases" style="--c:#9db4d2"><img src="assets/free/platinum.webp" alt="Platinum"><b>Platinum</b><span>Free</span></a>
-    <a class="fc" href="#/cases" style="--c:#8fe3ff"><img src="assets/free/diamond.webp" alt="Diamond"><b>Diamond</b><span>Free</span></a>
+    <a class="fc" href="#/cases" style="--c:#cd7f32"><img src="assets/free/bronze.webp" alt="Bronze"><b>Bronze</b><span>Free</span><i class="pr free"><em>Free</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#c3cad6"><img src="assets/free/silver.webp" alt="Silver"><b>Silver</b><span>Free</span><i class="pr free"><em>Free</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#f5b83d"><img src="assets/free/gold.webp" alt="Gold"><b>Gold</b><span>Free</span><i class="pr free"><em>Free</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#9db4d2"><img src="assets/free/platinum.webp" alt="Platinum"><b>Platinum</b><span>Free</span><i class="pr free"><em>Free</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#8fe3ff"><img src="assets/free/diamond.webp" alt="Diamond"><b>Diamond</b><span>Free</span><i class="pr free"><em>Free</em></i></a>
   </div><div class="free more">
-    <a class="fc" href="#/cases" style="--c:#8fd8ff"><img src="assets/cases/frostbite.webp" alt="Frostbite"><b>Frostbite</b></a>
-    <a class="fc" href="#/cases" style="--c:#f0b25a"><img src="assets/cases/arcade.webp" alt="Arcade"><b>Arcade</b></a>
-    <a class="fc" href="#/cases" style="--c:#e0782a"><img src="assets/cases/harvest.webp" alt="Harvest"><b>Harvest</b></a>
-    <a class="fc" href="#/cases" style="--c:#5fd0ff"><img src="assets/cases/cryo.webp" alt="Cryo"><b>Cryo</b></a>
-    <a class="fc" href="#/cases" style="--c:#3fd1b0"><img src="assets/cases/jungle.webp" alt="Jungle"><b>Jungle</b></a>
-    <a class="fc" href="#/cases" style="--c:#7bbf4a"><img src="assets/cases/moss.webp" alt="Moss"><b>Moss</b></a>
-    <a class="fc" href="#/cases" style="--c:#d8892f"><img src="assets/cases/trail.webp" alt="Trail"><b>Trail</b></a>
-    <a class="fc" href="#/cases" style="--c:#e5483a"><img src="assets/cases/ember.webp" alt="Ember"><b>Ember</b></a>
-    <a class="fc" href="#/cases" style="--c:#7aa8ff"><img src="assets/cases/dragon.webp" alt="Ice Dragon"><b>Ice Dragon</b></a>
-    <a class="fc" href="#/cases" style="--c:#e0559a"><img src="assets/cases/neon-rain.webp" alt="Neon Rain"><b>Neon Rain</b></a>
+    <a class="fc" href="#/cases" style="--c:#8fd8ff"><img src="assets/cases/frostbite.webp" alt="Frostbite"><b>Frostbite</b><i class="pr"><span class="co"></span><em>49</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#f0b25a"><img src="assets/cases/arcade.webp" alt="Arcade"><b>Arcade</b><i class="pr"><span class="co"></span><em>79</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#e0782a"><img src="assets/cases/harvest.webp" alt="Harvest"><b>Harvest</b><i class="pr"><span class="co"></span><em>99</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#5fd0ff"><img src="assets/cases/cryo.webp" alt="Cryo"><b>Cryo</b><i class="pr"><span class="co"></span><em>149</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#3fd1b0"><img src="assets/cases/jungle.webp" alt="Jungle"><b>Jungle</b><i class="pr"><span class="co"></span><em>199</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#7bbf4a"><img src="assets/cases/moss.webp" alt="Moss"><b>Moss</b><i class="pr"><span class="co"></span><em>299</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#d8892f"><img src="assets/cases/trail.webp" alt="Trail"><b>Trail</b><i class="pr"><span class="co"></span><em>349</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#e5483a"><img src="assets/cases/ember.webp" alt="Ember"><b>Ember</b><i class="pr"><span class="co"></span><em>449</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#7aa8ff"><img src="assets/cases/dragon.webp" alt="Ice Dragon"><b>Ice Dragon</b><i class="pr"><span class="co"></span><em>599</em></i></a>
+    <a class="fc" href="#/cases" style="--c:#e0559a"><img src="assets/cases/neon-rain.webp" alt="Neon Rain"><b>Neon Rain</b><i class="pr"><span class="co"></span><em>899</em></i></a>
   </div></div></section>
   <section class="page" id="page-cases-author"></section>
     <section class="page" id="page-upgrades"></section>
@@ -474,6 +514,20 @@
   })();
 
 
+
+
+  /* price variant picker (temporary) */
+  (function () {
+    var btns = document.querySelectorAll('#pPick button');
+    function set(v) {
+      document.body.className = document.body.className.replace(/\bpv\d+\b/g, '').trim() + ' pv' + v;
+      btns.forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(v)); });
+      try { localStorage.setItem('priceVariant', v); } catch (e) {}
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.v); }); });
+    var saved = 1; try { saved = parseInt(localStorage.getItem('priceVariant'), 10) || 1; } catch (e) {}
+    set(saved >= 1 && saved <= 10 ? saved : 1);
+  })();
 
   /* live feed (demo drops from the skins catalogue) */
   (function () {
