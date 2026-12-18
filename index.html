@@ -319,7 +319,7 @@
   .pf-chip { font-size: 12px; font-weight: 700; color: rgba(255,255,255,.6); background: rgba(40,48,58,.6); border: 1px solid rgba(255,255,255,.1); padding: 5px 9px; }
   .pf-ic { width: 30px; height: 30px; background: none; border: 0; color: rgba(255,255,255,.85); cursor: pointer; padding: 5px; } .pf-ic:hover:not(:disabled) { background: rgba(255,255,255,.1); color: #fff; } .pf-ic:disabled { cursor: default; opacity: .8; }
   .pf-ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .pf-user { padding: 20px 18px 56px; }
+  .pf-user { padding: 20px 18px 20px; }
   .pf-push { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
   .pf-pi { width: 44px; height: 44px; background: rgba(40,48,58,.6); display: flex; align-items: center; justify-content: center; flex: none; } .pf-pi svg { width: 20px; height: 20px; fill: rgba(255,255,255,.65); }
   .pf-pt { flex: 1; display: flex; flex-direction: column; gap: 2px; } .pf-pt b { font-size: 13px; color: #fff; } .pf-pt span { font-size: 12px; color: rgba(255,255,255,.55); }
@@ -407,10 +407,7 @@
                 <button class="pf-ic" type="button" title="Настройки" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
                 <button class="pf-ic" type="button" id="pfOut" title="Выйти"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div></div>
         </div>
-        <div class="pf-card pf-push"><div class="pf-pi"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6.5V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v4.5L3 17.5V19h18v-1.5z"/></svg></div>
-          <div class="pf-pt"><b>Пуш-уведомления</b><span>Уникальные предложения</span></div>
-          <label class="pf-sw"><input type="checkbox" id="pfPush"><i></i></label></div>
-        <button class="pf-wide" type="button" id="pfNotif">Управление уведомлениями</button>
+        
       </div>
       <div class="pf-col">
         <div class="pf-card pf-bal"><div class="pf-h">Баланс<img src="assets/icons/pistol.svg" alt="" class="pf-hi"></div>
@@ -868,12 +865,9 @@
     $('pfGuest').hidden = false; $('pfMain').hidden = true;
     document.addEventListener('dcuser', function (e) { fill(e.detail); });
     $('pfOut').addEventListener('click', function () { fetch('/auth/logout', { method: 'POST' }).then(function () { location.hash = '#/cases'; location.reload(); }); });
-    var push = $('pfPush'); try { push.checked = localStorage.getItem('pushOn') === '1'; } catch (e) {}
-    push.addEventListener('change', function () { try { localStorage.setItem('pushOn', push.checked ? '1' : '0'); } catch (e) {} });
     function say(t, ok) { var m = $('pfMsg'); m.style.color = ok ? '#34d399' : '#fca5a5'; m.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { m.textContent = ''; }, 3500); }
     $('pfApply').addEventListener('click', function () { say($('pfCode').value.trim() ? 'Купоны пока не принимаются' : 'Введите код купона'); });
     $('pfTop').addEventListener('click', function () { say('Пополнение баланса скоро будет доступно'); });
-    $('pfNotif').addEventListener('click', function () { say('Настройки уведомлений скоро появятся'); });
   })();
   window.addEventListener('hashchange', route);
   route();
