@@ -164,7 +164,7 @@ app.get('/auth/steam/return', async (req, res) => {
 const DEV_FAKE = process.env.DEV_FAKE_LOGIN === '1';
 const DEV_ID = '76561190000000000';
 const isLocalReq = (req) => ['localhost', '127.0.0.1', '::1'].includes(req.hostname);
-const FAKE_USER = { steamId: DEV_ID, name: 'TestPlayer', avatar: '', coins: 1250, keys: 8 };
+const FAKE_USER = { steamId: DEV_ID, name: 'TestPlayer', avatar: '', coins: 0, keys: 25.77 };
 app.get('/auth/dev', (req, res) => {
   if (!DEV_FAKE || !isLocalReq(req)) return res.status(404).end();
   setSession(req, res, DEV_ID);

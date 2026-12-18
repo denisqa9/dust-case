@@ -101,15 +101,17 @@
 
   /* logged-in panel */
   .userbox { display: flex; align-items: center; gap: 0; height: 44px; }
-  .bal { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px; background: rgba(0,0,0,.28); font-weight: 600; font-size: 20px; }
-  .bal svg { width: 24px; height: 24px; }
-  .bal.coins { color: #5db4e8; }
-  .bal.keys { color: #3fe0a0; }
-  .bal.coins + .bal.keys { padding-left: 4px; }
-  .plus { width: 44px; height: 100%; border: 1px solid #2fbf85; background: linear-gradient(180deg, #236a4d, #185238); color: #66eab0; font-size: 26px; font-weight: 700; line-height: 1; cursor: pointer; border-radius: 0; margin-left: 0; transition: box-shadow .2s, background .2s; }
-  .plus:hover { box-shadow: inset 0 0 18px rgba(63,224,160,.55); background: linear-gradient(180deg, #2a7f5d, #1b6347); }
+  .bals { position: relative; display: flex; align-items: center; height: 100%; padding: 0 16px 0 90px; background: linear-gradient(90deg, rgba(25,28,34,0) 0%, rgba(30,33,39,.72) 45%, rgba(36,38,44,.9) 100%); font-family: "Oswald", sans-serif; font-weight: 500; }
+  .bals::before, .bals::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #3fd68a 70%); }
+  .bals::before { top: 0; } .bals::after { bottom: 0; }
+  .bal { display: flex; align-items: center; gap: 7px; height: 100%; font-size: 24px; letter-spacing: .2px; }
+  .bal svg { height: 24px; width: auto; flex: none; }
+  .bal.coins { color: #8fd8ff; margin-right: 18px; }
+  .bal.keys { color: #3fd68a; }
+  .plus { width: 44px; height: 100%; border: 1px solid #44c987; background: radial-gradient(circle at 50% 50%, #206f4a 0, #175037 62%, #133f2d 100%); color: #7de8ae; font-family: Arial, sans-serif; font-size: 30px; font-weight: 700; line-height: 1; cursor: pointer; border-radius: 0; margin: 0; transition: box-shadow .2s, background .2s; }
+  .plus:hover { box-shadow: inset 0 0 18px rgba(63,224,160,.55); background: radial-gradient(circle at 50% 50%, #2a8458 0, #1c6244 62%, #16513a 100%); }
   .bell { width: 48px; height: 100%; background: none; border: 0; cursor: pointer; display: grid; place-items: center; }
-  .bell svg { width: 24px; height: 24px; fill: #fff; }
+  .bell svg { width: 28px; height: 28px; fill: #fff; }
   .ava-wrap { position: relative; height: 100%; }
   .ava { width: 44px; height: 44px; padding: 0; border: 2px solid #a5e22a; background: #d63aa0; cursor: pointer; overflow: hidden; display: block; }
   .ava img { width: 100%; height: 100%; display: block; object-fit: cover; }
@@ -386,21 +388,21 @@
   (function () {
     var wrap = document.querySelector('.login-wrap');
     var loginBtn = document.getElementById('loginBtn');
-    var GUN = '<svg viewBox="0 0 24 24" fill="#5db4e8"><path d="M2 7h15l1.5 1.5H22v4h-3.2l-.8 5.5h-3.5l.6-4H9.3L8 17.2H4.6L5.7 12.5H2z"/></svg>';
-    var CUBE = '<svg viewBox="0 0 24 24" fill="#3fe0a0"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M12 11.5V22M12 11.5L3.7 7M12 11.5l8.3-4.5" stroke="#0f5a3d" stroke-width="1.3" fill="none"/></svg>';
+    var GUN = '<svg viewBox="0 0 30 16" fill="#8fd8ff"><path d="M1 1.5h24.5l3 3V8H17l-.7 3.4c-.2 1-1 1.6-2 1.6H12l-.5 2.5H6.3L8 8H1z"/><path d="M10.5 8.4h4.6v1.6h-4.6z" fill="#5a6d7a"/></svg>';
+    var CUBE = '<svg viewBox="0 0 24 26"><path d="M12 0.8l10.4 6v12.4L12 25.2 1.6 19.2V6.8z" fill="#3fc983"/><path d="M7.2 7.6c2.6 1.4 4.2 3.4 5 6M16.8 7.6c-2.6 1.4-4.2 3.4-5 6M12.2 13.6l-3.4 5.6M12.2 13.6l3.4 5.6" stroke="#14573b" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>';
     var BELL = '<svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6.5V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v4.5L3 17.5V19h18v-1.5z"/></svg>';
     function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
     function render(u) {
       var box = document.createElement('div'); box.className = 'userbox';
       box.innerHTML =
-        '<span class="bal coins">' + GUN + '<span class="v1"></span></span>' +
-        '<span class="bal keys">' + CUBE + '<span class="v2"></span></span>' +
+        '<div class="bals"><span class="bal coins">' + GUN + '<span class="v1"></span></span>' +
+        '<span class="bal keys">' + CUBE + '<span class="v2"></span></span></div>' +
         '<button class="plus" type="button" title="Пополнить">+</button>' +
         '<button class="bell" type="button" title="Уведомления">' + BELL + '</button>' +
         '<div class="ava-wrap"><button class="ava" type="button"><img alt=""></button>' +
         '<div class="menu"><div class="nick"></div><button type="button" class="logout">Выйти</button></div></div>';
       box.querySelector('.v1').textContent = fmt(u.coins);
-      box.querySelector('.v2').textContent = fmt(u.keys);
+      box.querySelector('.v2').textContent = Number(u.keys).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       box.querySelector('.nick').textContent = u.name;
       var img = box.querySelector('.ava img');
       if (/^https:\/\//.test(u.avatar)) img.src = u.avatar; else img.remove();
