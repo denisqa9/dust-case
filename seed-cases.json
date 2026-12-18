@@ -1,0 +1,466 @@
+{
+ "packs": [
+  {
+   "name": "Free",
+   "showTitle": false,
+   "cases": [
+    {
+     "name": "Bronze",
+     "image": "assets/free/bronze.webp",
+     "color": "#cd7f32",
+     "price": null
+    },
+    {
+     "name": "Silver",
+     "image": "assets/free/silver.webp",
+     "color": "#c3cad6",
+     "price": null
+    },
+    {
+     "name": "Gold",
+     "image": "assets/free/gold.webp",
+     "color": "#f5b83d",
+     "price": null
+    },
+    {
+     "name": "Platinum",
+     "image": "assets/free/platinum.webp",
+     "color": "#9db4d2",
+     "price": null
+    },
+    {
+     "name": "Diamond",
+     "image": "assets/free/diamond.webp",
+     "color": "#8fe3ff",
+     "price": null
+    }
+   ]
+  },
+  {
+   "name": "Seasonal Iceberg",
+   "showTitle": true,
+   "cases": [
+    {
+     "name": "Harvest",
+     "image": "assets/cases/harvest.webp",
+     "color": "#e0782a",
+     "price": 149
+    },
+    {
+     "name": "Neon Rain",
+     "image": "assets/cases/neon-rain.webp",
+     "color": "#e0559a",
+     "price": 249
+    },
+    {
+     "name": "Cryo",
+     "image": "assets/cases/cryo.webp",
+     "color": "#5fd0ff",
+     "price": 249
+    },
+    {
+     "name": "Arcade",
+     "image": "assets/cases/arcade.webp",
+     "color": "#f0b25a",
+     "price": 299
+    },
+    {
+     "name": "Ember",
+     "image": "assets/cases/ember.webp",
+     "color": "#e5483a",
+     "price": 359
+    },
+    {
+     "name": "Ice Dragon",
+     "image": "assets/cases/dragon.webp",
+     "color": "#7aa8ff",
+     "price": 400
+    },
+    {
+     "name": "Trail",
+     "image": "assets/cases/trail.webp",
+     "color": "#d8892f",
+     "price": 599
+    },
+    {
+     "name": "Moss",
+     "image": "assets/cases/moss.webp",
+     "color": "#7bbf4a",
+     "price": 599
+    },
+    {
+     "name": "Frostbite",
+     "image": "assets/cases/frostbite.webp",
+     "color": "#8fd8ff",
+     "price": 799
+    },
+    {
+     "name": "Jungle",
+     "image": "assets/cases/jungle.webp",
+     "color": "#3fd1b0",
+     "price": 999
+    }
+   ]
+  },
+  {
+   "name": "New Cases",
+   "showTitle": true,
+   "cases": [
+    {
+     "name": "Ancient Gods Case",
+     "image": "assets/cases2/ancient-gods-case.webp",
+     "color": "#d3d8aa",
+     "price": 200
+    },
+    {
+     "name": "Wave Chaser",
+     "image": "assets/cases2/wave-chaser.webp",
+     "color": "#d8c78c",
+     "price": 300
+    },
+    {
+     "name": "Neon Tides",
+     "image": "assets/cases2/neon-tides.webp",
+     "color": "#6ca6d8",
+     "price": 400
+    },
+    {
+     "name": "Overpass 24",
+     "image": "assets/cases2/overpass-24.webp",
+     "color": "#4fa4d8",
+     "price": 500
+    },
+    {
+     "name": "Garage Work",
+     "image": "assets/cases2/garage-work.webp",
+     "color": "#d86d86",
+     "price": 600
+    },
+    {
+     "name": "L'Adieu Fumé",
+     "image": "assets/cases2/l-adieu-fume.webp",
+     "color": "#73a5d8",
+     "price": 700
+    },
+    {
+     "name": "Inferno Vents",
+     "image": "assets/cases2/inferno-vents.webp",
+     "color": "#d8776a",
+     "price": 800
+    },
+    {
+     "name": "The Lake Collection",
+     "image": "assets/cases2/the-lake-collection.webp",
+     "color": "#5d7fd8",
+     "price": 900
+    },
+    {
+     "name": "X-Men",
+     "image": "assets/cases2/x-men.webp",
+     "color": "#d89b48",
+     "price": 1000
+    },
+    {
+     "name": "Falcon",
+     "image": "assets/cases2/falcon.webp",
+     "color": "#d8514d",
+     "price": 1200
+    },
+    {
+     "name": "Wakanda",
+     "image": "assets/cases2/wakanda.webp",
+     "color": "#d89959",
+     "price": 1400
+    },
+    {
+     "name": "Jet Ski",
+     "image": "assets/cases2/jet-ski.webp",
+     "color": "#879cd8",
+     "price": 1500
+    },
+    {
+     "name": "Tiger",
+     "image": "assets/cases2/tiger.webp",
+     "color": "#d89b58",
+     "price": 1700
+    },
+    {
+     "name": "Frozen City",
+     "image": "assets/cases2/frozen-city.webp",
+     "color": "#648dd8",
+     "price": 1800
+    },
+    {
+     "name": "Lava Rock",
+     "image": "assets/cases2/lava-rock.webp",
+     "color": "#d89355",
+     "price": 2000
+    },
+    {
+     "name": "Temple Gate",
+     "image": "assets/cases2/temple-gate.webp",
+     "color": "#d8cb8a",
+     "price": 2200
+    },
+    {
+     "name": "Blast",
+     "image": "assets/cases2/blast.webp",
+     "color": "#d89e60",
+     "price": 2400
+    },
+    {
+     "name": "Hellfire",
+     "image": "assets/cases2/hellfire.webp",
+     "color": "#d87330",
+     "price": 2600
+    },
+    {
+     "name": "Ruins",
+     "image": "assets/cases2/ruins.webp",
+     "color": "#d89b60",
+     "price": 2800
+    },
+    {
+     "name": "Skull Gate",
+     "image": "assets/cases2/skull-gate.webp",
+     "color": "#6391d8",
+     "price": 3000
+    }
+   ]
+  },
+  {
+   "name": "Dark Fantasy",
+   "showTitle": true,
+   "cases": [
+    {
+     "name": "Bone Garden",
+     "image": "assets/cases2/bone-garden.webp",
+     "color": "#49d8bc",
+     "price": 1100
+    },
+    {
+     "name": "Crimson Bloom",
+     "image": "assets/cases2/crimson-bloom.webp",
+     "color": "#d880b6",
+     "price": 1300
+    },
+    {
+     "name": "Storm Ring",
+     "image": "assets/cases2/storm-ring.webp",
+     "color": "#5088d8",
+     "price": 1900
+    },
+    {
+     "name": "Hex",
+     "image": "assets/cases2/hex.webp",
+     "color": "#7464d8",
+     "price": 2300
+    },
+    {
+     "name": "Dragon Keep",
+     "image": "assets/cases2/dragon-keep.webp",
+     "color": "#d86f27",
+     "price": 2900
+    }
+   ]
+  },
+  {
+   "name": "Knife",
+   "showTitle": true,
+   "cases": [
+    {
+     "name": "Night Bloom",
+     "image": "assets/cases2/night-bloom.webp",
+     "color": "#af52d8",
+     "price": 2200
+    },
+    {
+     "name": "Wild Hunt",
+     "image": "assets/cases2/wild-hunt.webp",
+     "color": "#d8656c",
+     "price": 2400
+    },
+    {
+     "name": "Crimson Ride",
+     "image": "assets/cases2/crimson-ride.webp",
+     "color": "#d85d4e",
+     "price": 2500
+    },
+    {
+     "name": "Spider Nest",
+     "image": "assets/cases2/spider-nest.webp",
+     "color": "#d8544e",
+     "price": 2600
+    },
+    {
+     "name": "Ember Crystal",
+     "image": "assets/cases2/ember-crystal.webp",
+     "color": "#d85143",
+     "price": 2700
+    },
+    {
+     "name": "Tiger Tooth",
+     "image": "assets/cases2/tiger-tooth.webp",
+     "color": "#d88f40",
+     "price": 2800
+    },
+    {
+     "name": "Dragon Blade",
+     "image": "assets/cases2/dragon-blade.webp",
+     "color": "#d88939",
+     "price": 2900
+    },
+    {
+     "name": "Sapphire Hoard",
+     "image": "assets/cases2/sapphire-hoard.webp",
+     "color": "#4a4cd8",
+     "price": 3000
+    }
+   ]
+  },
+  {
+   "name": "Agents",
+   "showTitle": true,
+   "cases": [
+    {
+     "name": "Birdhouse",
+     "image": "assets/cases2/birdhouse.webp",
+     "color": "#d8a35d",
+     "price": 900
+    },
+    {
+     "name": "Spring Operative",
+     "image": "assets/cases2/spring-operative.webp",
+     "color": "#d8b667",
+     "price": 1200
+    },
+    {
+     "name": "Masked Rose",
+     "image": "assets/cases2/masked-rose.webp",
+     "color": "#d8796b",
+     "price": 1500
+    },
+    {
+     "name": "Blue Agent",
+     "image": "assets/cases2/blue-agent.webp",
+     "color": "#688ed8",
+     "price": 1800
+    },
+    {
+     "name": "Danger Zone",
+     "image": "assets/cases2/danger-zone.webp",
+     "color": "#d85b6c",
+     "price": 2100
+    }
+   ]
+  },
+  {
+   "name": "Locations",
+   "showTitle": true,
+   "cases": [
+    {
+     "name": "Safehouse",
+     "image": "assets/cases2/safehouse.webp",
+     "color": "#d8b167",
+     "price": 600
+    },
+    {
+     "name": "Neon Garage",
+     "image": "assets/cases2/neon-garage.webp",
+     "color": "#d86d86",
+     "price": 700
+    },
+    {
+     "name": "Ghost Town",
+     "image": "assets/cases2/ghost-town.webp",
+     "color": "#d87f4d",
+     "price": 800
+    },
+    {
+     "name": "Toxic Plant",
+     "image": "assets/cases2/toxic-plant.webp",
+     "color": "#bcd85e",
+     "price": 1000
+    },
+    {
+     "name": "Poppy Field",
+     "image": "assets/cases2/poppy-field.webp",
+     "color": "#d86f4d",
+     "price": 1100
+    },
+    {
+     "name": "Lily Tomb",
+     "image": "assets/cases2/lily-tomb.webp",
+     "color": "#d8677f",
+     "price": 1300
+    },
+    {
+     "name": "Jungle Temple",
+     "image": "assets/cases2/jungle-temple.webp",
+     "color": "#d8ab5c",
+     "price": 1400
+    },
+    {
+     "name": "Turbine",
+     "image": "assets/cases2/turbine.webp",
+     "color": "#d8776a",
+     "price": 1600
+    },
+    {
+     "name": "Shattered Star",
+     "image": "assets/cases2/shattered-star.webp",
+     "color": "#945dd8",
+     "price": 1700
+    },
+    {
+     "name": "Blueprint Lab",
+     "image": "assets/cases2/blueprint-lab.webp",
+     "color": "#49a8d8",
+     "price": 1900
+    }
+   ]
+  },
+  {
+   "name": "Farm",
+   "showTitle": true,
+   "cases": [
+    {
+     "name": "Apple Harvest",
+     "image": "assets/cases2/apple-harvest.webp",
+     "color": "#d87b45",
+     "price": 49
+    },
+    {
+     "name": "Beast Chains",
+     "image": "assets/cases2/beast-chains.webp",
+     "color": "#9ad8c1",
+     "price": 99
+    },
+    {
+     "name": "Starship",
+     "image": "assets/cases2/starship.webp",
+     "color": "#4885d8",
+     "price": 149
+    },
+    {
+     "name": "Orbit Helmet",
+     "image": "assets/cases2/orbit-helmet.webp",
+     "color": "#d8883c",
+     "price": 199
+    },
+    {
+     "name": "Neon Rider",
+     "image": "assets/cases2/neon-rider.webp",
+     "color": "#7e7dd8",
+     "price": 249
+    },
+    {
+     "name": "Skull Chains",
+     "image": "assets/cases2/skull-chains.webp",
+     "color": "#d84149",
+     "price": 299
+    }
+   ]
+  }
+ ]
+}

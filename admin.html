@@ -107,6 +107,21 @@
   .dl { display: flex; gap: 8px; flex-wrap: wrap; }
   .dl a.btn { text-decoration: none; display: inline-block; }
 
+
+  /* cases */
+  .sk.off { opacity: .45; }
+  .sk .pr { color: #34d399; font-size: 12px; font-weight: 600; }
+  .frm label { display: block; color: var(--mu); font-size: 12px; margin: 12px 0 4px; }
+  .frm .row2 { display: flex; gap: 8px; } .frm .row2 > * { flex: 1; }
+  .frm input[type=color] { padding: 2px; height: 32px; }
+  .frm .chk { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--tx); font-size: 13px; }
+  .frm .chk input { width: auto; }
+  .frm .acts { display: flex; gap: 8px; margin-top: 18px; }
+  .drop { margin-top: 10px; border: 1px dashed rgba(255,255,255,.25); border-radius: 8px; padding: 12px; text-align: center; background: var(--card); }
+  .drop img { max-width: 100%; max-height: 220px; display: block; margin: 0 auto 8px; }
+  .prow { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .prow input[type=text] { flex: 1; } .prow input[type=number] { width: 64px; } .prow .chk2 { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--mu); white-space: nowrap; } .prow .chk2 input { width: auto; }
+
   @media (max-width: 760px) {
     .layout { display: block; }
     nav.side { width: auto; height: auto; position: static; flex-direction: row; gap: 4px; padding: 10px; border-right: 0; border-bottom: 1px solid var(--bd); }
@@ -133,6 +148,8 @@
     <button data-tab="stats" class="active"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>Статистика</button>
     <button data-tab="users"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 4.5a4 4 0 010 7M22 21c0-3-1.7-5-4.5-6"/></svg>Игроки</button>
     <button data-tab="skins"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Скины</button>
+    <button data-tab="cases"><svg class="i" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Кейсы</button>
+    <button data-tab="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Настройки</button>
     <button class="bottom" id="logout"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Выйти</button>
   </nav>
   <main>
@@ -170,6 +187,26 @@
       </div>
       <div class="sgrid" id="skGrid"></div>
       <div class="pager"><span class="muted" id="skInfo"></span><button class="btn" id="skPrev">←</button><button class="btn" id="skNext">→</button></div>
+    </div>
+    <div id="tab-cases" class="hidden">
+      <h1 class="pt">Кейсы <span class="muted" id="csTotal"></span></h1>
+      <div class="toolbar">
+        <input id="csQ" placeholder="Поиск по названию">
+        <select id="csPack"><option value="">Все категории</option></select>
+        <button class="btn primary" id="csNew">+ Новый кейс</button>
+        <button class="btn" id="csPacks">Категории</button>
+      </div>
+      <div class="sgrid" id="csGrid"></div>
+    </div>
+    <div id="tab-settings" class="hidden">
+      <h1 class="pt">Настройки</h1>
+      <div class="panel" style="max-width:460px">
+        <h2>Курс токена</h2>
+        <div class="muted" style="margin-bottom:10px">Сколько рублей стоит 1 токен. Используется при пополнении и при оценке скинов.</div>
+        <div class="row"><span style="flex:none;align-self:center">1 токен =</span><input id="rate" type="number" step="0.01" min="0.01"><span style="flex:none;align-self:center">₽</span><button class="btn primary" id="rateSave">Сохранить</button></div>
+        <div class="err" id="rateMsg"></div>
+        <div class="muted" id="rateEx"></div>
+      </div>
     </div>
   </main>
 </section>
@@ -213,7 +250,9 @@
       $('tab-stats').classList.toggle('hidden', b.dataset.tab !== 'stats');
       $('tab-users').classList.toggle('hidden', b.dataset.tab !== 'users');
       $('tab-skins').classList.toggle('hidden', b.dataset.tab !== 'skins');
-      if (b.dataset.tab === 'stats') loadStats(); else if (b.dataset.tab === 'users') loadUsers(); else initSkins();
+      $('tab-cases').classList.toggle('hidden', b.dataset.tab !== 'cases');
+      $('tab-settings').classList.toggle('hidden', b.dataset.tab !== 'settings');
+      if (b.dataset.tab === 'stats') loadStats(); else if (b.dataset.tab === 'users') loadUsers(); else if (b.dataset.tab === 'cases') loadCases(); else if (b.dataset.tab === 'settings') loadSettings(); else initSkins();
     });
   });
 
@@ -377,6 +416,158 @@
     dr.appendChild(kv);
     dr.classList.remove('hidden'); $('drawerBg').classList.remove('hidden');
   }
+
+
+  /* cases management */
+  var cs = { packs: [], cases: [] };
+  function packName(id) { var p = cs.packs.filter(function (x) { return x.id === id; })[0]; return p ? p.name : '—'; }
+  function loadCases() {
+    return api('GET', '/admin/api/cases').then(function (d) {
+      cs = d;
+      var sel = $('csPack'), cur = sel.value; sel.textContent = '';
+      var o0 = el('option', '', 'Все категории'); o0.value = ''; sel.appendChild(o0);
+      d.packs.forEach(function (p) { var o = el('option', '', p.name); o.value = p.id; sel.appendChild(o); });
+      sel.value = cur; renderCases();
+    }).catch(function (e) { $('csGrid').textContent = e.message === 'no_database' ? 'База данных не подключена' : 'Ошибка загрузки'; });
+  }
+  function renderCases() {
+    var q = $('csQ').value.trim().toLowerCase(), pk = $('csPack').value, g = $('csGrid'); g.textContent = '';
+    var list = cs.cases.filter(function (c) { return (!q || c.name.toLowerCase().indexOf(q) >= 0) && (!pk || String(c.packId) === pk); });
+    cs.packs.forEach(function (p) {
+      var inPack = list.filter(function (c) { return c.packId === p.id; }).sort(function (a, b) { return (a.price || 0) - (b.price || 0); });
+      inPack.forEach(function (c) {
+        var d = el('div', 'sk' + (c.active ? '' : ' off')); d.style.setProperty('--c', c.color);
+        var im = el('div', 'im'); var i = el('img'); i.alt = ''; i.loading = 'lazy'; i.src = c.image; im.appendChild(i); d.appendChild(im);
+        d.appendChild(el('div', 'nm', c.name));
+        var meta = el('div', 'wp', p.name + (c.active ? '' : ' · скрыт')); d.appendChild(meta);
+        d.appendChild(el('div', 'pr', c.price ? fmt(c.price) : 'Бесплатный'));
+        d.addEventListener('click', function () { openCase(c); });
+        g.appendChild(d);
+      });
+    });
+    $('csTotal').textContent = list.length + ' / ' + cs.cases.length;
+    if (!list.length) g.appendChild(el('div', 'muted', 'Ничего не найдено'));
+  }
+  $('csQ').addEventListener('input', renderCases);
+  $('csPack').addEventListener('change', renderCases);
+  $('csNew').addEventListener('click', function () { openCase(null); });
+
+  /* read an image file, shrink to 600px, return webp data URL + accent colour */
+  function prepImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, 600 / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var cx = c.getContext('2d'); cx.drawImage(im, 0, 0, w, h);
+        var data = cx.getImageData(0, 0, w, h).data, r = 0, g = 0, b = 0, n = 0;
+        for (var i = 0; i < data.length; i += 16) {
+          if (data[i + 3] < 200) continue;
+          var R = data[i], G = data[i + 1], B = data[i + 2], mx = Math.max(R, G, B), mn = Math.min(R, G, B);
+          if (mx > 100 && (mx - mn) / mx > 0.35) { r += R; g += G; b += B; n++; }
+        }
+        var col = '#9db4d2';
+        if (n) { var f = 1; var m = Math.max(r / n, g / n, b / n); f = 218 / Math.max(m, 1); col = '#' + [r, g, b].map(function (v) { return Math.min(255, Math.round(v / n * f)).toString(16).padStart(2, '0'); }).join(''); }
+        var out = c.toDataURL('image/webp', 0.88);
+        if (out.indexOf('data:image/webp') !== 0) out = c.toDataURL('image/png');
+        URL.revokeObjectURL(url); resolve({ data: out, color: col });
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('bad_image')); };
+      im.src = url;
+    });
+  }
+
+  function field(frm, label, node) { frm.appendChild(el('label', '', label)); frm.appendChild(node); return node; }
+  function openCase(c) {
+    var dr = $('drawer'); dr.textContent = '';
+    var x = el('button', 'btn close', '✕'); x.addEventListener('click', closeDrawer); dr.appendChild(x);
+    var h = el('h2', '', c ? 'Кейс: ' + c.name : 'Новый кейс'); h.style.cssText = 'margin:0;font-size:18px;font-weight:500'; dr.appendChild(h);
+    var frm = el('div', 'frm'); dr.appendChild(frm);
+    var newImg = null;
+
+    var drop = el('div', 'drop'); var pv = el('img'); pv.alt = ''; if (c) pv.src = c.image; else pv.style.display = 'none'; drop.appendChild(pv);
+    var file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*';
+    drop.appendChild(file); drop.appendChild(el('div', 'muted', 'PNG / WebP / AVIF с прозрачным фоном, сожмётся до 600 px')); frm.appendChild(drop);
+
+    var name = document.createElement('input'); name.maxLength = 40; name.value = c ? c.name : ''; name.placeholder = 'Название (на английском)';
+    field(frm, 'Название', name);
+    var pack = document.createElement('select'); cs.packs.forEach(function (p) { var o = el('option', '', p.name); o.value = p.id; pack.appendChild(o); });
+    if (c) pack.value = c.packId; field(frm, 'Категория', pack);
+    var r2 = el('div', 'row2'); frm.appendChild(r2);
+    var pw = document.createElement('div'), cw = document.createElement('div');
+    var price = document.createElement('input'); price.type = 'number'; price.min = 0; price.placeholder = 'пусто = бесплатный'; price.value = c && c.price ? c.price : '';
+    var color = document.createElement('input'); color.type = 'color'; color.value = c ? c.color : '#9db4d2';
+    pw.appendChild(el('label', '', 'Цена')); pw.appendChild(price); cw.appendChild(el('label', '', 'Цвет (линия и свечение)')); cw.appendChild(color);
+    r2.appendChild(pw); r2.appendChild(cw);
+    var chk = el('label', 'chk'); var act = document.createElement('input'); act.type = 'checkbox'; act.checked = c ? c.active : true;
+    chk.appendChild(act); chk.appendChild(document.createTextNode('Показывать на сайте')); frm.appendChild(chk);
+    var msg = el('div', 'err'); frm.appendChild(msg);
+    var acts = el('div', 'acts'); frm.appendChild(acts);
+    var save = el('button', 'btn primary', c ? 'Сохранить' : 'Создать'); acts.appendChild(save);
+    var del = null;
+    if (c) { del = el('button', 'btn danger', 'Удалить'); acts.appendChild(del); }
+
+    file.addEventListener('change', function () {
+      if (!file.files[0]) return; msg.textContent = '';
+      prepImage(file.files[0]).then(function (r) { newImg = r.data; pv.src = r.data; pv.style.display = 'block'; color.value = r.color; })
+        .catch(function () { msg.textContent = 'Не удалось прочитать картинку'; });
+    });
+    save.addEventListener('click', function () {
+      msg.textContent = '';
+      if (!name.value.trim()) { msg.textContent = 'Введите название'; return; }
+      if (!c && !newImg) { msg.textContent = 'Загрузите картинку'; return; }
+      var body = { name: name.value, packId: parseInt(pack.value, 10), price: price.value, color: color.value, active: act.checked };
+      if (newImg) body.imageData = newImg;
+      save.disabled = true;
+      api(c ? 'PUT' : 'POST', '/admin/api/cases' + (c ? '/' + c.id : ''), body)
+        .then(function () { closeDrawer(); return loadCases(); })
+        .catch(function (e) { save.disabled = false; msg.textContent = e.message === 'bad_image' ? 'Картинка не подошла (до 2.5 МБ)' : 'Ошибка сохранения'; });
+    });
+    if (del) del.addEventListener('click', function () {
+      if (!confirm('Удалить кейс «' + c.name + '» навсегда? Чтобы просто скрыть его с сайта, снимите галочку «Показывать».')) return;
+      api('DELETE', '/admin/api/cases/' + c.id).then(function () { closeDrawer(); return loadCases(); }).catch(function () { msg.textContent = 'Ошибка удаления'; });
+    });
+    dr.classList.remove('hidden'); $('drawerBg').classList.remove('hidden');
+  }
+
+  /* packs */
+  $('csPacks').addEventListener('click', openPacks);
+  function openPacks() {
+    var dr = $('drawer'); dr.textContent = '';
+    var x = el('button', 'btn close', '✕'); x.addEventListener('click', closeDrawer); dr.appendChild(x);
+    var h = el('h2', '', 'Категории'); h.style.cssText = 'margin:0 0 6px;font-size:18px;font-weight:500'; dr.appendChild(h);
+    dr.appendChild(el('div', 'muted', 'Порядок — по номеру (меньше = выше). Внутри категории кейсы сами сортируются от дешёвых к дорогим.'));
+    var msg = el('div', 'err'); var box = el('div', ''); box.style.marginTop = '14px'; dr.appendChild(box);
+    cs.packs.slice().sort(function (a, b) { return a.sort - b.sort; }).forEach(function (p) {
+      var row = el('div', 'prow');
+      var nm = document.createElement('input'); nm.type = 'text'; nm.maxLength = 40; nm.value = p.name;
+      var so = document.createElement('input'); so.type = 'number'; so.value = p.sort; so.title = 'Порядок';
+      var tl = el('label', 'chk2'); var tc = document.createElement('input'); tc.type = 'checkbox'; tc.checked = p.showTitle; tl.appendChild(tc); tl.appendChild(document.createTextNode('заголовок'));
+      var sv = el('button', 'btn', 'OK'); var dl = el('button', 'btn danger', '✕');
+      row.appendChild(nm); row.appendChild(so); row.appendChild(tl); row.appendChild(sv); row.appendChild(dl); box.appendChild(row);
+      sv.addEventListener('click', function () { msg.textContent = ''; api('PUT', '/admin/api/packs/' + p.id, { name: nm.value, sort: so.value, showTitle: tc.checked }).then(function () { return loadCases(); }).then(openPacks).catch(function () { msg.textContent = 'Ошибка сохранения'; }); });
+      dl.addEventListener('click', function () {
+        if (!confirm('Удалить категорию «' + p.name + '»?')) return;
+        api('DELETE', '/admin/api/packs/' + p.id).then(function () { return loadCases(); }).then(openPacks).catch(function (e) { msg.textContent = e.message === 'pack_not_empty' ? 'Нельзя удалить: в категории есть кейсы' : 'Ошибка удаления'; });
+      });
+    });
+    dr.appendChild(el('h3', '', 'Новая категория'));
+    var nr = el('div', 'row'); var ni = document.createElement('input'); ni.maxLength = 40; ni.placeholder = 'Название (на английском)';
+    var nb = el('button', 'btn primary', 'Добавить'); nr.appendChild(ni); nr.appendChild(nb); dr.appendChild(nr); dr.appendChild(msg);
+    nb.addEventListener('click', function () { if (!ni.value.trim()) return; api('POST', '/admin/api/packs', { name: ni.value }).then(function () { return loadCases(); }).then(openPacks).catch(function () { msg.textContent = 'Ошибка'; }); });
+    dr.classList.remove('hidden'); $('drawerBg').classList.remove('hidden');
+  }
+
+
+  /* settings: exchange rate */
+  function rateEx() { var v = parseFloat($('rate').value); $('rateEx').textContent = v > 0 ? 'Пример: 1000 токенов = ' + fmt(Math.round(v * 1000 * 100) / 100) + ' ₽, 1000 ₽ = ' + fmt(Math.round(1000 / v * 100) / 100) + ' токенов' : ''; }
+  function loadSettings() { api('GET', '/admin/api/settings').then(function (d) { $('rate').value = d.rubPerToken; rateEx(); }).catch(function () { $('rateMsg').textContent = 'База данных не подключена'; }); }
+  $('rate').addEventListener('input', rateEx);
+  $('rateSave').addEventListener('click', function () {
+    $('rateMsg').textContent = '';
+    api('PUT', '/admin/api/settings', { rubPerToken: parseFloat($('rate').value) }).then(function () { $('rateMsg').style.color = '#34d399'; $('rateMsg').textContent = 'Сохранено'; setTimeout(function () { $('rateMsg').textContent = ''; $('rateMsg').style.color = ''; }, 1500); })
+      .catch(function () { $('rateMsg').textContent = 'Введите число больше 0'; });
+  });
 
   fetch('/admin/api/session', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (s) {
     if (s.authed) showApp(); else { showLogin(); if (!s.configured) $('loginErr').textContent = 'Не заданы ADMIN_LOGIN и ADMIN_PASSWORD в Railway'; }

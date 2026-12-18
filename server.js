@@ -14,6 +14,10 @@ if (!SECRET) { console.error('SESSION_SECRET is not set'); process.exit(1); }
 
 const pool = process.env.DATABASE_URL ? new Pool({ connectionString: process.env.DATABASE_URL, max: 5 }) : null;
 
+function readSeed() {
+  try { return JSON.parse(require('fs').readFileSync(path.join(__dirname, 'seed-cases.json'), 'utf8')); } catch (e) { return { packs: [] }; }
+}
+
 async function initDb() {
   if (!pool) { console.warn('DATABASE_URL is not set: running without database'); return; }
   await pool.query(`
@@ -47,6 +51,38 @@ async function initDb() {
       admin         TEXT NOT NULL,
       created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
     )`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS case_packs (
+      id         SERIAL PRIMARY KEY,
+      name       TEXT NOT NULL,
+      show_title BOOLEAN NOT NULL DEFAULT true,
+      sort       INT NOT NULL DEFAULT 0
+    )`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS cases (
+      id         SERIAL PRIMARY KEY,
+      pack_id    INT NOT NULL REFERENCES case_packs(id) ON DELETE CASCADE,
+      name       TEXT NOT NULL,
+      price      INT,
+      color      TEXT NOT NULL DEFAULT '#9db4d2',
+      image      TEXT NOT NULL DEFAULT '',
+      image_data BYTEA,
+      image_ver  BIGINT NOT NULL DEFAULT 0,
+      active     BOOLEAN NOT NULL DEFAULT true,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)`);
+  await pool.query(`INSERT INTO settings (key, value) VALUES ('rub_per_token', '1') ON CONFLICT DO NOTHING`);
+  const have = (await pool.query('SELECT count(*)::int AS n FROM case_packs')).rows[0].n;
+  if (!have) {
+    const seed = readSeed();
+    for (let i = 0; i < seed.packs.length; i++) {
+      const p = seed.packs[i];
+      const pid = (await pool.query('INSERT INTO case_packs (name, show_title, sort) VALUES ($1,$2,$3) RETURNING id', [p.name, p.showTitle, i])).rows[0].id;
+      for (const c of p.cases) await pool.query('INSERT INTO cases (pack_id, name, price, color, image) VALUES ($1,$2,$3,$4,$5)', [pid, c.name, c.price, c.color, c.image]);
+    }
+    console.log('Cases seeded');
+  }
   console.log('Database ready');
 }
 
@@ -330,6 +366,150 @@ app.post('/admin/api/users/:id/notes', requireAdmin, adminJson, async (req, res)
     const id = req.params.id, body = String((req.body && req.body.body) || '').trim().slice(0, 1000);
     if (!/^\d{17}$/.test(id) || !body) return res.status(400).json({ error: 'bad_request' });
     await pool.query('INSERT INTO user_notes (steam_id, author, body) VALUES ($1,$2,$3)', [id, ADMIN_LOGIN, body]);
+    res.json({ ok: true });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+
+
+
+/* ---------- exchange rate: 1 token = rubPerToken RUB (top-ups, skin valuation) ---------- */
+async function getRate() {
+  if (!pool) return 1;
+  try { const r = await pool.query("SELECT value FROM settings WHERE key='rub_per_token'"); const v = parseFloat(r.rows[0] && r.rows[0].value); return v > 0 ? v : 1; } catch (e) { return 1; }
+}
+app.get('/api/config', async (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ rubPerToken: await getRate() }); });
+app.get('/admin/api/settings', requireAdmin, async (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ rubPerToken: await getRate() }); });
+app.put('/admin/api/settings', requireAdmin, adminJson, async (req, res) => {
+  try {
+    const v = parseFloat(req.body && req.body.rubPerToken);
+    if (!(v > 0 && v <= 1000000)) return res.status(400).json({ error: 'bad_request' });
+    await pool.query("INSERT INTO settings (key, value) VALUES ('rub_per_token', $1) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value", [String(Math.round(v * 10000) / 10000)]);
+    res.json({ ok: true });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+
+/* ---------- cases (public + admin) ---------- */
+const caseUrl = (c) => (c.image_data_present ? '/api/case-img/' + c.id + '?v=' + c.image_ver : c.image);
+const priceOrder = (a, b) => ((a.price == null ? -1 : a.price) - (b.price == null ? -1 : b.price)) || (a.id - b.id);
+
+app.get('/api/cases', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    if (!pool) {
+      const seed = readSeed();
+      return res.json({ packs: seed.packs.map((p, i) => ({ id: i, name: p.name, showTitle: p.showTitle, cases: p.cases.map((c, k) => ({ id: k, name: c.name, price: c.price, color: c.color, image: c.image })).sort(priceOrder) })) });
+    }
+    const packs = (await pool.query('SELECT id, name, show_title, sort FROM case_packs ORDER BY sort, id')).rows;
+    const cs = (await pool.query('SELECT id, pack_id, name, price, color, image, image_ver, (image_data IS NOT NULL) AS image_data_present FROM cases WHERE active ORDER BY id')).rows;
+    res.json({ packs: packs.map((p) => ({ id: p.id, name: p.name, showTitle: p.show_title, cases: cs.filter((c) => c.pack_id === p.id).map((c) => ({ id: c.id, name: c.name, price: c.price, color: c.color, image: caseUrl(c) })).sort(priceOrder) })).filter((p) => p.cases.length) });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+
+app.get('/api/case-img/:id', async (req, res) => {
+  try {
+    if (!pool || !/^\d+$/.test(req.params.id)) return res.status(404).end();
+    const r = await pool.query('SELECT image_data FROM cases WHERE id=$1', [req.params.id]);
+    const buf = r.rows[0] && r.rows[0].image_data;
+    if (!buf) return res.status(404).end();
+    const type = buf.slice(0, 4).toString() === 'RIFF' ? 'image/webp' : buf[0] === 0x89 ? 'image/png' : 'image/jpeg';
+    res.set({ 'Content-Type': type, 'Cache-Control': 'public, max-age=31536000, immutable' });
+    res.send(buf);
+  } catch (e) { res.status(500).end(); }
+});
+
+const caseJson = express.json({ limit: '4mb' });
+const HEX = /^#[0-9a-f]{6}$/i;
+function parseImage(dataUrl) {
+  const m = /^data:image\/(png|webp|jpeg);base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl || ''));
+  if (!m) return null;
+  const buf = Buffer.from(m[2], 'base64');
+  if (buf.length < 100 || buf.length > 2.5 * 1024 * 1024) return null;
+  const ok = (m[1] === 'png' && buf[0] === 0x89 && buf[1] === 0x50) || (m[1] === 'webp' && buf.slice(0, 4).toString() === 'RIFF') || (m[1] === 'jpeg' && buf[0] === 0xff && buf[1] === 0xd8);
+  return ok ? buf : null;
+}
+function readCase(b) {
+  const name = String((b && b.name) || '').trim().slice(0, 40);
+  const pack = parseInt(b && b.packId, 10);
+  let price = null;
+  if (b && b.price !== '' && b.price != null) { price = parseInt(b.price, 10); if (!Number.isFinite(price) || price < 0 || price > 10000000) return null; }
+  const color = HEX.test(b && b.color) ? b.color : '#9db4d2';
+  if (!name || !Number.isFinite(pack)) return null;
+  return { name, pack, price: price || null, color, active: !(b && b.active === false) };
+}
+const caseRow = (c) => ({ id: c.id, packId: c.pack_id, name: c.name, price: c.price, color: c.color, image: caseUrl(c), active: c.active });
+
+app.get('/admin/api/cases', requireAdmin, async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const packs = (await pool.query('SELECT id, name, show_title, sort FROM case_packs ORDER BY sort, id')).rows;
+    const cs = (await pool.query('SELECT id, pack_id, name, price, color, image, image_ver, active, (image_data IS NOT NULL) AS image_data_present FROM cases ORDER BY id')).rows;
+    res.json({ packs: packs.map((p) => ({ id: p.id, name: p.name, showTitle: p.show_title, sort: p.sort })), cases: cs.map(caseRow) });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+app.post('/admin/api/cases', requireAdmin, caseJson, async (req, res) => {
+  try {
+    const c = readCase(req.body), img = parseImage(req.body && req.body.imageData);
+    if (!c || !img) return res.status(400).json({ error: c ? 'bad_image' : 'bad_request' });
+    if (!(await pool.query('SELECT 1 FROM case_packs WHERE id=$1', [c.pack])).rowCount) return res.status(400).json({ error: 'bad_pack' });
+    const r = await pool.query('INSERT INTO cases (pack_id, name, price, color, image_data, image_ver, active) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id', [c.pack, c.name, c.price, c.color, img, Date.now(), c.active]);
+    res.json({ ok: true, id: r.rows[0].id });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+app.put('/admin/api/cases/:id', requireAdmin, caseJson, async (req, res) => {
+  try {
+    if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ error: 'bad_request' });
+    const c = readCase(req.body);
+    if (!c) return res.status(400).json({ error: 'bad_request' });
+    if (!(await pool.query('SELECT 1 FROM case_packs WHERE id=$1', [c.pack])).rowCount) return res.status(400).json({ error: 'bad_pack' });
+    let r;
+    if (req.body.imageData) {
+      const img = parseImage(req.body.imageData);
+      if (!img) return res.status(400).json({ error: 'bad_image' });
+      r = await pool.query('UPDATE cases SET pack_id=$1, name=$2, price=$3, color=$4, active=$5, image_data=$6, image_ver=$7 WHERE id=$8', [c.pack, c.name, c.price, c.color, c.active, img, Date.now(), req.params.id]);
+    } else {
+      r = await pool.query('UPDATE cases SET pack_id=$1, name=$2, price=$3, color=$4, active=$5 WHERE id=$6', [c.pack, c.name, c.price, c.color, c.active, req.params.id]);
+    }
+    if (!r.rowCount) return res.status(404).json({ error: 'not_found' });
+    res.json({ ok: true });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+app.delete('/admin/api/cases/:id', requireAdmin, async (req, res) => {
+  try {
+    if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ error: 'bad_request' });
+    await pool.query('DELETE FROM cases WHERE id=$1', [req.params.id]);
+    res.json({ ok: true });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+function readPack(b) {
+  const name = String((b && b.name) || '').trim().slice(0, 40);
+  const sort = parseInt(b && b.sort, 10);
+  if (!name) return null;
+  return { name, showTitle: !(b && b.showTitle === false), sort: Number.isFinite(sort) ? sort : 0 };
+}
+app.post('/admin/api/packs', requireAdmin, adminJson, async (req, res) => {
+  try {
+    const p = readPack(req.body);
+    if (!p) return res.status(400).json({ error: 'bad_request' });
+    const mx = (await pool.query('SELECT coalesce(max(sort), -1)::int AS m FROM case_packs')).rows[0].m;
+    const r = await pool.query('INSERT INTO case_packs (name, show_title, sort) VALUES ($1,$2,$3) RETURNING id', [p.name, p.showTitle, mx + 1]);
+    res.json({ ok: true, id: r.rows[0].id });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+app.put('/admin/api/packs/:id', requireAdmin, adminJson, async (req, res) => {
+  try {
+    const p = readPack(req.body);
+    if (!p || !/^\d+$/.test(req.params.id)) return res.status(400).json({ error: 'bad_request' });
+    const r = await pool.query('UPDATE case_packs SET name=$1, show_title=$2, sort=$3 WHERE id=$4', [p.name, p.showTitle, p.sort, req.params.id]);
+    if (!r.rowCount) return res.status(404).json({ error: 'not_found' });
+    res.json({ ok: true });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+app.delete('/admin/api/packs/:id', requireAdmin, async (req, res) => {
+  try {
+    if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ error: 'bad_request' });
+    const n = (await pool.query('SELECT count(*)::int AS n FROM cases WHERE pack_id=$1', [req.params.id])).rows[0].n;
+    if (n) return res.status(409).json({ error: 'pack_not_empty' });
+    await pool.query('DELETE FROM case_packs WHERE id=$1', [req.params.id]);
     res.json({ ok: true });
   } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
 });
