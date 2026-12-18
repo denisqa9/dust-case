@@ -160,9 +160,21 @@ app.get('/auth/steam/return', async (req, res) => {
   }
 });
 
+/* local-only test login: active only when DEV_FAKE_LOGIN=1 AND the request host is localhost */
+const DEV_FAKE = process.env.DEV_FAKE_LOGIN === '1';
+const DEV_ID = '76561190000000000';
+const isLocalReq = (req) => ['localhost', '127.0.0.1', '::1'].includes(req.hostname);
+const FAKE_USER = { steamId: DEV_ID, name: 'TestPlayer', avatar: '', coins: 1250, keys: 8 };
+app.get('/auth/dev', (req, res) => {
+  if (!DEV_FAKE || !isLocalReq(req)) return res.status(404).end();
+  setSession(req, res, DEV_ID);
+  res.redirect('/');
+});
+
 app.get('/api/me', async (req, res) => {
   res.set('Cache-Control', 'no-store');
   const id = readToken(getCookie(req, COOKIE));
+  if (DEV_FAKE && isLocalReq(req) && readToken(getCookie(req, COOKIE)) === DEV_ID) return res.json({ user: FAKE_USER });
   if (!id || !pool) return res.json({ user: null });
   try {
     const r = await pool.query('SELECT steam_id, persona_name, avatar_url, balance_coins, balance_keys, banned FROM users WHERE steam_id=$1', [id]);
