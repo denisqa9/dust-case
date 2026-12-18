@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DUST CASE — выбор звука</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0d0d0f; color: #fff; font: 15px/1.4 Inter, Arial, sans-serif; padding: 28px 28px 110px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0 0 20px; color: #aab0c4; }
+  .vol { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; color: #aab0c4; }
+  .vol input { width: 220px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: #171a26; border: 2px solid #2c3148; border-radius: 10px; padding: 16px; }
+  .card.sel { border-color: #5be3a8; box-shadow: 0 0 0 3px rgba(91,227,168,.25); }
+  .card h2 { margin: 0 0 2px; font-size: 18px; }
+  .card .d { color: #8b90a0; font-size: 13px; margin-bottom: 14px; min-height: 36px; }
+  .row { display: flex; gap: 8px; }
+  button { flex: 1; padding: 9px 10px; border-radius: 6px; border: 1px solid #343a52; background: #232738; color: #fff; cursor: pointer; font: inherit; }
+  button:hover { background: #2c3148; }
+  button.pick { background: #1f8f5f; border-color: #2fbf85; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 16px 28px; background: rgba(13,13,15,.92); border-top: 1px solid #2c3148; font-size: 16px; }
+  .bar strong { color: #5be3a8; font-size: 20px; }
+</style>
+</head>
+<body>
+<h1>Выбор звука переключения вкладок</h1>
+<p>Нажмите «Слушать», выберите понравившийся и напишите мне его номер.</p>
+<div class="vol"><span>Громкость</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.6"></div>
+<div class="grid" id="grid"></div>
+<div class="bar"><span id="msg">Звук не выбран</span></div>
+<script>
+  var LIST = [
+    ['Мягкий тик', 'Короткий лёгкий щелчок, самый незаметный'],
+    ['Глубокий клик', 'Низкий плотный «толчок» с щелчком'],
+    ['Механический', 'Двойной «клик-клак», как у переключателя'],
+    ['Стекло', 'Звонкое постукивание по стеклу с хвостом'],
+    ['Цифровой блип', 'Короткий электронный писк с подъёмом'],
+    ['Свайп + тик', 'Лёгкий «вжух» и щелчок в конце'],
+    ['Дерево', 'Глухой стук, тёплый и мягкий'],
+    ['Sci-fi', 'Быстрый взлетающий «чирик»'],
+    ['Двойной тик', 'Два быстрых щелчка подряд'],
+    ['Пузырь', 'Короткий «поп» с растущим тоном']
+  ];
+  var grid = document.getElementById('grid'), vol = document.getElementById('vol'), cards = [];
+  LIST.forEach(function (it, i) {
+    var n = i + 1, c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = '<h2></h2><div class="d"></div><div class="row"><button class="play">▶ Слушать</button><button class="pick">Выбрать</button></div>';
+    c.querySelector('h2').textContent = n + '. ' + it[0]; c.querySelector('.d').textContent = it[1];
+    var audio = new Audio('assets/sounds/variants/v' + n + '.wav'); audio.preload = 'auto';
+    c.querySelector('.play').addEventListener('click', function () { audio.volume = parseFloat(vol.value); audio.currentTime = 0; audio.play(); });
+    c.querySelector('.pick').addEventListener('click', function () {
+      cards.forEach(function (x) { x.classList.remove('sel'); }); c.classList.add('sel');
+      document.getElementById('msg').innerHTML = 'Выбран звук <strong>№' + n + '</strong> — ' + it[0];
+    });
+    grid.appendChild(c); cards.push(c);
+  });
+</script>
+</body>
+</html>

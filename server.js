@@ -429,6 +429,7 @@ app.get('/api/live', (req, res) => {
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get('/logos.html', (req, res) => res.sendFile(path.join(__dirname, 'logos.html')));
+app.get('/sounds.html', (req, res) => res.sendFile(path.join(__dirname, 'sounds.html')));
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1h' }));
 
 initDb()
