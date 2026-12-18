@@ -186,7 +186,6 @@
   html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
   .fsec { max-width: 1280px; margin: 0 auto; }
   .fsec h1 { margin-bottom: 14px; text-align: center; }
-  .free.more { margin-top: 56px; }
   .free { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; max-width: 1280px; margin: 0 auto; }
   .fc { display: flex; flex-direction: column; align-items: center; padding: 14px 12px 16px; border-radius: 10px; cursor: pointer; text-decoration: none; color: #fff;
     background: linear-gradient(180deg, rgba(110,115,150,.32), rgba(80,85,120,.32)); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15);
@@ -205,6 +204,35 @@
   .pr { font-style: normal; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font-weight: 800; font-size: 15px; color: #fff; }
   .pr em { font-style: normal; }
   .fc .pr .co { display: block; width: 17px; height: 17px; flex: none; background: url(assets/icons/coin-green.svg) center / contain no-repeat; }
+  .pack { position: relative; }
+  .ph { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 auto 18px; }
+  .ph h2 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 26px; letter-spacing: 1px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  .ph span { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: rgba(255,255,255,.75); }
+  .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
+  /* pack heading variants (temporary picker) */
+  /* 1 centred with side lines */
+  .hv1 .ph::before, .hv1 .ph::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55)); }
+  .hv1 .ph::after { background: linear-gradient(270deg, transparent, rgba(255,255,255,.55)); }
+  .hv1 .ph { max-width: 1100px; } .hv1 .ph span { order: 3; }
+  /* 2 left aligned with accent bar and count on the right */
+  .hv2 .ph { justify-content: flex-start; max-width: 1100px; padding-left: 14px; border-left: 4px solid #6ec6f2; }
+  .hv2 .ph span { margin-left: auto; padding: 3px 10px; border-radius: 12px; background: rgba(255,255,255,.14); }
+  /* 3 glass panel around pack */
+  .hv3 .pack { max-width: 1180px; margin-left: auto; margin-right: auto; padding: 16px 18px 22px; border-radius: 14px; background: linear-gradient(180deg, rgba(110,115,150,.28), rgba(80,85,120,.2)); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .hv3 .ph { justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.15); }
+  /* 4 big watermark behind pack */
+  .hv4 .ph h2 { position: absolute; left: 0; right: 0; top: -14px; text-align: center; font-size: 96px; font-weight: 700; letter-spacing: 6px; color: rgba(255,255,255,.12); text-shadow: none; pointer-events: none; z-index: 0; }
+  .hv4 .ph { height: 40px; margin-bottom: 4px; } .hv4 .ph span { position: relative; z-index: 1; font-size: 13px; }
+  .hv4 .free { position: relative; z-index: 1; }
+  /* 5 angled tag */
+  .hv5 .ph h2 { padding: 6px 34px; background: rgba(15,18,35,.62); border: 1px solid rgba(255,255,255,.2); clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); font-size: 22px; }
+  .hv5 .ph span { display: none; }
+  /* 6 full width rule + count at the end */
+  .hv6 .ph { max-width: 1280px; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #6ec6f2, rgba(110,198,242,0) 80%) 1; }
+  .hv6 .ph h2 { font-size: 30px; }
+  #hPick { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 900; display: flex; align-items: center; gap: 6px; background: rgba(13,13,15,.9); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px 10px; font: 600 13px Inter, Arial, sans-serif; color: #fff; }
+  #hPick button { background: #232738; border: 1px solid #343a52; color: #fff; padding: 6px 11px; border-radius: 6px; cursor: pointer; font: inherit; }
+  #hPick button.on { background: #1f8f5f; border-color: #2fbf85; }
   .chip.active { background: rgba(110,198,242,.3); color: var(--accent); }
 
   @media (max-width: 1000px) {
@@ -216,6 +244,7 @@
 </head>
 <body class="lv1">
 <div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="fillwrap"><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></span></div></div>
+<div id="hPick"><span>Разделение:</span><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button></div>
 <div id="live" aria-label="Живая лента"></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
@@ -248,13 +277,13 @@
 </header>
 <main>
   <section class="page" id="page-inventory"></section>
-  <section class="page" id="page-cases"><div class="fsec"><div class="free">
+  <section class="page" id="page-cases"><div class="fsec"><div class="pack"><div class="ph"><h2>FREE CASE</h2><span>5 кейсов</span></div><div class="free">
     <a class="fc" href="#/cases" style="--c:#cd7f32"><img src="assets/free/bronze.webp" alt="Bronze"><b>Bronze</b><span>Free</span></a>
     <a class="fc" href="#/cases" style="--c:#c3cad6"><img src="assets/free/silver.webp" alt="Silver"><b>Silver</b><span>Free</span></a>
     <a class="fc" href="#/cases" style="--c:#f5b83d"><img src="assets/free/gold.webp" alt="Gold"><b>Gold</b><span>Free</span></a>
     <a class="fc" href="#/cases" style="--c:#9db4d2"><img src="assets/free/platinum.webp" alt="Platinum"><b>Platinum</b><span>Free</span></a>
     <a class="fc" href="#/cases" style="--c:#8fe3ff"><img src="assets/free/diamond.webp" alt="Diamond"><b>Diamond</b><span>Free</span></a>
-  </div><div class="free more">
+  </div></div><div class="pack"><div class="ph"><h2>PREMIUM CASE</h2><span>10 кейсов</span></div><div class="free more">
     <a class="fc" href="#/cases" style="--c:#e0782a"><img src="assets/cases/harvest.webp" alt="Harvest"><b>Harvest</b><i class="pr"><span class="co"></span><em>149</em></i></a>
     <a class="fc" href="#/cases" style="--c:#e0559a"><img src="assets/cases/neon-rain.webp" alt="Neon Rain"><b>Neon Rain</b><i class="pr"><span class="co"></span><em>249</em></i></a>
     <a class="fc" href="#/cases" style="--c:#5fd0ff"><img src="assets/cases/cryo.webp" alt="Cryo"><b>Cryo</b><i class="pr"><span class="co"></span><em>249</em></i></a>
@@ -265,7 +294,7 @@
     <a class="fc" href="#/cases" style="--c:#7bbf4a"><img src="assets/cases/moss.webp" alt="Moss"><b>Moss</b><i class="pr"><span class="co"></span><em>599</em></i></a>
     <a class="fc" href="#/cases" style="--c:#8fd8ff"><img src="assets/cases/frostbite.webp" alt="Frostbite"><b>Frostbite</b><i class="pr"><span class="co"></span><em>799</em></i></a>
     <a class="fc" href="#/cases" style="--c:#3fd1b0"><img src="assets/cases/jungle.webp" alt="Jungle"><b>Jungle</b><i class="pr"><span class="co"></span><em>999</em></i></a>
-  </div></div></section>
+  </div></div></div></section>
   <section class="page" id="page-cases-author"></section>
     <section class="page" id="page-upgrades"></section>
   <section class="page" id="page-rewards"></section>
@@ -489,6 +518,20 @@
 
 
 
+
+
+  /* pack heading picker (temporary) */
+  (function () {
+    var btns = document.querySelectorAll('#hPick button');
+    function set(v) {
+      document.body.className = document.body.className.replace(/\bhv\d+\b/g, '').trim() + ' hv' + v;
+      btns.forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(v)); });
+      try { localStorage.setItem('headVariant', v); } catch (e) {}
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.v); }); });
+    var saved = 1; try { saved = parseInt(localStorage.getItem('headVariant'), 10) || 1; } catch (e) {}
+    set(saved >= 1 && saved <= 6 ? saved : 1);
+  })();
 
   /* live feed (demo drops from the skins catalogue) */
   (function () {
