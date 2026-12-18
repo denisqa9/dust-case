@@ -303,6 +303,8 @@
   .up-pg button { width: 34px; height: 32px; background: rgba(255,255,255,.09); border: 0; color: #fff; cursor: pointer; font-size: 15px; } .up-pg button:disabled { opacity: .35; cursor: default; }
   @media (max-width: 1000px) { .up-row1, .up-row2 { grid-template-columns: 1fr; } .up-row3 { grid-template-columns: 1fr; } .up-mid { order: -1; } }
   /* profile */
+  [hidden] { display: none !important; }
+  body:not(.authed) .nav a[data-page="profile"] { display: none; }
   #page-profile { padding-top: 14px; }
   .prof, .prof-inv { max-width: 1280px; margin: 0 auto; }
   .prof-inv { margin-top: 18px; }
@@ -512,6 +514,13 @@
   function route() {
     var path = location.hash.replace(/^#\//, '') || 'cases';
     var toInv = path === 'inventory'; if (toInv) path = 'profile';
+    if (path === 'profile' && !document.body.classList.contains('authed')) {
+      var wasInv = toInv; path = 'cases'; toInv = false;
+      (window.__authReady || Promise.resolve()).then(function () {
+        if (document.body.classList.contains('authed')) { location.hash = wasInv ? '#/inventory' : '#/profile'; route(); }
+        else if (/^#\/(profile|inventory)/.test(location.hash)) location.hash = '#/cases';
+      });
+    }
     if (!document.getElementById('page-' + path.replace('/', '-'))) path = 'cases';
     var section = path.split('/')[0];
     document.querySelectorAll('.page').forEach(function (el) {
@@ -598,6 +607,7 @@
       var img = box.querySelector('.ava img');
       if (/^https:\/\//.test(u.avatar)) img.src = u.avatar; else img.remove();
       box.querySelector('.ava').addEventListener('click', function () { location.hash = '#/profile'; });
+      document.body.classList.add('authed');
       document.dispatchEvent(new CustomEvent('dcuser', { detail: u }));
       loginBtn.replaceWith(box);
     }
