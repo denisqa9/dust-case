@@ -427,9 +427,9 @@ app.get('/api/live', (req, res) => {
   res.json({ drops });
 });
 
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/', (req, res) => { res.set('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'index.html')); });
 app.get('/logos.html', (req, res) => res.sendFile(path.join(__dirname, 'logos.html')));
-app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1h' }));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: 0, etag: true }));
 
 initDb()
   .catch((e) => console.error('DB init failed:', e.message))

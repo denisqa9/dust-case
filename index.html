@@ -474,9 +474,9 @@
     (function find(list) {
       if (!list.length) return;
       var f = list[0];
-      fetch('assets/sounds/' + f, { method: 'HEAD' }).then(function (r) {
+      fetch('assets/sounds/' + f + '?v=9', { method: 'HEAD' }).then(function (r) {
         if (r.ok && /audio|ogg|wav|mpeg|octet/i.test(r.headers.get('content-type') || '')) {
-          src = 'assets/sounds/' + f;
+          src = 'assets/sounds/' + f + '?v=9';
           for (var i = 0; i < 3; i++) { var a = new Audio(src); a.preload = 'auto'; a.volume = VOLUME; pool.push(a); }
         } else find(list.slice(1));
       }).catch(function () { find(list.slice(1)); });
