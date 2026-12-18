@@ -225,9 +225,9 @@
   .inv-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .inv-empty h2 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 26px; letter-spacing: .5px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
   .inv-empty p { margin: 6px 0 16px; color: rgba(255,255,255,.7); font-size: 15px; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
-  .inv-open { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 14px; letter-spacing: .6px; text-transform: uppercase; color: #fff; padding: 10px 18px; background: linear-gradient(180deg, #1f9d63, #167a4b); border: 1px solid #35d98d; box-shadow: 0 0 18px rgba(53,217,141,.25); }
+  .inv-open { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 14px; letter-spacing: .6px; text-transform: uppercase; color: #fff; padding: 10px 18px; background: linear-gradient(180deg, rgba(27,90,63,.9), rgba(16,60,41,.9)); border: 1px solid #35d98d; box-shadow: 0 0 18px rgba(53,217,141,.25); }
   .inv-open:hover { filter: brightness(1.12); }
-  .inv-open svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .inv-open img { width: 24px; height: 24px; }
   @media (max-width: 900px) { .inv-grid { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 560px) { .inv-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } .inv-sort { width: auto; } }
   .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
@@ -278,7 +278,7 @@
   <section class="page" id="page-inventory"><div class="inv">
     <div class="inv-top"><button class="inv-sell" disabled>Продать все</button><div class="inv-sort"><svg viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h5M17 10l4 4 4-4" transform="translate(-3 0)"/></svg><span>По новизне</span><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 9l6 6 6-6"/></svg></div></div>
     <div class="inv-box"><div class="inv-grid" id="invGrid"></div>
-      <div class="inv-empty"><h2>У вас нет предметов</h2><p>Открой свой первый кейс</p><a class="inv-open" href="#/cases"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Открыть кейс</a></div></div>
+      <div class="inv-empty"><h2>У вас нет предметов</h2><p>Открой свой первый кейс</p><a class="inv-open" href="#/cases"><img src="assets/icons/cases.svg" alt="">Открыть кейс</a></div></div>
   </div></section>
   <section class="page" id="page-cases"><div class="fsec" id="casesRoot"></div></section>
   <section class="page" id="page-cases-author"></section>
