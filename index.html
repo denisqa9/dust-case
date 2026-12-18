@@ -186,6 +186,53 @@
   .fc img { width: 100%; max-width: 230px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
   .fc b { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 20px; letter-spacing: .5px; text-transform: uppercase; margin-top: 4px; }
   .fc span { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: color-mix(in srgb, var(--c) 60%, #fff); margin-top: 2px; }
+  .fc .op { display: none; font-style: normal; }
+  /* FREE CASE variants (temporary picker) */
+  /* 2 glow, no card */
+  .fv2 .fc { background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--c) 38%, transparent), transparent 68%); border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .fv2 .fc:hover { transform: translateY(-6px) scale(1.03); }
+  /* 3 dark tiles */
+  .fv3 .fc { background: #14151c; backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid #262838; border-top: 3px solid var(--c); border-bottom: 1px solid #262838; border-radius: 4px; }
+  .fv3 .fc:hover { box-shadow: 0 0 26px color-mix(in srgb, var(--c) 45%, transparent); }
+  .fv3 .fsec h1 { display: flex; align-items: center; gap: 16px; } .fv3 .fsec h1::before, .fv3 .fsec h1::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.35); }
+  /* 4 big gradient cards */
+  .fv4 .free { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .fv4 .fc { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 45%, #1c1f3a), color-mix(in srgb, var(--c) 12%, #14162c)); backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; border-radius: 14px; padding: 22px 14px; }
+  .fv4 .fc:hover { transform: translateY(-6px) rotate(-1deg); }
+  .fv4 .fc img { max-width: 250px; }
+  /* 5 neon frame */
+  .fv5 .fc { background: rgba(10,12,24,.35); border: 2px solid var(--c); border-radius: 12px; box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent), inset 0 0 18px color-mix(in srgb, var(--c) 22%, transparent); }
+  .fv5 .fc:hover { box-shadow: 0 0 28px var(--c), inset 0 0 26px color-mix(in srgb, var(--c) 35%, transparent); }
+  /* 6 angled corners */
+  .fv6 .fc { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 38%, rgba(20,22,40,.9)), rgba(20,22,40,.85) 60%); backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; border-radius: 0; clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); padding-bottom: 22px; }
+  .fv6 .fc:hover { transform: translateY(-4px); filter: brightness(1.15); }
+  /* 7 list rows */
+  .fv7 .free { grid-template-columns: 1fr; max-width: 760px; gap: 8px; }
+  .fv7 .fc { flex-direction: row; justify-content: flex-start; gap: 16px; padding: 6px 20px 6px 10px; border-bottom: 1px solid rgba(255,255,255,.12); border-left: 4px solid var(--c); }
+  .fv7 .fc img { width: 96px; flex: none; }
+  .fv7 .fc b { flex: 1; font-size: 24px; margin: 0; }
+  .fv7 .fc span { margin: 0; font-size: 14px; }
+  .fv7 .fc:hover { transform: translateX(6px); }
+  /* 8 minimal */
+  .fv8 .fc { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .fv8 .fc img { transition: transform .25s, filter .25s; }
+  .fv8 .fc:hover { transform: none; }
+  .fv8 .fc:hover img { transform: scale(1.1) translateY(-6px); filter: drop-shadow(0 0 22px var(--c)); }
+  .fv8 .fc b { border-bottom: 2px solid var(--c); padding-bottom: 4px; }
+  .fv8 .fc span { display: none; }
+  /* 9 poster, image pops out of card */
+  .fv9 .free { padding-top: 70px; }
+  .fv9 .fc { position: relative; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, rgba(20,22,40,.9)), rgba(20,22,40,.8)); backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; border-radius: 14px; padding-top: 170px; }
+  .fv9 .fc img { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 108%; max-width: none; }
+  .fv9 .fc:hover { transform: translateY(-4px); }
+  .fv9 .fc b { margin-top: 0; position: relative; z-index: 1; } .fv9 .fc span { position: relative; z-index: 1; }
+  /* 10 glass + open button */
+  .fv10 .fc .op { display: block; width: 100%; margin-top: 12px; padding: 9px 0; text-align: center; font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #111; background: var(--c); border-radius: 6px; }
+  .fv10 .fc { border-radius: 12px; }
+  .fv10 .fc span { display: none; }
+  #fPick { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 96vw; background: rgba(13,13,15,.9); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px 10px; font: 600 13px Inter, Arial, sans-serif; color: #fff; }
+  #fPick button { background: #232738; border: 1px solid #343a52; color: #fff; padding: 6px 11px; border-radius: 6px; cursor: pointer; font: inherit; }
+  #fPick button.on { background: #1f8f5f; border-color: #2fbf85; }
   .chip.active { background: rgba(110,198,242,.3); color: var(--accent); }
 
   @media (max-width: 1000px) {
@@ -197,6 +244,7 @@
 </head>
 <body class="lv1">
 <div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="fillwrap"><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></span></div></div>
+<div id="fPick"><span>Вариант:</span><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button data-v="10">10</button></div>
 <div id="live" aria-label="Живая лента"></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
@@ -230,11 +278,11 @@
 <main>
   <section class="page" id="page-inventory"></section>
   <section class="page" id="page-cases"><div class="fsec"><h1>FREE CASE</h1><div class="free">
-    <a class="fc" href="#/cases" style="--c:#cd7f32"><img src="assets/free/bronze.webp" alt="Bronze"><b>Bronze</b><span>Free</span></a>
-    <a class="fc" href="#/cases" style="--c:#c3cad6"><img src="assets/free/silver.webp" alt="Silver"><b>Silver</b><span>Free</span></a>
-    <a class="fc" href="#/cases" style="--c:#f5b83d"><img src="assets/free/gold.webp" alt="Gold"><b>Gold</b><span>Free</span></a>
-    <a class="fc" href="#/cases" style="--c:#9db4d2"><img src="assets/free/platinum.webp" alt="Platinum"><b>Platinum</b><span>Free</span></a>
-    <a class="fc" href="#/cases" style="--c:#8fe3ff"><img src="assets/free/diamond.webp" alt="Diamond"><b>Diamond</b><span>Free</span></a>
+    <a class="fc" href="#/cases" style="--c:#cd7f32"><img src="assets/free/bronze.webp" alt="Bronze"><b>Bronze</b><span>Free</span><em class="op">Open</em></a>
+    <a class="fc" href="#/cases" style="--c:#c3cad6"><img src="assets/free/silver.webp" alt="Silver"><b>Silver</b><span>Free</span><em class="op">Open</em></a>
+    <a class="fc" href="#/cases" style="--c:#f5b83d"><img src="assets/free/gold.webp" alt="Gold"><b>Gold</b><span>Free</span><em class="op">Open</em></a>
+    <a class="fc" href="#/cases" style="--c:#9db4d2"><img src="assets/free/platinum.webp" alt="Platinum"><b>Platinum</b><span>Free</span><em class="op">Open</em></a>
+    <a class="fc" href="#/cases" style="--c:#8fe3ff"><img src="assets/free/diamond.webp" alt="Diamond"><b>Diamond</b><span>Free</span><em class="op">Open</em></a>
   </div></div></section>
   <section class="page" id="page-cases-author"></section>
     <section class="page" id="page-upgrades"></section>
@@ -452,6 +500,20 @@
     requestAnimationFrame(tick);
   })();
 
+
+
+  /* free case variant picker (temporary) */
+  (function () {
+    var btns = document.querySelectorAll('#fPick button');
+    function set(v) {
+      document.body.className = document.body.className.replace(/\bfv\d+\b/g, '').trim() + ' fv' + v;
+      btns.forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(v)); });
+      try { localStorage.setItem('freeVariant', v); } catch (e) {}
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.v); }); });
+    var saved = 1; try { saved = parseInt(localStorage.getItem('freeVariant'), 10) || 1; } catch (e) {}
+    set(saved >= 1 && saved <= 10 ? saved : 1);
+  })();
 
   /* live feed (demo drops from the skins catalogue) */
   (function () {
