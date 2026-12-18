@@ -209,6 +209,27 @@
   .ph { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 auto 18px; }
   .ph h2 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 26px; letter-spacing: 1px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
   .ph span { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: rgba(255,255,255,.75); }
+
+  /* inventory */
+  #page-inventory { padding-top: 14px; }
+  .inv { max-width: 1280px; margin: 0 auto; }
+  .inv-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .inv-sell { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; color: rgba(255,255,255,.55); background: rgba(70,62,60,.75); border: 0; padding: 10px 16px; cursor: not-allowed; }
+  .inv-sort { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.6); font-size: 12px; cursor: pointer; width: 190px; justify-content: space-between; }
+  .inv-sort svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .inv-box { position: relative; }
+  .inv-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; padding: 2px; background: rgba(255,255,255,.05); filter: blur(5px) brightness(.9); pointer-events: none; user-select: none; }
+  .inv-card { aspect-ratio: 1 / 1.05; background: linear-gradient(180deg, rgba(150,150,150,.55), rgba(70,70,74,.75)); border-bottom: 5px solid var(--c, #8847ff); position: relative; display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .inv-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .inv-card i { position: absolute; left: 8px; right: 40%; bottom: -17px; height: 7px; background: rgba(255,255,255,.35); }
+  .inv-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .inv-empty h2 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 26px; letter-spacing: .5px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+  .inv-empty p { margin: 6px 0 16px; color: rgba(255,255,255,.7); font-size: 15px; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  .inv-open { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 14px; letter-spacing: .6px; text-transform: uppercase; color: #fff; padding: 10px 18px; background: linear-gradient(180deg, #1f9d63, #167a4b); border: 1px solid #35d98d; box-shadow: 0 0 18px rgba(53,217,141,.25); }
+  .inv-open:hover { filter: brightness(1.12); }
+  .inv-open svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  @media (max-width: 900px) { .inv-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 560px) { .inv-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } .inv-sort { width: auto; } }
   .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
   .ph { max-width: 1280px; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #6ec6f2, rgba(110,198,242,0) 80%) 1; }
   .ph h2 { font-size: 30px; font-weight: 400; letter-spacing: .3px; text-shadow: none; }
@@ -254,7 +275,11 @@
   </div>
 </header>
 <main>
-  <section class="page" id="page-inventory"></section>
+  <section class="page" id="page-inventory"><div class="inv">
+    <div class="inv-top"><button class="inv-sell" disabled>Продать все</button><div class="inv-sort"><svg viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h5M17 10l4 4 4-4" transform="translate(-3 0)"/></svg><span>По новизне</span><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 9l6 6 6-6"/></svg></div></div>
+    <div class="inv-box"><div class="inv-grid" id="invGrid"></div>
+      <div class="inv-empty"><h2>У вас нет предметов</h2><p>Открой свой первый кейс</p><a class="inv-open" href="#/cases"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Открыть кейс</a></div></div>
+  </div></section>
   <section class="page" id="page-cases"><div class="fsec" id="casesRoot"></div></section>
   <section class="page" id="page-cases-author"></section>
     <section class="page" id="page-upgrades"></section>
@@ -568,6 +593,23 @@
     function load() { fetch('/api/cases', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(render).catch(function () {}); }
     load();
     window.addEventListener('hashchange', function () { if ((location.hash.replace(/^#\//, '') || 'cases') === 'cases') load(); });
+  })();
+
+  /* inventory: blurred placeholder grid behind the empty state */
+  (function () {
+    var g = document.getElementById('invGrid');
+    var cols = ['#d6b25e', '#e0605a', '#c050d8', '#c050d8', '#c050d8', '#e0605a', '#e0605a'];
+    function fill(drops) {
+      g.textContent = '';
+      for (var i = 0; i < 28; i++) {
+        var d = drops && drops[i % drops.length], c = document.createElement('div'); c.className = 'inv-card';
+        c.style.setProperty('--c', d ? d.color : cols[i % cols.length]);
+        if (d && /^https:\/\//.test(d.image)) { var im = document.createElement('img'); im.src = d.image; im.alt = ''; c.appendChild(im); }
+        c.appendChild(document.createElement('i')); g.appendChild(c);
+      }
+    }
+    fill(null);
+    fetch('/api/live?count=14').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { fill(j.drops); }).catch(function () {});
   })();
   window.addEventListener('hashchange', route);
   route();
