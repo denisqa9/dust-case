@@ -26,6 +26,27 @@ async function initDb() {
       created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
       last_login_at TIMESTAMPTZ NOT NULL DEFAULT now()
     )`);
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS banned BOOLEAN NOT NULL DEFAULT false`);
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS ban_reason TEXT NOT NULL DEFAULT ''`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS user_notes (
+      id         SERIAL PRIMARY KEY,
+      steam_id   TEXT NOT NULL REFERENCES users(steam_id) ON DELETE CASCADE,
+      author     TEXT NOT NULL,
+      body       TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS balance_log (
+      id            SERIAL PRIMARY KEY,
+      steam_id      TEXT NOT NULL REFERENCES users(steam_id) ON DELETE CASCADE,
+      field         TEXT NOT NULL,
+      delta         BIGINT NOT NULL,
+      balance_after BIGINT NOT NULL,
+      reason        TEXT NOT NULL DEFAULT '',
+      admin         TEXT NOT NULL,
+      created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+    )`);
   console.log('Database ready');
 }
 
@@ -116,6 +137,8 @@ app.get('/auth/steam/return', async (req, res) => {
     if (!/is_valid\s*:\s*true/.test(text)) return res.status(401).send('Steam verification failed');
 
     const steamId = m[1];
+    const ban = await pool.query('SELECT banned FROM users WHERE steam_id=$1', [steamId]);
+    if (ban.rows.length && ban.rows[0].banned) return res.status(403).send('Аккаунт заблокирован');
     const p = await fetchProfile(steamId);
     await pool.query(
       `INSERT INTO users (steam_id, persona_name, avatar_url) VALUES ($1,$2,$3)
@@ -142,8 +165,8 @@ app.get('/api/me', async (req, res) => {
   const id = readToken(getCookie(req, COOKIE));
   if (!id || !pool) return res.json({ user: null });
   try {
-    const r = await pool.query('SELECT steam_id, persona_name, avatar_url, balance_coins, balance_keys FROM users WHERE steam_id=$1', [id]);
-    if (!r.rows.length) return res.json({ user: null });
+    const r = await pool.query('SELECT steam_id, persona_name, avatar_url, balance_coins, balance_keys, banned FROM users WHERE steam_id=$1', [id]);
+    if (!r.rows.length || r.rows[0].banned) return res.json({ user: null });
     const u = r.rows[0];
     res.json({ user: { steamId: u.steam_id, name: u.persona_name, avatar: u.avatar_url, coins: Number(u.balance_coins), keys: Number(u.balance_keys) } });
   } catch (e) { console.error(e); res.json({ user: null }); }
@@ -153,6 +176,148 @@ app.post('/auth/logout', (req, res) => {
   res.clearCookie(COOKIE, { path: '/' });
   res.json({ ok: true });
 });
+
+
+/* ---------- admin CRM ---------- */
+const ADMIN_LOGIN = process.env.ADMIN_LOGIN || '';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const ADMIN_COOKIE = 'dc_admin';
+const loginAttempts = new Map();
+const sha = (v) => crypto.createHash('sha256').update(String(v)).digest();
+const safeEq = (a, b) => crypto.timingSafeEqual(sha(a), sha(b));
+
+function isAdmin(req) {
+  const t = getCookie(req, ADMIN_COOKIE);
+  if (!t || t.indexOf('.') < 0) return false;
+  const [payload, sig] = t.split('.');
+  const good = sign(payload);
+  if (sig.length !== good.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return false;
+  try { const d = JSON.parse(Buffer.from(payload, 'base64url').toString()); return d.adm === 1 && d.exp > Date.now(); } catch (e) { return false; }
+}
+function requireAdmin(req, res, next) {
+  if (!ADMIN_LOGIN || !ADMIN_PASSWORD) return res.status(503).json({ error: 'admin_not_configured' });
+  if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+  if (!pool) return res.status(503).json({ error: 'no_database' });
+  next();
+}
+const adminJson = express.json({ limit: '10kb' });
+const num = (v) => Number(v);
+
+app.get('/admin/api/session', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ configured: !!(ADMIN_LOGIN && ADMIN_PASSWORD), authed: isAdmin(req), login: isAdmin(req) ? ADMIN_LOGIN : null });
+});
+
+app.post('/admin/api/login', adminJson, (req, res) => {
+  if (!ADMIN_LOGIN || !ADMIN_PASSWORD) return res.status(503).json({ error: 'admin_not_configured' });
+  const ip = req.ip, now = Date.now();
+  const rec = (loginAttempts.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+  if (rec.length >= 8) return res.status(429).json({ error: 'too_many_attempts' });
+  const { login, password } = req.body || {};
+  const ok = safeEq(login || '', ADMIN_LOGIN) & safeEq(password || '', ADMIN_PASSWORD);
+  if (!ok) { rec.push(now); loginAttempts.set(ip, rec); return res.status(401).json({ error: 'bad_credentials' }); }
+  loginAttempts.delete(ip);
+  const payload = b64(JSON.stringify({ adm: 1, exp: now + 12 * 36e5 }));
+  res.cookie(ADMIN_COOKIE, payload + '.' + sign(payload), { httpOnly: true, sameSite: 'strict', secure: req.secure, maxAge: 12 * 36e5, path: '/admin' });
+  res.json({ ok: true });
+});
+
+app.post('/admin/api/logout', (req, res) => { res.clearCookie(ADMIN_COOKIE, { path: '/admin' }); res.json({ ok: true }); });
+
+app.get('/admin/api/stats', requireAdmin, async (req, res) => {
+  try {
+    const t = await pool.query(`SELECT
+      count(*)::int AS total,
+      count(*) FILTER (WHERE created_at > now() - interval '1 day')::int AS new_day,
+      count(*) FILTER (WHERE created_at > now() - interval '7 days')::int AS new_week,
+      count(*) FILTER (WHERE last_login_at > now() - interval '1 day')::int AS active_day,
+      count(*) FILTER (WHERE banned)::int AS banned,
+      coalesce(sum(balance_coins),0)::bigint AS coins,
+      coalesce(sum(balance_keys),0)::bigint AS keys
+      FROM users`);
+    const d = await pool.query(`SELECT to_char(day,'YYYY-MM-DD') AS day, coalesce(c.n,0)::int AS n
+      FROM generate_series(current_date - 13, current_date, interval '1 day') AS day
+      LEFT JOIN (SELECT created_at::date AS d, count(*) AS n FROM users GROUP BY 1) c ON c.d = day::date ORDER BY day`);
+    const r = t.rows[0];
+    res.json({ total: r.total, newDay: r.new_day, newWeek: r.new_week, activeDay: r.active_day, banned: r.banned, coins: Number(r.coins), keys: Number(r.keys), daily: d.rows });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+
+app.get('/admin/api/users', requireAdmin, async (req, res) => {
+  try {
+    const q = String(req.query.q || '').trim().slice(0, 64);
+    const sorts = { created: 'created_at', login: 'last_login_at', coins: 'balance_coins', keys: 'balance_keys', name: 'persona_name' };
+    const sort = sorts[req.query.sort] || 'created_at';
+    const dir = req.query.dir === 'asc' ? 'ASC' : 'DESC';
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1), size = 25;
+    const params = [], where = [];
+    if (q) { params.push('%' + q.replace(/[%_\\]/g, '\\$&') + '%'); where.push(`(persona_name ILIKE $${params.length} OR steam_id LIKE $${params.length})`); }
+    if (req.query.banned === '1') where.push('banned');
+    const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
+    const total = (await pool.query(`SELECT count(*)::int AS n FROM users ${w}`, params)).rows[0].n;
+    params.push(size, (page - 1) * size);
+    const r = await pool.query(`SELECT steam_id, persona_name, avatar_url, balance_coins, balance_keys, banned, created_at, last_login_at
+      FROM users ${w} ORDER BY ${sort} ${dir}, steam_id LIMIT $${params.length - 1} OFFSET $${params.length}`, params);
+    res.json({ total, page, pages: Math.max(1, Math.ceil(total / size)), users: r.rows.map((u) => ({
+      steamId: u.steam_id, name: u.persona_name, avatar: u.avatar_url, coins: Number(u.balance_coins), keys: Number(u.balance_keys),
+      banned: u.banned, createdAt: u.created_at, lastLoginAt: u.last_login_at })) });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+
+app.get('/admin/api/users/:id', requireAdmin, async (req, res) => {
+  try {
+    const id = req.params.id;
+    if (!/^\d{17}$/.test(id)) return res.status(400).json({ error: 'bad_id' });
+    const u = await pool.query('SELECT * FROM users WHERE steam_id=$1', [id]);
+    if (!u.rows.length) return res.status(404).json({ error: 'not_found' });
+    const notes = await pool.query('SELECT id, author, body, created_at FROM user_notes WHERE steam_id=$1 ORDER BY id DESC LIMIT 100', [id]);
+    const log = await pool.query('SELECT field, delta, balance_after, reason, admin, created_at FROM balance_log WHERE steam_id=$1 ORDER BY id DESC LIMIT 100', [id]);
+    const x = u.rows[0];
+    res.json({ user: { steamId: x.steam_id, name: x.persona_name, avatar: x.avatar_url, coins: Number(x.balance_coins), keys: Number(x.balance_keys),
+      banned: x.banned, banReason: x.ban_reason, createdAt: x.created_at, lastLoginAt: x.last_login_at },
+      notes: notes.rows.map((n) => ({ id: n.id, author: n.author, body: n.body, createdAt: n.created_at })),
+      log: log.rows.map((l) => ({ field: l.field, delta: Number(l.delta), balanceAfter: Number(l.balance_after), reason: l.reason, admin: l.admin, createdAt: l.created_at })) });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+
+app.post('/admin/api/users/:id/balance', requireAdmin, adminJson, async (req, res) => {
+  const id = req.params.id;
+  const { field, delta, reason } = req.body || {};
+  const col = { coins: 'balance_coins', keys: 'balance_keys' }[field];
+  const d = num(delta);
+  if (!/^\d{17}$/.test(id) || !col || !Number.isInteger(d) || d === 0 || Math.abs(d) > 1e9) return res.status(400).json({ error: 'bad_request' });
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const r = await client.query(`UPDATE users SET ${col} = ${col} + $1 WHERE steam_id=$2 AND ${col} + $1 >= 0 RETURNING ${col} AS bal`, [d, id]);
+    if (!r.rowCount) { await client.query('ROLLBACK'); return res.status(400).json({ error: 'not_found_or_negative' }); }
+    await client.query('INSERT INTO balance_log (steam_id, field, delta, balance_after, reason, admin) VALUES ($1,$2,$3,$4,$5,$6)',
+      [id, field, d, r.rows[0].bal, String(reason || '').slice(0, 200), ADMIN_LOGIN]);
+    await client.query('COMMIT');
+    res.json({ ok: true, balance: Number(r.rows[0].bal) });
+  } catch (e) { await client.query('ROLLBACK').catch(() => {}); console.error(e); res.status(500).json({ error: 'server' }); }
+  finally { client.release(); }
+});
+
+app.post('/admin/api/users/:id/ban', requireAdmin, adminJson, async (req, res) => {
+  try {
+    const id = req.params.id, banned = !!(req.body && req.body.banned);
+    if (!/^\d{17}$/.test(id)) return res.status(400).json({ error: 'bad_id' });
+    const r = await pool.query('UPDATE users SET banned=$1, ban_reason=$2 WHERE steam_id=$3', [banned, banned ? String((req.body && req.body.reason) || '').slice(0, 200) : '', id]);
+    res.json({ ok: r.rowCount === 1 });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+
+app.post('/admin/api/users/:id/notes', requireAdmin, adminJson, async (req, res) => {
+  try {
+    const id = req.params.id, body = String((req.body && req.body.body) || '').trim().slice(0, 1000);
+    if (!/^\d{17}$/.test(id) || !body) return res.status(400).json({ error: 'bad_request' });
+    await pool.query('INSERT INTO user_notes (steam_id, author, body) VALUES ($1,$2,$3)', [id, ADMIN_LOGIN, body]);
+    res.json({ ok: true });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'server' }); }
+});
+
+app.get('/admin', (req, res) => { res.set('Cache-Control', 'no-store'); res.sendFile(path.join(__dirname, 'admin.html')); });
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get('/logos.html', (req, res) => res.sendFile(path.join(__dirname, 'logos.html')));

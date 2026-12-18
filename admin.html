@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DUST CASE — CRM</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f1015; color: #e8eaf0; font: 14px/1.45 Inter, "Segoe UI", Arial, sans-serif; }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .hidden { display: none !important; }
+  .muted { color: #8b90a0; }
+  .btn { background: #232738; border: 1px solid #343a52; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+  .btn:hover { background: #2c3148; }
+  .btn.primary { background: #1f8f5f; border-color: #2fbf85; }
+  .btn.primary:hover { background: #26a46d; }
+  .btn.danger { background: #8f2a2a; border-color: #bf4a4a; }
+  .btn.danger:hover { background: #a93636; }
+  input, select, textarea { background: #171a26; border: 1px solid #2c3148; border-radius: 6px; padding: 8px 10px; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 1px solid #4a8cff; }
+
+  /* login */
+  #login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+  .login-card { width: 340px; background: #171a26; border: 1px solid #2c3148; border-radius: 10px; padding: 26px; }
+  .login-card h1 { margin: 0 0 4px; font-size: 22px; }
+  .login-card label { display: block; margin: 14px 0 4px; font-size: 12px; color: #8b90a0; text-transform: uppercase; letter-spacing: .5px; }
+  .login-card .btn { width: 100%; margin-top: 18px; padding: 10px; }
+  .err { color: #ff7b7b; margin-top: 12px; min-height: 18px; }
+
+  /* app */
+  header.top { display: flex; align-items: center; gap: 22px; padding: 0 24px; height: 56px; background: #171a26; border-bottom: 1px solid #2c3148; }
+  header.top .brand { font-weight: 800; letter-spacing: 1px; font-size: 16px; }
+  header.top nav { display: flex; gap: 6px; flex: 1; }
+  header.top nav button { background: none; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; color: #aab0c4; }
+  header.top nav button.active { background: #232738; color: #fff; }
+  main { padding: 24px; max-width: 1240px; margin: 0 auto; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .card { background: #171a26; border: 1px solid #2c3148; border-radius: 10px; padding: 16px 18px; }
+  .card .k { color: #8b90a0; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  .card .v { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .panel { background: #171a26; border: 1px solid #2c3148; border-radius: 10px; padding: 18px; }
+  .panel h2 { margin: 0 0 14px; font-size: 16px; }
+
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; }
+  .bars .b { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+  .bars .fill { width: 100%; background: linear-gradient(180deg, #3fe0a0, #1f8f5f); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .bars .n { font-size: 11px; color: #aab0c4; }
+  .bars .d { font-size: 10px; color: #6b7087; }
+
+  .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .toolbar input { max-width: 300px; }
+  .toolbar select { width: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #232738; }
+  th { font-size: 12px; color: #8b90a0; text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #1d2030; }
+  .user { display: flex; align-items: center; gap: 10px; }
+  .ava { width: 32px; height: 32px; border-radius: 4px; background: #2c3148; object-fit: cover; flex: none; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+  .tag.ban { background: #5a2020; color: #ff9b9b; }
+  .tag.ok { background: #1c3a2c; color: #7be3b0; }
+  .pager { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 14px; }
+
+  /* drawer */
+  #drawerBg { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 20; }
+  #drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: #131621; border-left: 1px solid #2c3148; z-index: 21; overflow-y: auto; padding: 22px; }
+  #drawer h3 { margin: 22px 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .5px; color: #8b90a0; }
+  .phead { display: flex; gap: 14px; align-items: center; }
+  .phead .ava { width: 64px; height: 64px; }
+  .phead h2 { margin: 0; font-size: 20px; }
+  .row { display: flex; gap: 8px; margin-top: 8px; }
+  .row > * { flex: 1; }
+  .row .btn { flex: none; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 10px; margin-top: 14px; }
+  .kv div:nth-child(odd) { color: #8b90a0; }
+  .item { background: #171a26; border: 1px solid #2c3148; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+  .item .meta { color: #8b90a0; font-size: 12px; margin-bottom: 4px; }
+  .pos { color: #5be3a8; } .neg { color: #ff7b7b; }
+  .close { float: right; }
+</style>
+</head>
+<body>
+
+<section id="login" class="hidden">
+  <form class="login-card" id="loginForm">
+    <h1>DUST CASE CRM</h1>
+    <div class="muted">Вход для администраторов</div>
+    <label for="lg">Логин</label><input id="lg" autocomplete="username" required>
+    <label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">Войти</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</section>
+
+<section id="app" class="hidden">
+  <header class="top">
+    <div class="brand">DUST CASE · CRM</div>
+    <nav>
+      <button data-tab="stats" class="active">Статистика</button>
+      <button data-tab="users">Игроки</button>
+    </nav>
+    <button class="btn" id="logout">Выйти</button>
+  </header>
+  <main>
+    <div id="tab-stats">
+      <div class="cards" id="statCards"></div>
+      <div class="panel"><h2>Новые игроки за 14 дней</h2><div class="bars" id="bars"></div></div>
+    </div>
+    <div id="tab-users" class="hidden">
+      <div class="toolbar">
+        <input id="q" placeholder="Поиск по нику или Steam ID">
+        <select id="sort">
+          <option value="created">По дате регистрации</option>
+          <option value="login">По последнему входу</option>
+          <option value="coins">По балансу (пистолеты)</option>
+          <option value="keys">По балансу (кубы)</option>
+          <option value="name">По нику</option>
+        </select>
+        <select id="bannedOnly"><option value="">Все</option><option value="1">Только заблокированные</option></select>
+      </div>
+      <div class="panel" style="padding:0">
+        <table>
+          <thead><tr><th>Игрок</th><th>Steam ID</th><th>Пистолеты</th><th>Кубы</th><th>Регистрация</th><th>Последний вход</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager"><span class="muted" id="pageInfo"></span><button class="btn" id="prev">←</button><button class="btn" id="next">→</button></div>
+    </div>
+  </main>
+</section>
+
+<div id="drawerBg" class="hidden"></div>
+<aside id="drawer" class="hidden"></aside>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { page: 1, pages: 1 };
+
+  function api(method, url, body) {
+    return fetch(url, { method: method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (r.status === 401) { showLogin(); throw new Error('401'); } if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status)); return d; }); });
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function dt(s) { return s ? new Date(s).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' }) : '—'; }
+  function safeImg(u) { return /^https:\/\//.test(u) ? u : ''; }
+  function ava(u, cls) { var i = el('img', cls || 'ava'); i.alt = ''; var s = safeImg(u); if (s) i.src = s; return i; }
+
+  function showLogin() { $('app').classList.add('hidden'); $('login').classList.remove('hidden'); }
+  function showApp() { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); loadStats(); }
+
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault(); $('loginErr').textContent = '';
+    fetch('/admin/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ login: $('lg').value, password: $('pw').value }) })
+      .then(function (r) { return r.json().then(function (d) { return { r: r, d: d }; }); })
+      .then(function (x) {
+        if (x.r.ok) { $('pw').value = ''; showApp(); return; }
+        $('loginErr').textContent = x.d.error === 'too_many_attempts' ? 'Слишком много попыток, попробуйте позже' :
+          x.d.error === 'admin_not_configured' ? 'CRM не настроена: задайте ADMIN_LOGIN и ADMIN_PASSWORD в Railway' : 'Неверный логин или пароль';
+      });
+  });
+  $('logout').addEventListener('click', function () { api('POST', '/admin/api/logout').finally(showLogin); });
+
+  document.querySelectorAll('header.top nav button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('header.top nav button').forEach(function (x) { x.classList.toggle('active', x === b); });
+      $('tab-stats').classList.toggle('hidden', b.dataset.tab !== 'stats');
+      $('tab-users').classList.toggle('hidden', b.dataset.tab !== 'users');
+      if (b.dataset.tab === 'stats') loadStats(); else loadUsers();
+    });
+  });
+
+  /* stats */
+  function loadStats() {
+    api('GET', '/admin/api/stats').then(function (s) {
+      var wrap = $('statCards'); wrap.textContent = '';
+      [['Всего игроков', s.total], ['Новых за сутки', s.newDay], ['Новых за 7 дней', s.newWeek], ['Заходили за сутки', s.activeDay],
+       ['Заблокировано', s.banned], ['Сумма (пистолеты)', fmt(s.coins)], ['Сумма (кубы)', fmt(s.keys)]].forEach(function (c) {
+        var d = el('div', 'card'); d.appendChild(el('div', 'k', c[0])); d.appendChild(el('div', 'v', c[1])); wrap.appendChild(d);
+      });
+      var max = Math.max.apply(null, s.daily.map(function (x) { return x.n; }).concat([1]));
+      var bars = $('bars'); bars.textContent = '';
+      s.daily.forEach(function (x) {
+        var b = el('div', 'b'); b.appendChild(el('div', 'n', x.n));
+        var f = el('div', 'fill'); f.style.height = Math.max(2, Math.round(x.n / max * 100)) + '%'; b.appendChild(f);
+        b.appendChild(el('div', 'd', x.day.slice(5))); bars.appendChild(b);
+      });
+    }).catch(function () {});
+  }
+
+  /* users */
+  var qTimer;
+  $('q').addEventListener('input', function () { clearTimeout(qTimer); qTimer = setTimeout(function () { state.page = 1; loadUsers(); }, 300); });
+  $('sort').addEventListener('change', function () { state.page = 1; loadUsers(); });
+  $('bannedOnly').addEventListener('change', function () { state.page = 1; loadUsers(); });
+  $('prev').addEventListener('click', function () { if (state.page > 1) { state.page--; loadUsers(); } });
+  $('next').addEventListener('click', function () { if (state.page < state.pages) { state.page++; loadUsers(); } });
+
+  function loadUsers() {
+    var sort = $('sort').value, dir = sort === 'name' ? 'asc' : 'desc';
+    var qs = '?q=' + encodeURIComponent($('q').value) + '&sort=' + sort + '&dir=' + dir + '&page=' + state.page + ($('bannedOnly').value ? '&banned=1' : '');
+    api('GET', '/admin/api/users' + qs).then(function (d) {
+      state.pages = d.pages; var body = $('rows'); body.textContent = '';
+      d.users.forEach(function (u) {
+        var tr = document.createElement('tr');
+        var c1 = document.createElement('td'), box = el('div', 'user'); box.appendChild(ava(u.avatar)); box.appendChild(el('span', '', u.name || '—')); c1.appendChild(box);
+        tr.appendChild(c1);
+        [u.steamId, fmt(u.coins), fmt(u.keys), dt(u.createdAt), dt(u.lastLoginAt)].forEach(function (v, i) { var td = el('td', i === 0 ? 'muted' : '', v); tr.appendChild(td); });
+        var st = document.createElement('td'); st.appendChild(u.banned ? el('span', 'tag ban', 'бан') : el('span', 'tag ok', 'активен')); tr.appendChild(st);
+        tr.addEventListener('click', function () { openUser(u.steamId); });
+        body.appendChild(tr);
+      });
+      if (!d.users.length) { var tr = document.createElement('tr'), td = el('td', 'muted', 'Игроков не найдено'); td.colSpan = 7; tr.appendChild(td); tr.style.cursor = 'default'; body.appendChild(tr); }
+      $('pageInfo').textContent = 'Всего: ' + d.total + ' · стр. ' + d.page + ' из ' + d.pages;
+    }).catch(function () {});
+  }
+
+  /* player drawer */
+  function closeDrawer() { $('drawer').classList.add('hidden'); $('drawerBg').classList.add('hidden'); }
+  $('drawerBg').addEventListener('click', closeDrawer);
+
+  function openUser(id) {
+    api('GET', '/admin/api/users/' + id).then(function (d) {
+      var u = d.user, dr = $('drawer'); dr.textContent = '';
+      var x = el('button', 'btn close', '✕'); x.addEventListener('click', closeDrawer); dr.appendChild(x);
+      var head = el('div', 'phead'); head.appendChild(ava(u.avatar));
+      var hb = document.createElement('div'); hb.appendChild(el('h2', '', u.name || '—')); hb.appendChild(el('div', 'muted', u.steamId));
+      var link = el('a', '', 'Профиль Steam ↗'); link.href = 'https://steamcommunity.com/profiles/' + u.steamId; link.target = '_blank'; link.rel = 'noopener'; link.style.color = '#6ec6f2';
+      hb.appendChild(link); head.appendChild(hb); dr.appendChild(head);
+
+      var kv = el('div', 'kv');
+      [['Регистрация', dt(u.createdAt)], ['Последний вход', dt(u.lastLoginAt)], ['Пистолеты', fmt(u.coins)], ['Кубы', fmt(u.keys)], ['Статус', u.banned ? 'Заблокирован' + (u.banReason ? ': ' + u.banReason : '') : 'Активен']]
+        .forEach(function (p) { kv.appendChild(el('div', '', p[0])); kv.appendChild(el('div', '', p[1])); });
+      dr.appendChild(kv);
+
+      dr.appendChild(el('h3', '', 'Изменить баланс'));
+      var r1 = el('div', 'row');
+      var field = document.createElement('select'); [['coins', 'Пистолеты'], ['keys', 'Кубы']].forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; field.appendChild(op); });
+      var delta = document.createElement('input'); delta.type = 'number'; delta.placeholder = '+100 или -50';
+      r1.appendChild(field); r1.appendChild(delta); dr.appendChild(r1);
+      var r2 = el('div', 'row'); var reason = document.createElement('input'); reason.placeholder = 'Причина'; reason.maxLength = 200;
+      var apply = el('button', 'btn primary', 'Применить'); r2.appendChild(reason); r2.appendChild(apply); dr.appendChild(r2);
+      var msg = el('div', 'err'); dr.appendChild(msg);
+      apply.addEventListener('click', function () {
+        msg.textContent = '';
+        api('POST', '/admin/api/users/' + id + '/balance', { field: field.value, delta: parseInt(delta.value, 10), reason: reason.value })
+          .then(function () { openUser(id); loadUsers(); }).catch(function (e) { msg.textContent = e.message === 'not_found_or_negative' ? 'Баланс не может уйти в минус' : 'Ошибка: проверьте число'; });
+      });
+
+      dr.appendChild(el('h3', '', u.banned ? 'Разблокировка' : 'Блокировка'));
+      var r3 = el('div', 'row'); var br = document.createElement('input'); br.placeholder = 'Причина бана'; br.maxLength = 200; br.classList.toggle('hidden', u.banned);
+      var bb = el('button', u.banned ? 'btn primary' : 'btn danger', u.banned ? 'Разблокировать' : 'Заблокировать');
+      if (!u.banned) r3.appendChild(br); r3.appendChild(bb); dr.appendChild(r3);
+      bb.addEventListener('click', function () {
+        api('POST', '/admin/api/users/' + id + '/ban', { banned: !u.banned, reason: br.value }).then(function () { openUser(id); loadUsers(); });
+      });
+
+      dr.appendChild(el('h3', '', 'Заметки'));
+      var nr = el('div', 'row'); var nt = document.createElement('textarea'); nt.rows = 2; nt.placeholder = 'Новая заметка'; nt.maxLength = 1000;
+      var nb = el('button', 'btn', 'Добавить'); nr.appendChild(nt); nr.appendChild(nb); dr.appendChild(nr);
+      nb.addEventListener('click', function () { if (!nt.value.trim()) return; api('POST', '/admin/api/users/' + id + '/notes', { body: nt.value }).then(function () { openUser(id); }); });
+      var nl = el('div', ''); nl.style.marginTop = '10px';
+      d.notes.forEach(function (n) { var it = el('div', 'item'); it.appendChild(el('div', 'meta', n.author + ' · ' + dt(n.createdAt))); it.appendChild(el('div', '', n.body)); nl.appendChild(it); });
+      if (!d.notes.length) nl.appendChild(el('div', 'muted', 'Заметок пока нет'));
+      dr.appendChild(nl);
+
+      dr.appendChild(el('h3', '', 'История баланса'));
+      d.log.forEach(function (l) {
+        var it = el('div', 'item');
+        var top = el('div', '', (l.field === 'coins' ? 'Пистолеты ' : 'Кубы ')); var dd = el('span', l.delta > 0 ? 'pos' : 'neg', (l.delta > 0 ? '+' : '') + fmt(l.delta)); top.appendChild(dd); top.appendChild(document.createTextNode(' → ' + fmt(l.balanceAfter)));
+        it.appendChild(top); it.appendChild(el('div', 'meta', l.admin + ' · ' + dt(l.createdAt) + (l.reason ? ' · ' + l.reason : ''))); dr.appendChild(it);
+      });
+      if (!d.log.length) dr.appendChild(el('div', 'muted', 'Операций пока нет'));
+
+      dr.classList.remove('hidden'); $('drawerBg').classList.remove('hidden');
+    }).catch(function () {});
+  }
+
+  fetch('/admin/api/session', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (s) {
+    if (s.authed) showApp(); else { showLogin(); if (!s.configured) $('loginErr').textContent = 'CRM не настроена: задайте ADMIN_LOGIN и ADMIN_PASSWORD в Railway'; }
+  }).catch(showLogin);
+})();
+</script>
+</body>
+</html>
