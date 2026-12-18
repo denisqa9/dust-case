@@ -105,7 +105,8 @@
   .bals::before, .bals::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #3fd68a 70%); }
   .bals::before { top: 0; } .bals::after { bottom: 0; }
   .bal { display: flex; align-items: center; gap: 7px; height: 100%; font-size: 24px; letter-spacing: .2px; }
-  .bal svg { height: 24px; width: auto; flex: none; }
+  .bal img { height: 26px; width: 26px; flex: none; display: block; }
+  .plus img { width: 26px; height: 26px; display: block; margin: 0 auto; }
   .bal.coins { color: #8fd8ff; margin-right: 18px; }
   .bal.keys { color: #3fd68a; }
   .plus { width: 44px; height: 100%; border: 1px solid #44c987; background: radial-gradient(circle at 50% 50%, #206f4a 0, #175037 62%, #133f2d 100%); color: #7de8ae; font-family: Arial, sans-serif; font-size: 30px; font-weight: 700; line-height: 1; cursor: pointer; border-radius: 0; margin: 0; transition: box-shadow .2s, background .2s; }
@@ -201,7 +202,7 @@
   .fc { position: relative; }
   .pr { font-style: normal; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font-weight: 800; font-size: 15px; color: #fff; }
   .pr em { font-style: normal; }
-  .pr .co { width: 15px; height: 15px; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 30%, #bfe8ff, #6ec6f2 55%, #2f7fb0); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+  .fc .pr .co { display: block; width: 17px; height: 17px; flex: none; background: url(assets/icons/coin-green.svg) center / contain no-repeat; }
   .chip.active { background: rgba(110,198,242,.3); color: var(--accent); }
 
   @media (max-width: 1000px) {
@@ -388,8 +389,8 @@
   (function () {
     var wrap = document.querySelector('.login-wrap');
     var loginBtn = document.getElementById('loginBtn');
-    var GUN = '<svg viewBox="0 0 30 16" fill="#8fd8ff"><path d="M1 1.5h24.5l3 3V8H17l-.7 3.4c-.2 1-1 1.6-2 1.6H12l-.5 2.5H6.3L8 8H1z"/><path d="M10.5 8.4h4.6v1.6h-4.6z" fill="#5a6d7a"/></svg>';
-    var CUBE = '<svg viewBox="0 0 24 26"><path d="M12 0.8l10.4 6v12.4L12 25.2 1.6 19.2V6.8z" fill="#3fc983"/><path d="M7.2 7.6c2.6 1.4 4.2 3.4 5 6M16.8 7.6c-2.6 1.4-4.2 3.4-5 6M12.2 13.6l-3.4 5.6M12.2 13.6l3.4 5.6" stroke="#14573b" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>';
+    var GUN = '<img src="assets/icons/pistol.svg" alt="">';
+    var CUBE = '<img src="assets/icons/coin-green.svg" alt="">';
     var BELL = '<svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6.5V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v4.5L3 17.5V19h18v-1.5z"/></svg>';
     function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
     function render(u) {
@@ -397,7 +398,7 @@
       box.innerHTML =
         '<div class="bals"><span class="bal coins">' + GUN + '<span class="v1"></span></span>' +
         '<span class="bal keys">' + CUBE + '<span class="v2"></span></span></div>' +
-        '<button class="plus" type="button" title="Пополнить">+</button>' +
+        '<button class="plus" type="button" title="Пополнить"><img src="assets/icons/add.svg" alt=""></button>' +
         '<button class="bell" type="button" title="Уведомления">' + BELL + '</button>' +
         '<div class="ava-wrap"><button class="ava" type="button"><img alt=""></button>' +
         '<div class="menu"><div class="nick"></div><button type="button" class="logout">Выйти</button></div></div>';
