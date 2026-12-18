@@ -152,6 +152,8 @@
 
   /* live feed variants (temporary picker) */
   :root { --glass: linear-gradient(180deg, rgba(110,115,150,.32), rgba(80,85,120,.32)); }
+  #live { transition: height .8s cubic-bezier(.4,0,.2,1), opacity .6s ease; }
+  body.nolive #live { height: 0 !important; opacity: 0; }
   .lv1 #live { height: 108px; background: var(--glass); gap: 6px; padding: 0; }
   .lv1 .drop { background: rgba(255,255,255,.07); border-bottom: 3px solid var(--c); }
   .lv1 .drop { padding-bottom: 9px; }
@@ -437,6 +439,7 @@
       a.classList.toggle('active', a.dataset.page === path);
     });
     document.querySelector('.header').classList.toggle('nosub', section !== 'cases');
+    document.body.classList.toggle('nolive', section === 'upgrades');
     document.title = 'DUST CASE';
   }
 
