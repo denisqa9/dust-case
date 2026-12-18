@@ -215,6 +215,7 @@
   /* inventory */
   #page-inventory { padding-top: 14px; }
   .inv { max-width: 1280px; margin: 0 auto; }
+  .inv.empty .inv-top { display: none; }
   .inv-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .inv-sell { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; color: rgba(255,255,255,.55); background: rgba(70,62,60,.75); border: 0; padding: 10px 16px; cursor: not-allowed; }
   .inv-sort { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.6); font-size: 12px; cursor: pointer; width: 190px; justify-content: space-between; }
@@ -432,7 +433,7 @@
       </div>
     </div>
   </div>
-  <div class="prof-inv" id="profInv"><div class="inv"><h3 class="pf-title">Инвентарь</h3>
+  <div class="prof-inv" id="profInv"><div class="inv empty"><h3 class="pf-title">Инвентарь</h3>
     <div class="inv-top"><button class="inv-sell" disabled>Продать все</button><div class="inv-sort"><svg viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h5M17 10l4 4 4-4" transform="translate(-3 0)"/></svg><span>По новизне</span><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 9l6 6 6-6"/></svg></div></div>
     <div class="inv-box"><div class="inv-grid" id="invGrid"></div>
       <div class="inv-empty"><h2>У вас нет предметов</h2><p>Открой свой первый кейс</p><a class="inv-open" href="#/cases"><img src="assets/icons/cases.svg" alt="">Открыть кейс</a></div></div>
