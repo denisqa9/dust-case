@@ -176,6 +176,14 @@
   .page { display: none; padding: 32px 24px; }
   .page.active { display: block; }
   .page h1 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 28px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  .free { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; max-width: 1280px; margin: 0 auto; }
+  .fc { display: flex; flex-direction: column; align-items: center; padding: 14px 12px 16px; border-radius: 10px; cursor: pointer; text-decoration: none; color: #fff;
+    background: linear-gradient(180deg, rgba(110,115,150,.32), rgba(80,85,120,.32)); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    border: 1px solid rgba(255,255,255,.12); border-bottom: 3px solid var(--c); transition: transform .18s, border-color .18s; }
+  .fc:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.28); border-bottom-color: var(--c); }
+  .fc img { width: 100%; max-width: 230px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+  .fc b { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 20px; letter-spacing: .5px; text-transform: uppercase; margin-top: 4px; }
+  .fc span { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: color-mix(in srgb, var(--c) 60%, #fff); margin-top: 2px; }
   .chip.active { background: rgba(110,198,242,.3); color: var(--accent); }
 
   @media (max-width: 1000px) {
@@ -213,6 +221,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
       <a class="chip" href="#/cases" data-page="cases">Все кейсы</a>
       <a class="chip" href="#/cases/author" data-page="cases/author">Авторские кейсы</a>
+      <a class="chip" href="#/cases/free" data-page="cases/free">FREE CASE</a>
     </div>
     <div></div>
   </div>
@@ -221,6 +230,13 @@
   <section class="page" id="page-inventory"></section>
   <section class="page" id="page-cases"></section>
   <section class="page" id="page-cases-author"></section>
+  <section class="page" id="page-cases-free"><div class="free">
+    <a class="fc" href="#/cases/free" style="--c:#cd7f32"><img src="assets/free/bronze.webp" alt="Бронзовый"><b>Бронзовый</b><span>Бесплатно</span></a>
+    <a class="fc" href="#/cases/free" style="--c:#c3cad6"><img src="assets/free/silver.webp" alt="Серебряный"><b>Серебряный</b><span>Бесплатно</span></a>
+    <a class="fc" href="#/cases/free" style="--c:#f5b83d"><img src="assets/free/gold.webp" alt="Золотой"><b>Золотой</b><span>Бесплатно</span></a>
+    <a class="fc" href="#/cases/free" style="--c:#9db4d2"><img src="assets/free/platinum.webp" alt="Платиновый"><b>Платиновый</b><span>Бесплатно</span></a>
+    <a class="fc" href="#/cases/free" style="--c:#8fe3ff"><img src="assets/free/diamond.webp" alt="Алмазный"><b>Алмазный</b><span>Бесплатно</span></a>
+  </div></section>
   <section class="page" id="page-upgrades"></section>
   <section class="page" id="page-rewards"></section>
 </main>
