@@ -467,6 +467,29 @@
     }
     start();
   })();
+
+  /* tab switch sound: plays assets/sounds/tab.(wav|mp3|ogg) if the file exists */
+  (function () {
+    var VOLUME = 0.5, src = null, pool = [], idx = 0;
+    (function find(list) {
+      if (!list.length) return;
+      var f = list[0];
+      fetch('assets/sounds/' + f, { method: 'HEAD' }).then(function (r) {
+        if (r.ok && /audio|ogg|wav|mpeg|octet/i.test(r.headers.get('content-type') || '')) {
+          src = 'assets/sounds/' + f;
+          for (var i = 0; i < 3; i++) { var a = new Audio(src); a.preload = 'auto'; a.volume = VOLUME; pool.push(a); }
+        } else find(list.slice(1));
+      }).catch(function () { find(list.slice(1)); });
+    })(['tab.wav', 'tab.mp3', 'tab.ogg']);
+    function play() {
+      if (!pool.length) return;
+      var a = pool[idx++ % pool.length]; a.currentTime = 0; a.play().catch(function () {});
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('.nav a, .chip, .logo');
+      if (t) play();
+    });
+  })();
   window.addEventListener('hashchange', route);
   route();
 </script>
