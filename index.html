@@ -285,6 +285,8 @@
   .up-ib { width: 32px; height: 30px; background: rgba(255,255,255,.09); border: 0; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .up-ib:hover { background: rgba(255,255,255,.16); } .up-ib svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .up-head input[type=number], .up-head input[type=text] { width: 54px; height: 30px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.12); color: #fff; padding: 0 8px; font-size: 11px; outline: 0; }
+  .up-head input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+  .up-head input[type=number]::-webkit-outer-spin-button, .up-head input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .up-head .pcap { font-size: 11px; font-weight: 600; background: rgba(255,255,255,.09); height: 30px; display: flex; align-items: center; padding: 0 12px; color: #fff; }
   .up-row3 { align-items: stretch; } .up-row3 .up-p { display: flex; flex-direction: column; border-top: 2px solid rgba(235,245,255,.7); }
   .up-mine { flex: 1; min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
