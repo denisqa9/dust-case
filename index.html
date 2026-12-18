@@ -230,6 +230,65 @@
   .inv-open img { width: 24px; height: 24px; }
   @media (max-width: 900px) { .inv-grid { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 560px) { .inv-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } .inv-sort { width: auto; } }
+
+  /* upgrades */
+  #page-upgrades { padding-top: 14px; }
+  .up { max-width: 1280px; margin: 0 auto; display: grid; gap: 8px; }
+  .up-row1 { display: grid; grid-template-columns: 1fr 300px 1fr; gap: 12px; }
+  .up-row2 { display: grid; grid-template-columns: 1fr 300px 1fr; gap: 12px; }
+  .up-row3 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+  .up-p { background: rgba(48,58,70,.5); border: 1px solid rgba(255,255,255,.07); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); position: relative; }
+  .up-p > h3 { margin: 0; padding: 12px 14px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.8); background: rgba(40,48,58,.6); }
+  .up-zone { height: 262px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; color: rgba(255,255,255,.4); font-size: 11px; font-weight: 600; }
+  .up-zone img { max-height: 190px; max-width: 80%; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0,0,0,.5)); }
+  .up-zone .nm { margin-top: 8px; color: #fff; font-size: 13px; } .up-zone .pc { color: #3fd68a; font-weight: 700; font-size: 14px; display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 2px; }
+  .up-mid { display: flex; flex-direction: column; align-items: center; }
+  .up-title { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 3px; color: #fff; text-transform: uppercase; margin: 2px 0 6px; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  .gauge { position: relative; width: 224px; height: 224px; border-radius: 50%; padding: 9px; background: linear-gradient(145deg, #4a4f58, #23262c); box-shadow: 0 0 0 3px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.5); }
+  .gauge .in { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: linear-gradient(to top, #e0780c var(--p, 0%), #1c1714 var(--p, 0%)); box-shadow: inset 0 0 30px rgba(0,0,0,.8); transition: background .3s; }
+  .gauge .in::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 14px rgba(20,18,16,.55); }
+  .gauge .lb { position: absolute; font-size: 9px; color: rgba(255,255,255,.5); z-index: 2; }
+  .gauge .l100 { top: 14px; left: 50%; transform: translateX(-50%); } .gauge .l50a { top: 50%; left: 18px; } .gauge .l50b { top: 50%; right: 18px; }
+  .gauge .tx { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+  .gauge .tx svg { width: 62px; height: 62px; fill: none; stroke: #ff8a1a; stroke-width: 2; margin-bottom: 6px; opacity: .9; }
+  .gauge .tx b { font-size: 24px; font-weight: 600; color: #fff; } .gauge .tx span { font-size: 11px; color: rgba(255,255,255,.75); }
+  .gauge-arrow { width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 22px solid #ff8a1a; margin-top: -8px; position: relative; z-index: 4; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+  .up-bal { display: flex; align-items: center; gap: 12px; padding: 0 12px; height: 40px; font-size: 11px; color: rgba(255,255,255,.7); font-weight: 600; background: rgba(40,48,58,.6); border: 1px solid rgba(255,255,255,.07); }
+  .up-bal .ab { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .up-bal .sl { flex: 1; min-width: 0; }
+  .up-bal .v { display: flex; align-items: center; gap: 4px; color: #fff; } .up-bal .v img, .up-sub img, .upc .pr img { width: 13px; height: 13px; }
+  .up-bal .mx { text-align: right; line-height: 1.2; }
+  input.rng { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: rgba(255,255,255,.2); border-radius: 2px; padding: 0; border: 0; outline: 0; margin: 0; }
+  input.rng::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; background: #fff; border-radius: 2px; cursor: pointer; }
+  input.rng::-moz-range-thumb { width: 12px; height: 12px; background: #fff; border: 0; border-radius: 2px; cursor: pointer; }
+  .up-go { height: 40px; width: 100%; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 18px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.45); background: rgba(70,76,84,.75); border: 2px solid rgba(255,255,255,.18); cursor: not-allowed; }
+  .up-go.on { color: #fff; background: linear-gradient(180deg, #1f9d63, #167a4b); border-color: #35d98d; cursor: pointer; }
+  .up-mult { display: flex; background: rgba(40,48,58,.6); border: 1px solid rgba(255,255,255,.07); height: 40px; }
+  .up-mult button { flex: 1; background: none; border: 0; color: rgba(255,255,255,.7); font-weight: 600; font-size: 11px; cursor: pointer; }
+  .up-mult button:hover { color: #fff; background: rgba(255,255,255,.06); }
+  .up-mult button.on { background: #1f9d63; color: #fff; }
+  .up-mult button:first-child { flex: 0 0 44px; display: flex; align-items: center; justify-content: center; }
+  .up-mult svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .up-head { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 14px; background: rgba(40,48,58,.6); height: 44px; }
+  .up-head h3 { margin: 0; flex: 1; font-size: 13px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 8px; padding: 0; background: none; }
+  .up-head h3 svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .up-ib { width: 32px; height: 30px; background: rgba(255,255,255,.09); border: 0; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .up-ib:hover { background: rgba(255,255,255,.16); } .up-ib svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .up-head input[type=number], .up-head input[type=text] { width: 54px; height: 30px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.12); color: #fff; padding: 0 8px; font-size: 11px; outline: 0; }
+  .up-head .pcap { font-size: 11px; font-weight: 600; background: rgba(255,255,255,.09); height: 30px; display: flex; align-items: center; padding: 0 12px; color: #fff; }
+  .up-mine { height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .up-mine b { font-size: 13px; color: #fff; } .up-mine p { margin: 4px 0 14px; font-size: 11px; color: rgba(255,255,255,.55); }
+  .up-list { padding: 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; min-height: 430px; align-content: start; }
+  .upc { position: relative; aspect-ratio: 1 / .95; background: linear-gradient(180deg, rgba(130,130,130,.5), rgba(70,72,76,.8)); border-bottom: 3px solid var(--c); cursor: pointer; padding: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .upc:hover { filter: brightness(1.15); } .upc.sel { outline: 2px solid #35d98d; }
+  .upc > img { max-width: 78%; max-height: 62%; object-fit: contain; }
+  .upc .pr { position: absolute; top: 5px; right: 6px; font-size: 10.5px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 4px; }
+  .upc .wr { position: absolute; top: 20px; right: 6px; font-size: 9px; font-weight: 700; color: rgba(255,255,255,.75); }
+  .upc .nm { position: absolute; left: 7px; bottom: 6px; right: 6px; font-size: 8.5px; line-height: 1.25; color: rgba(255,255,255,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .upc .nm b { display: block; color: #fff; font-size: 9px; }
+  .up-pg { display: flex; gap: 6px; justify-content: center; padding: 6px 0 12px; }
+  .up-pg button { width: 34px; height: 32px; background: rgba(255,255,255,.09); border: 0; color: #fff; cursor: pointer; font-size: 15px; } .up-pg button:disabled { opacity: .35; cursor: default; }
+  @media (max-width: 1000px) { .up-row1, .up-row2 { grid-template-columns: 1fr; } .up-row3 { grid-template-columns: 1fr; } .up-mid { order: -1; } }
   .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
   .ph { max-width: 1280px; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #6ec6f2, rgba(110,198,242,0) 80%) 1; }
   .ph h2 { font-size: 30px; font-weight: 400; letter-spacing: .3px; text-shadow: none; }
@@ -282,7 +341,28 @@
   </div></section>
   <section class="page" id="page-cases"><div class="fsec" id="casesRoot"></div></section>
   <section class="page" id="page-cases-author"></section>
-    <section class="page" id="page-upgrades"></section>
+    <section class="page" id="page-upgrades"><div class="up">
+    <div class="up-row1">
+      <div class="up-p"><h3>Выберите предметы и баланс для использования</h3><div class="up-zone" id="upFrom">Выбранные предметы появятся здесь</div></div>
+      <div class="up-mid"><div class="up-title">Апгрейд</div>
+        <div class="gauge" id="upGauge"><div class="in"><span class="lb l100">100%</span><span class="lb l50a">50%</span><span class="lb l50b">50%</span>
+          <div class="tx"><svg viewBox="0 0 64 64"><path d="M32 4l24 14v28L32 60 8 46V18z"/><path d="M20 40l6-14 6 8 6-8 6 14"/></svg><b id="upPct">0.00%</b><span>Средний шанс</span></div></div></div>
+        <div class="gauge-arrow"></div></div>
+      <div class="up-p"><h3>Выберите предмет для апгрейда</h3><div class="up-zone" id="upTo">Выберите предмет из списка ниже</div></div>
+    </div>
+    <div class="up-row2">
+      <div class="up-bal"><span class="ab">Добавить баланс</span><div class="sl"><div class="v"><img src="assets/icons/coin-green.svg" alt=""><span id="upAmt">0</span></div><input class="rng" id="upRng" type="range" min="0" max="0" step="0.01" value="0"></div><div class="mx">Макс.<div class="v"><img src="assets/icons/coin-green.svg" alt=""><span id="upMax">0</span></div></div></div>
+      <button class="up-go" id="upGo" disabled>Апгрейд</button>
+      <div class="up-mult" id="upMult"><button data-m="auto" class="on"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></button><button data-m="x2">X2</button><button data-m="x5">X5</button><button data-m="x10">X10</button><button data-p="30">30%</button><button data-p="50">50%</button><button data-p="75">75%</button></div>
+    </div>
+    <div class="up-row3">
+      <div class="up-p"><div class="up-head"><h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>Мои предметы</h3><button class="up-ib" disabled><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h4M17 8v10m0 0l-3-3m3 3l3-3"/></svg></button></div>
+        <div class="up-mine"><b>Ваш инвентарь пуст</b><p>Открой свой первый кейс</p><a class="inv-open" href="#/cases"><img src="assets/icons/cases.svg" alt="">Открыть кейс</a></div></div>
+      <div class="up-p"><div class="up-head"><h3><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6M6 19l6-6 6 6" transform="translate(0 -3)"/></svg>Выбрать предмет</h3><button class="up-ib" id="upSort" title="Сортировка по цене"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h4M17 6v10m0-10l-3 3m3-3l3 3"/></svg></button><span class="pcap">Цена</span><input type="number" id="upMin" placeholder="От" min="0"><input type="number" id="upMaxP" placeholder="До" min="0"><button class="up-ib" id="upSearch" title="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button></div>
+        <div class="up-list" id="upList"></div>
+        <div class="up-pg"><button id="upPrev">&#8249;</button><button id="upNext">&#8250;</button></div></div>
+    </div>
+  </div></section>
   <section class="page" id="page-rewards"></section>
 </main>
 <script>
@@ -610,6 +690,73 @@
     }
     fill(null);
     fetch('/api/live?count=14').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { fill(j.drops); }).catch(function () {});
+  })();
+
+  /* upgrades page */
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var COIN = '<img src="assets/icons/coin-green.svg" alt="">';
+    var st = { page: 1, pages: 1, sort: 'asc', target: null, amount: 0, balance: 0, mode: 'auto' };
+    function money(n) { return Number(n).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function chance() { return st.target && st.target.price > 0 ? Math.min(95, st.amount / st.target.price * 100) : 0; }
+    function paint() {
+      var c = chance();
+      $('upGauge').querySelector('.in').style.setProperty('--p', c + '%');
+      $('upPct').textContent = c.toFixed(2) + '%';
+      $('upAmt').textContent = money(st.amount); $('upMax').textContent = money(st.balance);
+      var r = $('upRng'); r.max = st.balance; r.value = st.amount;
+      $('upGo').classList.toggle('on', !!st.target && st.amount > 0);
+      var from = $('upFrom');
+      if (st.amount > 0) { from.innerHTML = '<div><div class="pc">' + COIN + money(st.amount) + '</div><div class="nm">Баланс для апгрейда</div></div>'; } else from.textContent = 'Выбранные предметы появятся здесь';
+    }
+    function setAmount(v) { st.amount = Math.max(0, Math.min(st.balance, Math.round(v * 100) / 100)); paint(); }
+    function target(it) {
+      st.target = it; var to = $('upTo'); to.textContent = '';
+      var box = document.createElement('div'), im = document.createElement('img'); im.src = it.image; im.alt = ''; box.appendChild(im);
+      var n = document.createElement('div'); n.className = 'nm'; n.textContent = it.weapon + ' | ' + it.name; box.appendChild(n);
+      var pc = document.createElement('div'); pc.className = 'pc'; pc.innerHTML = COIN; pc.appendChild(document.createTextNode(money(it.price))); box.appendChild(pc);
+      to.appendChild(box);
+      if (st.mode === 'auto') { if (st.amount > st.balance) st.amount = st.balance; }
+      else applyMode();
+      paint(); renderMarks();
+    }
+    function applyMode() {
+      if (!st.target) return;
+      var m = st.mode, pct = m === 'x2' ? 50 : m === 'x5' ? 20 : m === 'x10' ? 10 : parseFloat(m);
+      if (pct) setAmount(st.target.price * pct / 100);
+    }
+    $('upRng').addEventListener('input', function () { st.mode = 'auto'; setMult(); setAmount(parseFloat(this.value)); });
+    function setMult() { document.querySelectorAll('#upMult button').forEach(function (b) { b.classList.toggle('on', (b.dataset.m || b.dataset.p + '') === st.mode || (b.dataset.m === 'auto' && st.mode === 'auto')); }); }
+    document.querySelectorAll('#upMult button').forEach(function (b) {
+      b.addEventListener('click', function () { st.mode = b.dataset.m || b.dataset.p; setMult(); if (st.mode === 'auto') paint(); else applyMode(); });
+    });
+    function renderMarks() { document.querySelectorAll('#upList .upc').forEach(function (c) { c.classList.toggle('sel', !!st.target && c.dataset.id === st.target.id); }); }
+    function load() {
+      var qs = '?page=' + st.page + '&sort=' + st.sort + '&limit=12&min=' + encodeURIComponent($('upMin').value) + '&max=' + encodeURIComponent($('upMaxP').value);
+      fetch('/api/upgrade/items' + qs).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        st.pages = d.pages; var g = $('upList'); g.textContent = '';
+        d.items.forEach(function (it) {
+          var c = document.createElement('div'); c.className = 'upc'; c.dataset.id = it.id; c.style.setProperty('--c', /^#[0-9a-f]{6}$/i.test(it.color) ? it.color : '#8847ff');
+          if (/^https:\/\//.test(it.image)) { var im = document.createElement('img'); im.src = it.image; im.alt = ''; im.loading = 'lazy'; c.appendChild(im); }
+          var pr = document.createElement('div'); pr.className = 'pr'; pr.appendChild(document.createTextNode(money(it.price))); pr.insertAdjacentHTML('beforeend', COIN); c.appendChild(pr);
+          if (it.wear) { var w = document.createElement('div'); w.className = 'wr'; w.textContent = it.wear; c.appendChild(w); }
+          var nm = document.createElement('div'); nm.className = 'nm'; var b = document.createElement('b'); b.textContent = it.weapon; nm.appendChild(b); nm.appendChild(document.createTextNode(it.name)); c.appendChild(nm);
+          c.addEventListener('click', function () { target(it); });
+          g.appendChild(c);
+        });
+        $('upPrev').disabled = st.page <= 1; $('upNext').disabled = st.page >= st.pages; renderMarks();
+      }).catch(function () {});
+    }
+    $('upPrev').addEventListener('click', function () { if (st.page > 1) { st.page--; load(); } });
+    $('upNext').addEventListener('click', function () { if (st.page < st.pages) { st.page++; load(); } });
+    $('upSort').addEventListener('click', function () { st.sort = st.sort === 'asc' ? 'desc' : 'asc'; st.page = 1; load(); });
+    ['upMin', 'upMaxP'].forEach(function (id) { $(id).addEventListener('change', function () { st.page = 1; load(); }); });
+    $('upSearch').addEventListener('click', function () { st.page = 1; load(); });
+    function syncBalance() {
+      fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) { st.balance = d && d.user ? Number(d.user.keys) || 0 : 0; if (st.amount > st.balance) st.amount = st.balance; paint(); }).catch(function () {});
+    }
+    paint(); load(); syncBalance();
+    window.addEventListener('hashchange', function () { if (location.hash.indexOf('#/upgrades') === 0) syncBalance(); });
   })();
   window.addEventListener('hashchange', route);
   route();

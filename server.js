@@ -644,6 +644,36 @@ app.get('/admin/api/skins/:id/png', requireAdminOnly, async (req, res) => {
   } catch (e) { res.status(502).json({ error: 'image_fetch_failed' }); }
 });
 
+
+/* ---------- upgrade catalogue: skins with demo prices in tokens (deterministic per skin) ---------- */
+const BASE_PRICE = { 'Consumer Grade': 8, 'Industrial Grade': 20, 'Mil-Spec Grade': 60, 'Restricted': 250, 'Classified': 1200, 'Covert': 5500, 'Extraordinary': 12000, 'Contraband': 40000 };
+const WEAR_K = { 'Factory New': 1.4, 'Minimal Wear': 1.15, 'Field-Tested': 1, 'Well-Worn': .8, 'Battle-Scarred': .65 };
+const WEAR_SHORT = { 'Factory New': 'FN', 'Minimal Wear': 'MW', 'Field-Tested': 'FT', 'Well-Worn': 'WW', 'Battle-Scarred': 'BS' };
+let upCache = { at: null, list: [] };
+function upgradeItems() {
+  if (upCache.at === skinStore.updatedAt) return upCache.list;
+  upCache = { at: skinStore.updatedAt, list: skinStore.list.filter((x) => x.image && x.category !== 'Equipment').map((x) => {
+    const h = crypto.createHash('md5').update(x.id).digest();
+    const wears = x.wears && x.wears.length ? x.wears : ['Field-Tested'];
+    const wear = wears[h[0] % wears.length];
+    const base = BASE_PRICE[x.rarity && x.rarity.name] || 30;
+    const price = Math.max(0.5, Math.round(base * (0.5 + (h[1] * 256 + h[2]) / 65535 * 1.5) * (WEAR_K[wear] || 1) * 100) / 100);
+    return { id: x.id, weapon: x.weapon || x.category, name: x.pattern || x.name, full: x.name, wear: WEAR_SHORT[wear] || '', price, color: x.rarity ? x.rarity.color : '#8847ff', image: x.image };
+  }) };
+  return upCache.list;
+}
+app.get('/api/upgrade/items', (req, res) => {
+  if (!skinStore.list.length) return res.status(503).json({ error: 'skins_not_loaded' });
+  const q = String(req.query.q || '').trim().toLowerCase().slice(0, 64);
+  const min = parseFloat(req.query.min), max = parseFloat(req.query.max);
+  const desc = req.query.sort === 'desc';
+  const limit = Math.min(48, Math.max(1, parseInt(req.query.limit, 10) || 12));
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const out = upgradeItems().filter((x) => (!q || x.full.toLowerCase().includes(q)) && !(min >= 0 && x.price < min) && !(max >= 0 && x.price > max))
+    .sort((a, b) => (desc ? b.price - a.price : a.price - b.price) || (a.id < b.id ? -1 : 1));
+  res.json({ total: out.length, page, pages: Math.max(1, Math.ceil(out.length / limit)), items: out.slice((page - 1) * limit, page * limit) });
+});
+
 /* demo live feed: random skins weighted by rarity (real drops will replace this later) */
 const RARITY_WEIGHT = { 'Consumer Grade': 20, 'Industrial Grade': 18, 'Mil-Spec Grade': 30, 'Restricted': 18, 'Classified': 8, 'Covert': 4, 'Extraordinary': 1.5, 'Contraband': 0.2 };
 app.get('/api/live', (req, res) => {
