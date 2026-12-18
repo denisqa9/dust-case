@@ -407,6 +407,26 @@ app.get('/api/skins/:id', (req, res) => {
   res.json(x);
 });
 
+
+/* demo live feed: random skins weighted by rarity (real drops will replace this later) */
+const RARITY_WEIGHT = { 'Consumer Grade': 20, 'Industrial Grade': 18, 'Mil-Spec Grade': 30, 'Restricted': 18, 'Classified': 8, 'Covert': 4, 'Extraordinary': 1.5, 'Contraband': 0.2 };
+app.get('/api/live', (req, res) => {
+  if (!skinStore.list.length) return res.status(503).json({ error: 'skins_not_loaded' });
+  const count = Math.min(40, Math.max(1, parseInt(req.query.count, 10) || 1));
+  const pool = skinStore.list.filter((x) => x.image && x.category !== 'Equipment');
+  const w = pool.map((x) => RARITY_WEIGHT[x.rarity && x.rarity.name] || 1);
+  const total = w.reduce((a, b) => a + b, 0);
+  const drops = [];
+  for (let i = 0; i < count; i++) {
+    let r = Math.random() * total, k = 0;
+    while (k < pool.length - 1 && (r -= w[k]) > 0) k++;
+    const x = pool[k];
+    drops.push({ id: x.id, name: x.pattern || x.name, full: x.name, image: x.image, color: x.rarity ? x.rarity.color : '#8847ff', rarity: x.rarity ? x.rarity.name : '' });
+  }
+  res.set('Cache-Control', 'no-store');
+  res.json({ drops });
+});
+
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get('/logos.html', (req, res) => res.sendFile(path.join(__dirname, 'logos.html')));
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1h' }));
