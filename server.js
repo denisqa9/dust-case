@@ -319,10 +319,98 @@ app.post('/admin/api/users/:id/notes', requireAdmin, adminJson, async (req, res)
 
 app.get('/admin', (req, res) => { res.set('Cache-Control', 'no-store'); res.sendFile(path.join(__dirname, 'admin.html')); });
 
+
+/* ---------- CS2 skins catalogue (kept in memory only) ---------- */
+const SKINS_URL = process.env.SKINS_URL || 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json';
+const SKINS_REFRESH_MS = 12 * 36e5;
+const skinStore = { list: [], byId: new Map(), meta: null, updatedAt: null, error: null };
+
+function compactSkin(x) {
+  return {
+    id: x.id,
+    name: x.name,
+    weapon: x.weapon && x.weapon.name || '',
+    category: x.category && x.category.name || '',
+    pattern: x.pattern && x.pattern.name || '',
+    rarity: x.rarity ? { name: x.rarity.name, color: x.rarity.color } : null,
+    minFloat: x.min_float, maxFloat: x.max_float,
+    stattrak: !!x.stattrak, souvenir: !!x.souvenir,
+    wears: (x.wears || []).map((w) => w.name),
+    collections: (x.collections || []).map((c) => c.name),
+    crates: (x.crates || []).map((c) => ({ id: c.id, name: c.name })),
+    image: x.image || ''
+  };
+}
+function countBy(list, fn) {
+  const m = {};
+  for (const it of list) { const k = fn(it) || '—'; m[k] = (m[k] || 0) + 1; }
+  return m;
+}
+async function loadSkins() {
+  try {
+    const r = await fetch(SKINS_URL, { signal: AbortSignal.timeout(90000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const raw = await r.json();
+    if (!Array.isArray(raw) || !raw.length) throw new Error('unexpected format');
+    const list = raw.map(compactSkin);
+    skinStore.list = list;
+    skinStore.byId = new Map(list.map((x) => [x.id, x]));
+    skinStore.meta = {
+      total: list.length,
+      byRarity: countBy(list, (x) => x.rarity && x.rarity.name),
+      byCategory: countBy(list, (x) => x.category),
+      byWeapon: countBy(list, (x) => x.weapon),
+      stattrak: list.filter((x) => x.stattrak).length,
+      souvenir: list.filter((x) => x.souvenir).length,
+      crates: new Set(list.flatMap((x) => x.crates.map((c) => c.id))).size,
+      collections: new Set(list.flatMap((x) => x.collections)).size
+    };
+    skinStore.updatedAt = new Date().toISOString();
+    skinStore.error = null;
+    console.log('Skins loaded: ' + list.length);
+    setTimeout(loadSkins, SKINS_REFRESH_MS).unref();
+  } catch (e) {
+    skinStore.error = e.message;
+    console.warn('Skins load failed:', e.message);
+    setTimeout(loadSkins, 10 * 60 * 1000).unref();
+  }
+}
+
+app.get('/api/skins/meta', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=300');
+  res.json({ loaded: skinStore.list.length > 0, updatedAt: skinStore.updatedAt, error: skinStore.error, meta: skinStore.meta });
+});
+
+app.get('/api/skins', (req, res) => {
+  if (!skinStore.list.length) return res.status(503).json({ error: 'skins_not_loaded', detail: skinStore.error });
+  const q = String(req.query.q || '').trim().toLowerCase().slice(0, 64);
+  const rarity = String(req.query.rarity || '').toLowerCase();
+  const category = String(req.query.category || '').toLowerCase();
+  const weapon = String(req.query.weapon || '').toLowerCase();
+  const crate = String(req.query.crate || '').toLowerCase();
+  const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 24));
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const out = skinStore.list.filter((x) =>
+    (!q || x.name.toLowerCase().includes(q)) &&
+    (!rarity || (x.rarity && x.rarity.name.toLowerCase() === rarity)) &&
+    (!category || x.category.toLowerCase() === category) &&
+    (!weapon || x.weapon.toLowerCase() === weapon) &&
+    (!crate || x.crates.some((c) => c.name.toLowerCase() === crate)));
+  res.set('Cache-Control', 'public, max-age=300');
+  res.json({ total: out.length, page, pages: Math.max(1, Math.ceil(out.length / limit)), skins: out.slice((page - 1) * limit, page * limit) });
+});
+
+app.get('/api/skins/:id', (req, res) => {
+  const x = skinStore.byId.get(req.params.id);
+  if (!x) return res.status(404).json({ error: 'not_found' });
+  res.set('Cache-Control', 'public, max-age=300');
+  res.json(x);
+});
+
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get('/logos.html', (req, res) => res.sendFile(path.join(__dirname, 'logos.html')));
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1h' }));
 
 initDb()
   .catch((e) => console.error('DB init failed:', e.message))
-  .finally(() => app.listen(PORT, () => console.log('Listening on ' + PORT)));
+  .finally(() => app.listen(PORT, () => { console.log('Listening on ' + PORT); loadSkins(); }));
