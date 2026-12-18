@@ -305,6 +305,7 @@
   /* profile */
   [hidden] { display: none !important; }
   body:not(.authed) .nav a[data-page="profile"] { display: none; }
+  body:not(.authed) .nav a[data-page="profile"] + a::before { display: none; }
   #page-profile { padding-top: 14px; }
   .prof, .prof-inv { max-width: 1280px; margin: 0 auto; }
   .prof-inv { margin-top: 18px; }
