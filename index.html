@@ -353,6 +353,32 @@
   .pf-stack { display: flex; flex-direction: column; gap: 12px; } .pf-mini { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; color: rgba(255,255,255,.75); font-size: 13px; } .pf-mini b { font-size: 16px; color: #fff; display: flex; align-items: center; gap: 8px; }
   .pf-up { width: 20px; height: 20px; background: url(assets/icons/cases.svg) center / contain no-repeat; display: inline-block; }
   @media (max-width: 1000px) { .pf-grid { grid-template-columns: 1fr; } }
+  /* case opening scene (classic roulette) */
+  .cs { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(6,7,9,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .cs.open { display: flex; }
+  .cs-box { position: relative; width: min(1100px, 94vw); background: rgba(24,27,31,.94); border: 1px solid rgba(255,255,255,.1); padding: 22px 0 26px; text-align: center; }
+  .cs-x { position: absolute; right: 12px; top: 8px; background: none; border: 0; color: rgba(255,255,255,.6); font-size: 30px; line-height: 1; cursor: pointer; } .cs-x:hover { color: #fff; }
+  .cs-head { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .cs-head img { height: 130px; width: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.5)); }
+  .cs-head h2 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 400; font-size: 30px; letter-spacing: .5px; text-transform: uppercase; }
+  .cs-stage { position: relative; height: 190px; margin: 18px 0 20px; background: rgba(0,0,0,.35); border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); overflow: hidden; }
+  .cs-track { position: absolute; left: 0; top: 0; display: flex; will-change: transform; }
+  .cs-it { position: relative; flex: none; width: 150px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; background: linear-gradient(180deg, rgba(150,150,150,.26), rgba(60,62,66,.7)); border-bottom: 5px solid var(--c, #888); overflow: hidden; transition: opacity .5s, transform .4s, box-shadow .4s; }
+  .cs-it img { max-width: 92%; max-height: 62%; object-fit: contain; pointer-events: none; }
+  .cs-it b { font-size: 11px; font-weight: 600; color: #cfd3d8; margin-top: 4px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cs-it.hit { transform: scale(1.08); z-index: 3; box-shadow: 0 0 36px var(--c); } .cs-it.dim { opacity: .28; }
+  .cs-mark { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #3fe0a0; box-shadow: 0 0 14px #3fe0a0; z-index: 5; }
+  .cs-mark::before, .cs-mark::after { content: ""; position: absolute; left: -7px; border: 8px solid transparent; }
+  .cs-mark::before { top: 0; border-top-color: #3fe0a0; } .cs-mark::after { bottom: 0; border-bottom-color: #3fe0a0; }
+  .cs-res { position: absolute; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center; gap: 22px; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 40%, rgba(10,11,13,.95)), rgba(10,11,13,.96) 75%); animation: csin .45s ease-out; }
+  .cs-res.show { display: flex; } @keyframes csin { from { opacity: 0; transform: scale(.96); } }
+  .cs-res img { height: 150px; filter: drop-shadow(0 0 24px var(--c)); animation: cspop .6s cubic-bezier(.2,1.4,.4,1); } @keyframes cspop { from { transform: scale(.4) rotate(-10deg); opacity: 0; } }
+  .cs-res h4 { margin: 0; font: 500 26px Oswald, sans-serif; letter-spacing: .6px; text-transform: uppercase; text-align: left; }
+  .cs-res small { display: block; margin-top: 4px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--c); filter: brightness(1.3); text-align: left; }
+  .cs-act { display: flex; justify-content: center; gap: 10px; }
+  .cs-go { display: inline-flex; align-items: center; gap: 10px; min-width: 260px; justify-content: center; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 19px; letter-spacing: 1px; text-transform: uppercase; color: #fff; padding: 13px 26px; cursor: pointer; background: linear-gradient(180deg, #2fae7b, #1d7d57); border: 1px solid #4fd6a0; box-shadow: inset 0 0 16px rgba(120,245,190,.35); }
+  .cs-go:hover:not(:disabled) { filter: brightness(1.1); } .cs-go:disabled { background: #26292d; border-color: rgba(255,255,255,.1); box-shadow: none; color: #7d8389; cursor: not-allowed; }
+  .cs-go img { width: 18px; height: 18px; }
   .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
   .ph { max-width: 1280px; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #6ec6f2, rgba(110,198,242,0) 80%) 1; }
   .ph h2 { font-size: 30px; font-weight: 400; letter-spacing: .3px; text-shadow: none; }
@@ -367,6 +393,11 @@
 </head>
 <body class="lv1">
 <div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="fillwrap"><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></span></div></div>
+<div class="cs" id="cs"><div class="cs-box"><button class="cs-x" type="button" aria-label="Закрыть">×</button>
+  <div class="cs-head"><img id="csImg" alt=""><h2 id="csName"></h2></div>
+  <div class="cs-stage" id="csStage"><div class="cs-track" id="csTrack"></div><div class="cs-mark"></div>
+    <div class="cs-res" id="csRes"><img id="csRimg" alt=""><div><h4 id="csRname"></h4><small id="csRrar"></small></div></div></div>
+  <div class="cs-act"><button class="cs-go" id="csGo" type="button"></button></div></div></div>
 <div id="live" aria-label="Живая лента"></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
@@ -758,6 +789,7 @@
         var grid = document.createElement('div'); grid.className = 'free' + (p.showTitle ? ' more' : '');
         p.cases.forEach(function (c) {
           var a = document.createElement('a'); a.className = 'fc'; a.href = '#/cases';
+          a.addEventListener('click', function (e) { e.preventDefault(); window.openCaseScene && window.openCaseScene(c); });
           a.style.setProperty('--c', /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#9db4d2');
           var img = document.createElement('img'); img.src = c.image; img.alt = c.name; a.appendChild(img);
           var b = document.createElement('b'); b.textContent = c.name; a.appendChild(b);
@@ -880,6 +912,79 @@
     function say(t, ok) { var m = $('pfMsg'); m.style.color = ok ? '#34d399' : '#fca5a5'; m.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { m.textContent = ''; }, 3500); }
     $('pfApply').addEventListener('click', function () { say($('pfCode').value.trim() ? 'Купоны пока не принимаются' : 'Введите код купона'); });
     $('pfTop').addEventListener('click', function () { say('Пополнение баланса скоро будет доступно'); });
+  })();
+
+  /* case opening scene */
+  (function () {
+    var box = document.getElementById('cs'), track = document.getElementById('csTrack'), stage = document.getElementById('csStage'),
+        res = document.getElementById('csRes'), go = document.getElementById('csGo'), cur = null, pool = null, busy = false, AC = null;
+    function tone(f, d, type, vol, slide) {
+      try { AC = AC || new (window.AudioContext || window.AudioContext)(); } catch (e) { return; }
+      var o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, AC.currentTime);
+      if (slide) o.frequency.exponentialRampToValueAtTime(slide, AC.currentTime + d);
+      g.gain.setValueAtTime(vol || .06, AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d);
+      o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + d);
+    }
+    function tier(it) { return /Covert|Extraordinary|Contraband/.test(it.rarity) ? 3 : /Classified/.test(it.rarity) ? 2 : /Restricted/.test(it.rarity) ? 1 : 0; }
+    var TN = ['Обычный дроп', 'Редкий дроп', 'Очень редкий дроп', 'Легендарный дроп'];
+    function loadPool() {
+      if (pool) return Promise.resolve(pool);
+      return Promise.all([fetch('/api/live?count=40'), fetch('/api/live?count=40')].map(function (p) { return p.then(function (r) { return r.json(); }); }))
+        .then(function (r) { var seen = {}; pool = r[0].drops.concat(r[1].drops).filter(function (d) { if (seen[d.id] || !/^https:\/\//.test(d.image)) return false; seen[d.id] = 1; return true; }); return pool; });
+    }
+    function pick(t) { var l = pool.filter(function (x) { return tier(x) === t; }); return (l.length ? l : pool)[Math.floor(Math.random() * (l.length || pool.length))]; }
+    function rnd() { return pool[Math.floor(Math.random() * pool.length)]; }
+    function winner() { var r = Math.random(); return pick(r < .62 ? 0 : r < .84 ? 1 : r < .95 ? 2 : 3); }
+    function card(it) {
+      var e = document.createElement('div'); e.className = 'cs-it'; e.style.setProperty('--c', it.color);
+      var i = document.createElement('img'); i.src = it.image; i.referrerPolicy = 'no-referrer'; i.alt = ''; e.appendChild(i);
+      var b = document.createElement('b'); b.textContent = it.name; e.appendChild(b); return e;
+    }
+    function setBtn() {
+      var logged = document.body.classList.contains('authed');
+      go.textContent = ''; go.disabled = busy || !logged;
+      if (!logged) { go.textContent = 'Войдите, чтобы открыть'; return; }
+      go.appendChild(document.createTextNode(busy ? 'Открываем…' : 'Открыть кейс'));
+      if (!busy && cur && cur.price) { var im = document.createElement('img'); im.src = 'assets/icons/coin-green.svg'; im.alt = ''; go.appendChild(im); go.appendChild(document.createTextNode(String(cur.price))); }
+    }
+    function idle() {
+      track.textContent = ''; track.style.transform = 'translateX(0)'; res.classList.remove('show');
+      var w = stage.clientWidth, n = Math.ceil(w / 150) + 2;
+      if (!pool) return;
+      for (var i = 0; i < n; i++) track.appendChild(card(rnd()));
+      track.style.transform = 'translateX(' + (-(150 / 2)) + 'px)';
+    }
+    function spin() {
+      if (busy || !pool || !document.body.classList.contains('authed')) return;
+      busy = true; setBtn(); res.classList.remove('show'); track.textContent = '';
+      var win = winner(), N = 64, wi = 54, cards = [], W = stage.clientWidth;
+      for (var i = 0; i < N; i++) { var c = card(i === wi ? win : rnd()); cards.push(c); track.appendChild(c); }
+      var target = wi * 150 + 75 - W / 2 + (Math.random() - .5) * 70, last = -1, t0 = performance.now(), D = 5600;
+      (function f(t) {
+        var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 4), x = target * e;
+        track.style.transform = 'translateX(' + (-x) + 'px)';
+        var idx = Math.floor((x + W / 2) / 150); if (idx !== last) { last = idx; tone(900 + k * 500, .035, 'square', .04); }
+        if (k < 1) { if (box.classList.contains('open')) requestAnimationFrame(f); else busy = false; return; }
+        cards.forEach(function (c, i) { c.classList.add(i === wi ? 'hit' : 'dim'); });
+        setTimeout(function () {
+          res.style.setProperty('--c', win.color);
+          var im = document.getElementById('csRimg'); im.src = win.image; im.referrerPolicy = 'no-referrer';
+          document.getElementById('csRname').textContent = win.full || win.name; document.getElementById('csRrar').textContent = TN[tier(win)];
+          res.classList.add('show'); [0, 4, 7, 12].slice(0, 2 + tier(win)).forEach(function (s, i) { setTimeout(function () { tone(520 * Math.pow(2, s / 12), .5, 'triangle', .09); }, i * 90); });
+          busy = false; setBtn(); go.firstChild.nodeValue = 'Открыть ещё раз';
+        }, 600);
+      })(t0);
+    }
+    function close() { box.classList.remove('open'); document.body.style.overflow = ''; busy = false; }
+    window.openCaseScene = function (c) {
+      cur = c; document.getElementById('csImg').src = c.image; document.getElementById('csName').textContent = c.name;
+      box.classList.add('open'); document.body.style.overflow = 'hidden'; busy = false; setBtn(); track.textContent = '';
+      loadPool().then(function () { idle(); setBtn(); });
+    };
+    go.addEventListener('click', spin);
+    box.querySelector('.cs-x').addEventListener('click', close);
+    box.addEventListener('mousedown', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   })();
   window.addEventListener('hashchange', route);
   route();
