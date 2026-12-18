@@ -302,6 +302,52 @@
   .up-pg { display: flex; gap: 6px; justify-content: center; padding: 6px 0 12px; }
   .up-pg button { width: 34px; height: 32px; background: rgba(255,255,255,.09); border: 0; color: #fff; cursor: pointer; font-size: 15px; } .up-pg button:disabled { opacity: .35; cursor: default; }
   @media (max-width: 1000px) { .up-row1, .up-row2 { grid-template-columns: 1fr; } .up-row3 { grid-template-columns: 1fr; } .up-mid { order: -1; } }
+  /* profile */
+  #page-profile { padding-top: 22px; }
+  .prof { max-width: 1280px; margin: 0 auto; background: rgba(18,19,22,.86); border: 1px solid rgba(255,255,255,.12); border-radius: 26px; padding: 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .pf-login { padding: 60px 20px; text-align: center; color: rgba(255,255,255,.7); font-size: 16px; }
+  .pf-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .pf-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .pf-card { background: #1c1d20; border: 1px solid rgba(255,255,255,.05); border-radius: 16px; padding: 20px; }
+  .pf-id { display: flex; gap: 18px; align-items: center; }
+  .pf-ava { width: 108px; height: 108px; flex: none; border: 2px solid rgba(255,255,255,.1); border-radius: 14px; padding: 4px; }
+  .pf-ava img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; background: #d63aa0; }
+  .pf-name { font-size: 18px; color: rgba(255,255,255,.75); margin-bottom: 10px; word-break: break-word; }
+  .pf-meta { display: flex; align-items: center; gap: 10px; }
+  .pf-chip { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 5px 10px; }
+  .pf-ic { width: 30px; height: 30px; background: none; border: 0; color: #fff; cursor: pointer; padding: 4px; border-radius: 6px; } .pf-ic:hover:not(:disabled) { background: rgba(255,255,255,.1); } .pf-ic:disabled { opacity: .85; cursor: default; }
+  .pf-ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pf-user { padding: 22px 20px 70px; }
+  .pf-push { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #232427; }
+  .pf-pi { width: 48px; height: 48px; border-radius: 10px; background: #2c2d31; display: flex; align-items: center; justify-content: center; flex: none; } .pf-pi svg { width: 22px; height: 22px; fill: #8a8d93; }
+  .pf-pt { flex: 1; display: flex; flex-direction: column; gap: 2px; } .pf-pt b { font-size: 15px; color: #fff; } .pf-pt span { font-size: 13px; color: rgba(255,255,255,.45); }
+  .pf-sw { position: relative; width: 46px; height: 26px; flex: none; } .pf-sw input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+  .pf-sw i { position: absolute; inset: 0; background: #34363b; border-radius: 13px; transition: background .2s; } .pf-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #9a9da3; transition: transform .2s, background .2s; }
+  .pf-sw input:checked + i { background: #1d7d57; } .pf-sw input:checked + i::after { transform: translateX(20px); background: #8ff5c8; }
+  .pf-wide { background: #232427; border: 1px solid rgba(255,255,255,.05); border-radius: 12px; color: #fff; font: 600 15px Inter, sans-serif; padding: 18px; cursor: pointer; } .pf-wide:hover { background: #2a2b2f; }
+  .pf-bal { flex: 1; display: flex; flex-direction: column; }
+  .pf-h { display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 600; color: #fff; }
+  .pf-hi { width: 22px; height: 22px; opacity: .6; filter: grayscale(1); }
+  .pf-sum { display: flex; align-items: center; gap: 12px; margin-top: 34px; font-size: 44px; font-weight: 800; color: #fff; } .pf-sum img { width: 34px; height: 34px; }
+  .pf-sub { margin-top: 10px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,.5); } .pf-sub b { color: #8fd8ff; } .pf-sub img { width: 15px; height: 15px; }
+  .pf-hist { margin-top: 8px; font-size: 15px; color: rgba(255,255,255,.5); }
+  .pf-coupon { margin-top: auto; padding-top: 22px; }
+  .pf-coupon { display: flex; align-items: center; gap: 12px; border: 1px dashed rgba(255,255,255,.18); border-radius: 12px; padding: 8px; margin-top: 18px; background: #212225; }
+  .pf-tk { width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, #2fae7b, #1d7d57); display: flex; align-items: center; justify-content: center; flex: none; } .pf-tk svg { width: 24px; height: 24px; fill: none; stroke: #0f2a1f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pf-coupon input { flex: 1; min-width: 0; background: none; border: 0; color: #fff; font-size: 15px; outline: 0; }
+  .pf-coupon button { background: #35373c; border: 0; border-radius: 8px; color: #fff; font: 600 15px Inter, sans-serif; padding: 14px 16px; cursor: pointer; } .pf-coupon button:hover { background: #404248; }
+  .pf-msg { min-height: 18px; margin: 8px 2px 0; font-size: 12.5px; color: #fca5a5; }
+  .pf-top { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; background: linear-gradient(180deg, #2fae7b, #1d7d57); border: 0; border-radius: 12px; color: #fff; font: 700 17px Inter, sans-serif; padding: 18px; cursor: pointer; box-shadow: inset 0 0 16px rgba(120,245,190,.3); } .pf-top:hover { filter: brightness(1.1); }
+  .pf-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .pf-best { position: relative; overflow: hidden; height: 232px; background: radial-gradient(circle at 80% 50%, rgba(63,214,138,.55), rgba(20,60,45,.9) 70%), #17241f; }
+  .pf-bt { font-size: 17px; color: rgba(255,255,255,.65); } .pf-be { position: absolute; left: 20px; bottom: 24px; font-size: 14px; color: rgba(255,255,255,.45); }
+  .pf-ch { position: absolute; right: 30px; top: 8px; width: 150px; height: 215px; opacity: .45; background: linear-gradient(180deg, #3fd68a, #1d7d57); clip-path: polygon(50% 0, 100% 22%, 100% 40%, 50% 18%, 0 40%, 0 22%, 50% 0, 50% 0, 50% 34%, 100% 56%, 100% 74%, 50% 52%, 0 74%, 0 56%, 50% 34%, 50% 68%, 100% 90%, 100% 100%, 50% 80%, 0 100%, 0 90%, 50% 68%); }
+  .pf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+  .pf-out .pf-st { width: 42px; height: 42px; border-radius: 10px; background: #2c2d31; display: flex; align-items: center; justify-content: center; } .pf-st svg { width: 22px; height: 22px; fill: none; stroke: #9a9da3; stroke-width: 1.8; }
+  .pf-out .pf-n { margin-top: 18px; font-size: 17px; color: rgba(255,255,255,.5); } .pf-out .pf-v { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 700; color: #3fd68a; } .pf-v img { width: 18px; height: 18px; }
+  .pf-stack { display: flex; flex-direction: column; gap: 12px; } .pf-mini { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; color: rgba(255,255,255,.55); font-size: 15px; } .pf-mini b { font-size: 18px; color: #3fd68a; display: flex; align-items: center; gap: 8px; }
+  .pf-up { width: 20px; height: 20px; background: url(assets/icons/cases.svg) center / contain no-repeat; display: inline-block; }
+  @media (max-width: 1000px) { .pf-grid { grid-template-columns: 1fr; } }
   .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
   .ph { max-width: 1280px; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #6ec6f2, rgba(110,198,242,0) 80%) 1; }
   .ph h2 { font-size: 30px; font-weight: 400; letter-spacing: .3px; text-shadow: none; }
@@ -354,7 +400,43 @@
   </div></section>
   <section class="page" id="page-cases"><div class="fsec" id="casesRoot"></div></section>
   <section class="page" id="page-cases-author"></section>
-    <section class="page" id="page-upgrades"><div class="up"><div class="up-tools"><span><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 010 8"/></svg></span></div>
+    <section class="page" id="page-profile"><div class="prof" id="profBox">
+    <div class="pf-login" id="pfGuest" hidden>Войдите через Steam, чтобы открыть личный кабинет</div>
+    <div class="pf-grid" id="pfMain">
+      <div class="pf-col">
+        <div class="pf-card pf-user">
+          <div class="pf-id"><div class="pf-ava"><img id="pfAva" alt=""></div>
+            <div><div class="pf-name" id="pfName">—</div>
+              <div class="pf-meta"><span class="pf-chip" id="pfSid">ID</span>
+                <button class="pf-ic" type="button" title="Настройки" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+                <button class="pf-ic" type="button" id="pfOut" title="Выйти"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div></div>
+        </div>
+        <div class="pf-card pf-push"><div class="pf-pi"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6.5V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v4.5L3 17.5V19h18v-1.5z"/></svg></div>
+          <div class="pf-pt"><b>Пуш-уведомления</b><span>Уникальные предложения</span></div>
+          <label class="pf-sw"><input type="checkbox" id="pfPush"><i></i></label></div>
+        <button class="pf-wide" type="button" id="pfNotif">Управление уведомлениями</button>
+      </div>
+      <div class="pf-col">
+        <div class="pf-card pf-bal"><div class="pf-h">Баланс<img src="assets/icons/pistol.svg" alt="" class="pf-hi"></div>
+          <div class="pf-sum"><span id="pfKeys">0,00</span><img src="assets/icons/coin-green.svg" alt=""></div>
+          <div class="pf-sub">Стоимость инвентаря: <b id="pfCoins">0</b> <img src="assets/icons/pistol.svg" alt=""></div>
+          <div class="pf-hist">История платежей <span>›</span></div>
+          <div class="pf-coupon"><div class="pf-tk"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 100 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 100-4z"/><path d="M10 9v6M14 9v6" stroke-dasharray="1.5 2"/></svg></div>
+            <input id="pfCode" placeholder="Введите купон" maxlength="32"><button type="button" id="pfApply">Применить</button></div>
+          <div class="pf-msg" id="pfMsg"></div>
+          <button class="pf-top" type="button" id="pfTop"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M12 11v6M9 14h6"/></svg>Пополнить баланс</button>
+        </div>
+      </div>
+      <div class="pf-col">
+        <div class="pf-card pf-best"><div class="pf-bt">Лучший дроп</div><div class="pf-be">Пока нет дропов</div><div class="pf-ch"></div></div>
+        <div class="pf-two">
+          <div class="pf-card pf-out"><div class="pf-h">Выведено<span class="pf-st"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="14.5" cy="10" r="2.2"/><path d="M5.5 14l3 1.2"/></svg></span></div><div class="pf-n">0 предметов</div><div class="pf-v">0,00 <img src="assets/icons/coin-green.svg" alt=""></div></div>
+          <div class="pf-stack"><div class="pf-card pf-mini"><span>Апгрейдов</span><b>0 <i class="pf-up"></i></b></div><div class="pf-card pf-mini"><span>Батлов</span><b>0</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <section class="page" id="page-upgrades"><div class="up"><div class="up-tools"><span><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 010 8"/></svg></span></div>
     <div class="up-row1">
       <div class="up-p"><h3>Выберите предметы для использования</h3><div class="up-zone" id="upFrom">Выбранные предметы появятся здесь</div></div>
       <div class="up-mid">
@@ -510,19 +592,13 @@
         '<span class="bal keys">' + CUBE + '<span class="v2"></span></span></div>' +
         '<button class="plus" type="button" title="Пополнить"><img src="assets/icons/add.svg" alt=""></button>' +
         '<button class="bell" type="button" title="Уведомления">' + BELL + '</button>' +
-        '<div class="ava-wrap"><button class="ava" type="button"><img alt=""></button>' +
-        '<div class="menu"><div class="nick"></div><button type="button" class="logout">Выйти</button></div></div>';
+        '<div class="ava-wrap"><button class="ava" type="button" title="Личный кабинет"><img alt=""></button></div>';
       box.querySelector('.v1').textContent = fmt(u.coins);
       box.querySelector('.v2').textContent = Number(u.keys).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      box.querySelector('.nick').textContent = u.name;
       var img = box.querySelector('.ava img');
       if (/^https:\/\//.test(u.avatar)) img.src = u.avatar; else img.remove();
-      var menu = box.querySelector('.menu');
-      box.querySelector('.ava').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
-      document.addEventListener('click', function () { menu.classList.remove('open'); });
-      box.querySelector('.logout').addEventListener('click', function () {
-        fetch('/auth/logout', { method: 'POST' }).then(function () { location.reload(); });
-      });
+      box.querySelector('.ava').addEventListener('click', function () { location.hash = '#/profile'; });
+      document.dispatchEvent(new CustomEvent('dcuser', { detail: u }));
       loginBtn.replaceWith(box);
     }
     var rendered = false;
@@ -773,6 +849,29 @@
   })();
 
 
+
+  /* profile page */
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var user = null;
+    function money(n) { return Number(n).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function fill(u) {
+      user = u; $('pfGuest').hidden = true; $('pfMain').hidden = false;
+      $('pfName').textContent = u.name || '—';
+      $('pfSid').textContent = 'ID ' + String(u.steamId || '').slice(-7);
+      $('pfKeys').textContent = money(u.keys); $('pfCoins').textContent = Number(u.coins).toLocaleString('ru-RU');
+      var img = $('pfAva'); if (/^https:\/\//.test(u.avatar)) img.src = u.avatar; else img.removeAttribute('src');
+    }
+    $('pfGuest').hidden = false; $('pfMain').hidden = true;
+    document.addEventListener('dcuser', function (e) { fill(e.detail); });
+    $('pfOut').addEventListener('click', function () { fetch('/auth/logout', { method: 'POST' }).then(function () { location.hash = '#/cases'; location.reload(); }); });
+    var push = $('pfPush'); try { push.checked = localStorage.getItem('pushOn') === '1'; } catch (e) {}
+    push.addEventListener('change', function () { try { localStorage.setItem('pushOn', push.checked ? '1' : '0'); } catch (e) {} });
+    function say(t, ok) { var m = $('pfMsg'); m.style.color = ok ? '#34d399' : '#fca5a5'; m.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { m.textContent = ''; }, 3500); }
+    $('pfApply').addEventListener('click', function () { say($('pfCode').value.trim() ? 'Купоны пока не принимаются' : 'Введите код купона'); });
+    $('pfTop').addEventListener('click', function () { say('Пополнение баланса скоро будет доступно'); });
+    $('pfNotif').addEventListener('click', function () { say('Настройки уведомлений скоро появятся'); });
+  })();
   window.addEventListener('hashchange', route);
   route();
 </script>
