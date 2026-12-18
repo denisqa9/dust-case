@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>DUST CASE — CRM</title>
+<title>Панель</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #0f1015; color: #e8eaf0; font: 14px/1.45 Inter, "Segoe UI", Arial, sans-serif; }
@@ -81,14 +81,30 @@
   .item .meta { color: #8b90a0; font-size: 12px; margin-bottom: 4px; }
   .pos { color: #5be3a8; } .neg { color: #ff7b7b; }
   .close { float: right; }
+
+  /* flat, minimal look */
+  * { border-radius: 0 !important; }
+  body { background: #101114; font-family: Arial, Helvetica, sans-serif; }
+  header.top { background: #101114; border-bottom: 1px solid #2a2c33; }
+  header.top nav button.active { background: none; color: #fff; box-shadow: inset 0 -2px 0 #fff; }
+  .btn, .btn.primary, .btn.danger { background: none; border: 1px solid #3a3d47; }
+  .btn:hover { background: #1c1e24; }
+  .btn.primary { border-color: #5a9; } .btn.danger { border-color: #b55; }
+  input, select, textarea { background: #101114; border: 1px solid #3a3d47; }
+  .login-card, .panel, .item { background: none; border: 1px solid #2a2c33; }
+  #drawer { background: #101114; }
+  table.plain { width: 100%; max-width: 520px; border-collapse: collapse; margin-bottom: 28px; }
+  table.plain td { padding: 9px 0; border-bottom: 1px solid #2a2c33; }
+  table.plain td:last-child { text-align: right; font-weight: 700; }
+  .tag.ban, .tag.ok { background: none; padding: 0; }
+  .tag.ban { color: #e07070; } .tag.ok { color: #7bbf9a; }
 </style>
 </head>
 <body>
 
 <section id="login" class="hidden">
   <form class="login-card" id="loginForm">
-    <h1>DUST CASE CRM</h1>
-    <div class="muted">Вход для администраторов</div>
+    <h1>Вход</h1>
     <label for="lg">Логин</label><input id="lg" autocomplete="username" required>
     <label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password" required>
     <button class="btn primary" type="submit">Войти</button>
@@ -98,7 +114,6 @@
 
 <section id="app" class="hidden">
   <header class="top">
-    <div class="brand">DUST CASE · CRM</div>
     <nav>
       <button data-tab="stats" class="active">Статистика</button>
       <button data-tab="users">Игроки</button>
@@ -107,8 +122,8 @@
   </header>
   <main>
     <div id="tab-stats">
-      <div class="cards" id="statCards"></div>
-      <div class="panel"><h2>Новые игроки за 14 дней</h2><div class="bars" id="bars"></div></div>
+      <table class="plain" id="statTable"></table>
+      <table class="plain" id="dailyTable"></table>
     </div>
     <div id="tab-users" class="hidden">
       <div class="toolbar">
@@ -178,17 +193,14 @@
   /* stats */
   function loadStats() {
     api('GET', '/admin/api/stats').then(function (s) {
-      var wrap = $('statCards'); wrap.textContent = '';
+      var t = $('statTable'); t.textContent = '';
       [['Всего игроков', s.total], ['Новых за сутки', s.newDay], ['Новых за 7 дней', s.newWeek], ['Заходили за сутки', s.activeDay],
        ['Заблокировано', s.banned], ['Сумма (пистолеты)', fmt(s.coins)], ['Сумма (кубы)', fmt(s.keys)]].forEach(function (c) {
-        var d = el('div', 'card'); d.appendChild(el('div', 'k', c[0])); d.appendChild(el('div', 'v', c[1])); wrap.appendChild(d);
+        var tr = document.createElement('tr'); tr.appendChild(el('td', '', c[0])); tr.appendChild(el('td', '', c[1])); t.appendChild(tr);
       });
-      var max = Math.max.apply(null, s.daily.map(function (x) { return x.n; }).concat([1]));
-      var bars = $('bars'); bars.textContent = '';
-      s.daily.forEach(function (x) {
-        var b = el('div', 'b'); b.appendChild(el('div', 'n', x.n));
-        var f = el('div', 'fill'); f.style.height = Math.max(2, Math.round(x.n / max * 100)) + '%'; b.appendChild(f);
-        b.appendChild(el('div', 'd', x.day.slice(5))); bars.appendChild(b);
+      var d = $('dailyTable'); d.textContent = '';
+      s.daily.slice().reverse().forEach(function (x) {
+        var tr = document.createElement('tr'); tr.appendChild(el('td', 'muted', x.day)); tr.appendChild(el('td', '', x.n)); d.appendChild(tr);
       });
     }).catch(function () {});
   }
