@@ -176,6 +176,8 @@
   .page { display: none; padding: 32px 24px; }
   .page.active { display: block; }
   .page h1 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 28px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  .fsec { max-width: 1280px; margin: 0 auto; }
+  .fsec h1 { margin-bottom: 14px; }
   .free { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; max-width: 1280px; margin: 0 auto; }
   .fc { display: flex; flex-direction: column; align-items: center; padding: 14px 12px 16px; border-radius: 10px; cursor: pointer; text-decoration: none; color: #fff;
     background: linear-gradient(180deg, rgba(110,115,150,.32), rgba(80,85,120,.32)); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15);
@@ -228,15 +230,21 @@
 </header>
 <main>
   <section class="page" id="page-inventory"></section>
-  <section class="page" id="page-cases"></section>
-  <section class="page" id="page-cases-author"></section>
-  <section class="page" id="page-cases-free"><div class="free">
+  <section class="page" id="page-cases"><div class="fsec"><h1>FREE CASE</h1><div class="free">
     <a class="fc" href="#/cases/free" style="--c:#cd7f32"><img src="assets/free/bronze.webp" alt="Бронзовый"><b>Бронзовый</b><span>Бесплатно</span></a>
     <a class="fc" href="#/cases/free" style="--c:#c3cad6"><img src="assets/free/silver.webp" alt="Серебряный"><b>Серебряный</b><span>Бесплатно</span></a>
     <a class="fc" href="#/cases/free" style="--c:#f5b83d"><img src="assets/free/gold.webp" alt="Золотой"><b>Золотой</b><span>Бесплатно</span></a>
     <a class="fc" href="#/cases/free" style="--c:#9db4d2"><img src="assets/free/platinum.webp" alt="Платиновый"><b>Платиновый</b><span>Бесплатно</span></a>
     <a class="fc" href="#/cases/free" style="--c:#8fe3ff"><img src="assets/free/diamond.webp" alt="Алмазный"><b>Алмазный</b><span>Бесплатно</span></a>
-  </div></section>
+  </div></div></section>
+  <section class="page" id="page-cases-author"></section>
+  <section class="page" id="page-cases-free"><div class="fsec"><h1>FREE CASE</h1><div class="free">
+    <a class="fc" href="#/cases/free" style="--c:#cd7f32"><img src="assets/free/bronze.webp" alt="Бронзовый"><b>Бронзовый</b><span>Бесплатно</span></a>
+    <a class="fc" href="#/cases/free" style="--c:#c3cad6"><img src="assets/free/silver.webp" alt="Серебряный"><b>Серебряный</b><span>Бесплатно</span></a>
+    <a class="fc" href="#/cases/free" style="--c:#f5b83d"><img src="assets/free/gold.webp" alt="Золотой"><b>Золотой</b><span>Бесплатно</span></a>
+    <a class="fc" href="#/cases/free" style="--c:#9db4d2"><img src="assets/free/platinum.webp" alt="Платиновый"><b>Платиновый</b><span>Бесплатно</span></a>
+    <a class="fc" href="#/cases/free" style="--c:#8fe3ff"><img src="assets/free/diamond.webp" alt="Алмазный"><b>Алмазный</b><span>Бесплатно</span></a>
+  </div></div></section>
   <section class="page" id="page-upgrades"></section>
   <section class="page" id="page-rewards"></section>
 </main>
