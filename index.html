@@ -255,7 +255,7 @@
   .wheel .w-arc, .wheel .w-line { background: conic-gradient(from calc(180deg - var(--sw) / 2), var(--c1) 0deg, var(--c2) calc(var(--sw) * .3), var(--c3) calc(var(--sw) * .5), var(--c2) calc(var(--sw) * .7), var(--c1) var(--sw), transparent var(--sw)); }
   .wheel .w-arc { -webkit-mask: radial-gradient(circle closest-side, transparent calc(var(--bi) - .2%), #000 var(--bi), #000 var(--bo), transparent calc(var(--bo) + .2%)); mask: radial-gradient(circle closest-side, transparent calc(var(--bi) - .2%), #000 var(--bi), #000 var(--bo), transparent calc(var(--bo) + .2%)); }
   .wheel .w-line { -webkit-mask: radial-gradient(circle closest-side, transparent calc(var(--li) - .6%), #000 var(--li), #000 var(--lo), transparent calc(var(--lo) + .6%)); mask: radial-gradient(circle closest-side, transparent calc(var(--li) - .6%), #000 var(--li), #000 var(--lo), transparent calc(var(--lo) + .6%)); }
-  .wheel .w-ptr { left: 42.5%; top: 87%; width: 15%; height: auto; filter: hue-rotate(102deg) saturate(.85) drop-shadow(0 0 8px rgba(63,224,160,.5)); }
+  .wheel .w-ptr { left: 33%; top: 73%; width: 34%; height: auto; }
   .wheel .tx { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; text-shadow: 0 2px 8px rgba(0,0,0,.9); z-index: 2; }
   .wheel .tx b { font-size: 30px; font-weight: 700; color: var(--tc); } .wheel .tx span { font-size: 12px; color: rgba(255,255,255,.75); }
   .up-bal { display: flex; align-items: center; gap: 12px; padding: 0 12px; height: 50px; font-size: 11px; color: rgba(255,255,255,.7); font-weight: 600; background: rgba(40,48,58,.6); border: 1px solid rgba(255,255,255,.07); }
@@ -352,7 +352,7 @@
     <div class="up-row1">
       <div class="up-p"><h3>Выберите предметы и баланс для использования</h3><div class="up-zone" id="upFrom">Выбранные предметы появятся здесь</div></div>
       <div class="up-mid"><div class="up-title">Апгрейд</div>
-        <div class="wheel" id="upGauge"><img class="w-bg" src="assets/wheel/upgrade-circle-bg.svg" alt=""><i class="w-band"></i><i class="w-arc"></i><img class="w-ring" src="assets/wheel/circle-black.svg" alt=""><i class="w-line"></i><div class="tx"><b id="upPct">0.00%</b><span>Средний шанс</span></div><img class="w-ptr" src="assets/wheel/pointer.png" alt=""></div>
+        <div class="wheel" id="upGauge"><img class="w-bg" src="assets/wheel/upgrade-circle-bg.svg" alt=""><i class="w-band"></i><i class="w-arc"></i><img class="w-ring" src="assets/wheel/circle-black.svg" alt=""><i class="w-line"></i><div class="tx"><b id="upPct">0.00%</b><span>Средний шанс</span></div><img class="w-ptr" src="assets/wheel/pointer.webp" alt=""></div>
       </div>
       <div class="up-p"><h3>Выберите предмет для апгрейда</h3><div class="up-zone" id="upTo">Выберите предмет из списка ниже</div></div>
     </div>
