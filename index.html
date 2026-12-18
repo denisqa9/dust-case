@@ -259,14 +259,14 @@
   .wheel .w-ptr { left: 41.5%; top: 81.5%; width: 17%; height: auto; }
   .wheel .tx { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; text-shadow: 0 2px 8px rgba(0,0,0,.9); z-index: 2; }
   .wheel .tx b { font-size: 30px; font-weight: 700; color: var(--tc); } .wheel .tx span { font-size: 12px; color: rgba(255,255,255,.75); }
-  .up-bal { display: flex; align-items: center; gap: 12px; padding: 0 12px; height: 50px; font-size: 11px; color: rgba(255,255,255,.7); font-weight: 600; background: rgba(40,48,58,.6); border: 1px solid rgba(255,255,255,.07); }
+  .up-bal { display: flex; align-items: center; gap: 12px; padding: 0 12px; height: 50px; font-size: 12px; color: #a7adb3; font-weight: 700; background: #1d2023; border: 1px solid rgba(255,255,255,.08); }
   .up-bal .ab { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
   .up-bal .sl { flex: 1; min-width: 0; }
   .up-bal .v { display: flex; align-items: center; gap: 4px; color: #fff; } .up-bal .v img, .up-sub img, .upc .pr img { width: 13px; height: 13px; }
   .up-bal .mx { text-align: right; line-height: 1.2; }
-  input.rng { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: rgba(255,255,255,.2); border-radius: 2px; padding: 0; border: 0; outline: 0; margin: 0; }
-  input.rng::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; background: #fff; border-radius: 2px; cursor: pointer; }
-  input.rng::-moz-range-thumb { width: 12px; height: 12px; background: #fff; border: 0; border-radius: 2px; cursor: pointer; }
+  input.rng { --f: 0%; -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: linear-gradient(90deg, #36a877 var(--f), rgba(255,255,255,.15) var(--f)); border-radius: 2px; padding: 0; border: 0; outline: 0; margin: 0; }
+  input.rng::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 14px; background: #8ff5c8; border: 1px solid #1d7d57; border-radius: 2px; cursor: pointer; box-shadow: 0 0 8px rgba(63,224,160,.5); }
+  input.rng::-moz-range-thumb { width: 12px; height: 14px; background: #8ff5c8; border: 0; border-radius: 2px; cursor: pointer; }
   .up-go { height: 50px; width: 67%; justify-self: center; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 18px; letter-spacing: 1.5px; text-transform: uppercase; color: #7d8389; background: #26292d; border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); cursor: not-allowed; transition: background .2s, box-shadow .2s, color .2s; }
   .up-go.on { color: #fff; background: linear-gradient(180deg, #2fae7b, #1d7d57); border-color: #4fd6a0; box-shadow: inset 0 0 16px rgba(120,245,190,.35), 0 0 18px rgba(63,224,160,.25); cursor: pointer; }
   .up-go.on:hover { filter: brightness(1.1); }
@@ -715,7 +715,7 @@
       $('upGauge').style.setProperty('--sw', (c * 3.6) + 'deg');
       $('upPct').textContent = c.toFixed(2) + '%';
       $('upAmt').textContent = money(st.amount); $('upMax').textContent = money(st.balance);
-      var r = $('upRng'); r.max = st.balance; r.value = st.amount;
+      var r = $('upRng'); r.max = st.balance; r.value = st.amount; r.style.setProperty('--f', (st.balance > 0 ? st.amount / st.balance * 100 : 0) + '%');
       $('upGo').classList.toggle('on', !!st.target && st.amount > 0);
       var from = $('upFrom');
       if (st.amount > 0) { from.innerHTML = '<div><div class="pc">' + COIN + money(st.amount) + '</div><div class="nm">Баланс для апгрейда</div></div>'; } else from.textContent = 'Выбранные предметы появятся здесь';
