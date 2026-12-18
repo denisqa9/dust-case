@@ -109,6 +109,10 @@
 
 
   /* cases */
+  .cgrp { margin-bottom: 22px; }
+  .cgrp h2 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--bd); }
+  .cgrp h2 .muted { font-weight: 400; font-size: 12px; }
+  .cgrp h2 .btn { margin-left: auto; padding: 3px 10px; font-size: 12px; }
   .sk.off { opacity: .45; }
   .sk .pr { color: #34d399; font-size: 12px; font-weight: 600; }
   .frm label { display: block; color: var(--mu); font-size: 12px; margin: 12px 0 4px; }
@@ -196,7 +200,7 @@
         <button class="btn primary" id="csNew">+ Новый кейс</button>
         <button class="btn" id="csPacks">Категории</button>
       </div>
-      <div class="sgrid" id="csGrid"></div>
+      <div id="csGrid"></div>
     </div>
     <div id="tab-settings" class="hidden">
       <h1 class="pt">Настройки</h1>
@@ -435,15 +439,23 @@
     var list = cs.cases.filter(function (c) { return (!q || c.name.toLowerCase().indexOf(q) >= 0) && (!pk || String(c.packId) === pk); });
     cs.packs.forEach(function (p) {
       var inPack = list.filter(function (c) { return c.packId === p.id; }).sort(function (a, b) { return (a.price || 0) - (b.price || 0); });
+      if (!inPack.length && (q || pk)) return;
+      var grp = el('div', 'cgrp'), h = el('h2', '', p.name);
+      h.appendChild(el('span', 'muted', inPack.length + ' шт.'));
+      var add = el('button', 'btn', '+ кейс'); add.addEventListener('click', function () { openCase(null, p.id); }); h.appendChild(add);
+      grp.appendChild(h);
+      var grid = el('div', 'sgrid'); grp.appendChild(grid);
       inPack.forEach(function (c) {
         var d = el('div', 'sk' + (c.active ? '' : ' off')); d.style.setProperty('--c', c.color);
         var im = el('div', 'im'); var i = el('img'); i.alt = ''; i.loading = 'lazy'; i.src = c.image; im.appendChild(i); d.appendChild(im);
         d.appendChild(el('div', 'nm', c.name));
-        var meta = el('div', 'wp', p.name + (c.active ? '' : ' · скрыт')); d.appendChild(meta);
+        if (!c.active) d.appendChild(el('div', 'wp', 'скрыт'));
         d.appendChild(el('div', 'pr', c.price ? fmt(c.price) : 'Бесплатный'));
         d.addEventListener('click', function () { openCase(c); });
-        g.appendChild(d);
+        grid.appendChild(d);
       });
+      if (!inPack.length) grid.appendChild(el('div', 'muted', 'Пока пусто'));
+      g.appendChild(grp);
     });
     $('csTotal').textContent = list.length + ' / ' + cs.cases.length;
     if (!list.length) g.appendChild(el('div', 'muted', 'Ничего не найдено'));
@@ -478,7 +490,7 @@
   }
 
   function field(frm, label, node) { frm.appendChild(el('label', '', label)); frm.appendChild(node); return node; }
-  function openCase(c) {
+  function openCase(c, defPack) {
     var dr = $('drawer'); dr.textContent = '';
     var x = el('button', 'btn close', '✕'); x.addEventListener('click', closeDrawer); dr.appendChild(x);
     var h = el('h2', '', c ? 'Кейс: ' + c.name : 'Новый кейс'); h.style.cssText = 'margin:0;font-size:18px;font-weight:500'; dr.appendChild(h);
@@ -492,7 +504,7 @@
     var name = document.createElement('input'); name.maxLength = 40; name.value = c ? c.name : ''; name.placeholder = 'Название (на английском)';
     field(frm, 'Название', name);
     var pack = document.createElement('select'); cs.packs.forEach(function (p) { var o = el('option', '', p.name); o.value = p.id; pack.appendChild(o); });
-    if (c) pack.value = c.packId; field(frm, 'Категория', pack);
+    if (c) pack.value = c.packId; else if (defPack) pack.value = defPack; field(frm, 'Категория', pack);
     var r2 = el('div', 'row2'); frm.appendChild(r2);
     var pw = document.createElement('div'), cw = document.createElement('div');
     var price = document.createElement('input'); price.type = 'number'; price.min = 0; price.placeholder = 'пусто = бесплатный'; price.value = c && c.price ? c.price : '';
