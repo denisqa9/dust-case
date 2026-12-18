@@ -244,18 +244,19 @@
   .up-zone .nm { margin-top: 8px; color: #fff; font-size: 13px; } .up-zone .pc { color: #3fd68a; font-weight: 700; font-size: 14px; display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 2px; }
   .up-mid { display: flex; flex-direction: column; align-items: center; }
   .up-title { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 3px; color: #fff; text-transform: uppercase; margin: 2px 0 6px; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
-  .wheel { position: relative; width: min(404px, 100%); aspect-ratio: 1; margin: 6px 0 14px; --sw: 180deg; }
+  .wheel { position: relative; width: min(404px, 100%); aspect-ratio: 1; margin: 6px 0 14px; --sw: 180deg; --c1: #8ff5c8; --c2: #36a877; --c3: #1b6347; --bi: 67%; --bo: 84%; --li: 97%; --lo: 98.4%; --tc: #fff; }
   .wheel > img, .wheel > i { position: absolute; display: block; pointer-events: none; }
   .wheel .w-bg { inset: 0; width: 100%; height: 100%; }
   .wheel .w-ring { left: 3%; top: 3%; width: 94%; height: 94%; }
-  .wheel .w-band, .wheel .w-arc, .wheel .w-line { inset: 0; border-radius: 50%; }
-  .wheel .w-band { background: #232325; -webkit-mask: radial-gradient(circle closest-side, transparent 66.8%, #000 67%, #000 84%, transparent 84.2%); mask: radial-gradient(circle closest-side, transparent 66.8%, #000 67%, #000 84%, transparent 84.2%); }
-  .wheel .w-arc, .wheel .w-line { background: conic-gradient(from calc(180deg - var(--sw) / 2), #ffd90f 0deg, #f2a51c calc(var(--sw) * .3), #e8412a calc(var(--sw) * .5), #f2a51c calc(var(--sw) * .7), #ffd90f var(--sw), transparent var(--sw)); }
-  .wheel .w-arc { -webkit-mask: radial-gradient(circle closest-side, transparent 66.8%, #000 67%, #000 84%, transparent 84.2%); mask: radial-gradient(circle closest-side, transparent 66.8%, #000 67%, #000 84%, transparent 84.2%); }
-  .wheel .w-line { -webkit-mask: radial-gradient(circle closest-side, transparent 96.4%, #000 97%, #000 98.4%, transparent 99%); mask: radial-gradient(circle closest-side, transparent 96.4%, #000 97%, #000 98.4%, transparent 99%); }
-  .wheel .w-ptr { left: 42.5%; top: 87%; width: 15%; height: auto; filter: drop-shadow(0 0 8px rgba(255,200,0,.45)); }
+  .wheel .w-band, .wheel .w-arc, .wheel .w-line, .wheel .w-gap { inset: 0; border-radius: 50%; }
+  .wheel .w-band { background: #232325; -webkit-mask: radial-gradient(circle closest-side, transparent calc(var(--bi) - .2%), #000 var(--bi), #000 var(--bo), transparent calc(var(--bo) + .2%)); mask: radial-gradient(circle closest-side, transparent calc(var(--bi) - .2%), #000 var(--bi), #000 var(--bo), transparent calc(var(--bo) + .2%)); }
+  .wheel .w-arc, .wheel .w-line { background: conic-gradient(from calc(180deg - var(--sw) / 2), var(--c1) 0deg, var(--c2) calc(var(--sw) * .3), var(--c3) calc(var(--sw) * .5), var(--c2) calc(var(--sw) * .7), var(--c1) var(--sw), transparent var(--sw)); }
+  .wheel .w-arc { -webkit-mask: radial-gradient(circle closest-side, transparent calc(var(--bi) - .2%), #000 var(--bi), #000 var(--bo), transparent calc(var(--bo) + .2%)); mask: radial-gradient(circle closest-side, transparent calc(var(--bi) - .2%), #000 var(--bi), #000 var(--bo), transparent calc(var(--bo) + .2%)); }
+  .wheel .w-line { -webkit-mask: radial-gradient(circle closest-side, transparent calc(var(--li) - .6%), #000 var(--li), #000 var(--lo), transparent calc(var(--lo) + .6%)); mask: radial-gradient(circle closest-side, transparent calc(var(--li) - .6%), #000 var(--li), #000 var(--lo), transparent calc(var(--lo) + .6%)); }
+  .wheel .w-gap { display: none; background: repeating-conic-gradient(from 0deg, transparent 0deg 2.4deg, #141416 2.4deg 3deg); -webkit-mask: radial-gradient(circle closest-side, transparent calc(var(--bi) - .2%), #000 var(--bi), #000 var(--bo), transparent calc(var(--bo) + .2%)); mask: radial-gradient(circle closest-side, transparent calc(var(--bi) - .2%), #000 var(--bi), #000 var(--bo), transparent calc(var(--bo) + .2%)); }
+  .wheel .w-ptr { left: 42.5%; top: 87%; width: 15%; height: auto; filter: hue-rotate(102deg) saturate(.85) drop-shadow(0 0 8px rgba(63,224,160,.5)); }
   .wheel .tx { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; text-shadow: 0 2px 8px rgba(0,0,0,.9); z-index: 2; }
-  .wheel .tx b { font-size: 30px; font-weight: 700; color: #fff; } .wheel .tx span { font-size: 12px; color: rgba(255,255,255,.75); }
+  .wheel .tx b { font-size: 30px; font-weight: 700; color: var(--tc); } .wheel .tx span { font-size: 12px; color: rgba(255,255,255,.75); }
   .up-bal { display: flex; align-items: center; gap: 12px; padding: 0 12px; height: 50px; font-size: 11px; color: rgba(255,255,255,.7); font-weight: 600; background: rgba(40,48,58,.6); border: 1px solid rgba(255,255,255,.07); }
   .up-bal .ab { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
   .up-bal .sl { flex: 1; min-width: 0; }
@@ -294,6 +295,30 @@
   .up-pg { display: flex; gap: 6px; justify-content: center; padding: 6px 0 12px; }
   .up-pg button { width: 34px; height: 32px; background: rgba(255,255,255,.09); border: 0; color: #fff; cursor: pointer; font-size: 15px; } .up-pg button:disabled { opacity: .35; cursor: default; }
   @media (max-width: 1000px) { .up-row1, .up-row2 { grid-template-columns: 1fr; } .up-row3 { grid-template-columns: 1fr; } .up-mid { order: -1; } }
+  /* wheel variants (temporary picker) */
+  .wv2 .wheel{--bi:60%;--bo:86%}
+  .wv3 .wheel{--bi:74%;--bo:82%}
+  .wv4 .wheel .w-line{display:none}
+  .wv5 .wheel .w-arc{filter:drop-shadow(0 0 10px rgba(63,224,160,.75))}
+  .wv6 .wheel{--c1:#36a877;--c2:#36a877;--c3:#36a877}
+  .wv7 .wheel{--c1:#185238;--c2:#36a877;--c3:#8ff5c8}
+  .wv8 .wheel .w-ring{filter:drop-shadow(0 0 6px #36a877) drop-shadow(0 0 2px #66eab0)}.wv8 .wheel .w-arc{filter:drop-shadow(0 0 8px rgba(63,224,160,.8))}.wv8 .wheel .w-line{filter:drop-shadow(0 0 5px #66eab0)}
+  .wv9 .wheel .w-ring{opacity:.45}.wv9 .wheel .w-band{opacity:.55}.wv9 .wheel .w-arc{opacity:.9}
+  .wv10 .wheel .w-ring{display:none}.wv10 .wheel{--bi:70%;--bo:90%}
+  .wv11 .wheel .w-gap{display:block}
+  .wv12 .wheel .w-gap{display:block;background:repeating-conic-gradient(from 0deg,transparent 0deg 5deg,#141416 5deg 7deg)}.wv12 .wheel{--bi:64%;--bo:86%}
+  .wv13 .wheel{--tc:#8ff5c8}.wv13 .wheel .tx b{text-shadow:0 0 18px rgba(63,224,160,.8);font-size:34px}
+  .wv14 .wheel .tx span{display:none}.wv14 .wheel .tx b{font-size:44px}
+  .wv15 .wheel .w-arc{animation:wpulse 2s ease-in-out infinite}@keyframes wpulse{0%,100%{filter:drop-shadow(0 0 2px rgba(63,224,160,.2))}50%{filter:drop-shadow(0 0 14px rgba(63,224,160,.95))}}
+  .wv16 .wheel .w-ptr{animation:wbob 1.4s ease-in-out infinite}@keyframes wbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .wv17 .wheel .w-bg{filter:brightness(1.9) contrast(1.1)}
+  .wv18 .wheel{--li:95%;--lo:99%}.wv18 .wheel .w-line{filter:drop-shadow(0 0 6px rgba(63,224,160,.8))}
+  .wv19 .wheel .w-arc,.wv19 .wheel .w-line{background:conic-gradient(from calc(180deg - var(--sw) / 2),var(--c2) 0deg,var(--c2) calc(var(--sw) * .25),var(--c1) calc(var(--sw) * .25),var(--c1) calc(var(--sw) * .75),var(--c2) calc(var(--sw) * .75),var(--c2) var(--sw),transparent var(--sw))}
+  .wv20 .wheel .w-ring{opacity:.3}.wv20 .wheel .w-bg{opacity:.6}.wv20 .wheel .w-line{display:none}.wv20 .wheel{--bi:72%;--bo:80%}
+  #wPick { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 900; display: none; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 96vw; background: rgba(13,13,15,.92); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px 10px; font: 600 13px Inter, Arial, sans-serif; color: #fff; }
+  #wPick.show { display: flex; }
+  #wPick button { background: #232738; border: 1px solid #343a52; color: #fff; padding: 5px 9px; border-radius: 6px; cursor: pointer; font: inherit; min-width: 32px; }
+  #wPick button.on { background: #1f8f5f; border-color: #2fbf85; }
   .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
   .ph { max-width: 1280px; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #6ec6f2, rgba(110,198,242,0) 80%) 1; }
   .ph h2 { font-size: 30px; font-weight: 400; letter-spacing: .3px; text-shadow: none; }
@@ -308,6 +333,7 @@
 </head>
 <body class="lv1">
 <div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="fillwrap"><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></span></div></div>
+<div id="wPick"><span>Колесо:</span><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button data-v="10">10</button><button data-v="11">11</button><button data-v="12">12</button><button data-v="13">13</button><button data-v="14">14</button><button data-v="15">15</button><button data-v="16">16</button><button data-v="17">17</button><button data-v="18">18</button><button data-v="19">19</button><button data-v="20">20</button></div>
 <div id="live" aria-label="Живая лента"></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
@@ -350,7 +376,7 @@
     <div class="up-row1">
       <div class="up-p"><h3>Выберите предметы и баланс для использования</h3><div class="up-zone" id="upFrom">Выбранные предметы появятся здесь</div></div>
       <div class="up-mid"><div class="up-title">Апгрейд</div>
-        <div class="wheel" id="upGauge"><img class="w-bg" src="assets/wheel/upgrade-circle-bg.svg" alt=""><i class="w-band"></i><i class="w-arc"></i><img class="w-ring" src="assets/wheel/circle-black.svg" alt=""><i class="w-line"></i><div class="tx"><b id="upPct">0.00%</b><span>Средний шанс</span></div><img class="w-ptr" src="assets/wheel/pointer.png" alt=""></div>
+        <div class="wheel" id="upGauge"><img class="w-bg" src="assets/wheel/upgrade-circle-bg.svg" alt=""><i class="w-band"></i><i class="w-arc"></i><i class="w-gap"></i><img class="w-ring" src="assets/wheel/circle-black.svg" alt=""><i class="w-line"></i><div class="tx"><b id="upPct">0.00%</b><span>Средний шанс</span></div><img class="w-ptr" src="assets/wheel/pointer.png" alt=""></div>
       </div>
       <div class="up-p"><h3>Выберите предмет для апгрейда</h3><div class="up-zone" id="upTo">Выберите предмет из списка ниже</div></div>
     </div>
@@ -761,6 +787,21 @@
     }
     paint(); load(); syncBalance();
     window.addEventListener('hashchange', function () { if (location.hash.indexOf('#/upgrades') === 0) syncBalance(); });
+  })();
+
+  /* wheel variant picker (temporary) */
+  (function () {
+    var bar = document.getElementById('wPick'), btns = bar.querySelectorAll('button');
+    function set(v) {
+      document.body.className = document.body.className.replace(/\bwv\d+\b/g, '').trim() + ' wv' + v;
+      btns.forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(v)); });
+      try { localStorage.setItem('wheelVariant', v); } catch (e) {}
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.v); }); });
+    var saved = 1; try { saved = parseInt(localStorage.getItem('wheelVariant'), 10) || 1; } catch (e) {}
+    set(saved >= 1 && saved <= 20 ? saved : 1);
+    function vis() { bar.classList.toggle('show', location.hash.indexOf('#/upgrades') === 0); }
+    window.addEventListener('hashchange', vis); vis();
   })();
   window.addEventListener('hashchange', route);
   route();
