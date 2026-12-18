@@ -94,6 +94,19 @@
   .pos { color: #10b981; } .neg { color: #ef4444; }
   .close { float: right; }
 
+  /* skins */
+  .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+  .sk { background: var(--card); border: 1px solid var(--bd); border-radius: 8px; padding: 8px 10px 10px; cursor: pointer; border-bottom: 3px solid var(--c, #666); }
+  .sk:hover { border-color: rgba(255,255,255,.22); border-bottom-color: var(--c, #666); }
+  .sk .im { height: 96px; display: flex; align-items: center; justify-content: center; }
+  .sk img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .sk .nm { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sk .wp { color: var(--mu); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bigimg { background: var(--card); border: 1px solid var(--bd); border-radius: 8px; padding: 14px; margin: 14px 0; text-align: center; }
+  .bigimg img { max-width: 100%; }
+  .dl { display: flex; gap: 8px; flex-wrap: wrap; }
+  .dl a.btn { text-decoration: none; display: inline-block; }
+
   @media (max-width: 760px) {
     .layout { display: block; }
     nav.side { width: auto; height: auto; position: static; flex-direction: row; gap: 4px; padding: 10px; border-right: 0; border-bottom: 1px solid var(--bd); }
@@ -119,6 +132,7 @@
   <nav class="side">
     <button data-tab="stats" class="active"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>Статистика</button>
     <button data-tab="users"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 4.5a4 4 0 010 7M22 21c0-3-1.7-5-4.5-6"/></svg>Игроки</button>
+    <button data-tab="skins"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Скины</button>
     <button class="bottom" id="logout"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Выйти</button>
   </nav>
   <main>
@@ -145,6 +159,17 @@
         <tbody id="rows"></tbody>
       </table>
       <div class="pager"><span class="muted" id="pageInfo"></span><button class="btn" id="prev">←</button><button class="btn" id="next">→</button></div>
+    </div>
+    <div id="tab-skins" class="hidden">
+      <h1 class="pt">Скины <span class="muted" id="skTotal"></span></h1>
+      <div class="toolbar">
+        <input id="skQ" placeholder="Поиск по названию">
+        <select id="skRarity"><option value="">Любая редкость</option></select>
+        <select id="skCat"><option value="">Любой тип</option></select>
+        <select id="skWeapon"><option value="">Любое оружие</option></select>
+      </div>
+      <div class="sgrid" id="skGrid"></div>
+      <div class="pager"><span class="muted" id="skInfo"></span><button class="btn" id="skPrev">←</button><button class="btn" id="skNext">→</button></div>
     </div>
   </main>
 </section>
@@ -187,7 +212,8 @@
       document.querySelectorAll('nav.side button[data-tab]').forEach(function (x) { x.classList.toggle('active', x === b); });
       $('tab-stats').classList.toggle('hidden', b.dataset.tab !== 'stats');
       $('tab-users').classList.toggle('hidden', b.dataset.tab !== 'users');
-      if (b.dataset.tab === 'stats') loadStats(); else loadUsers();
+      $('tab-skins').classList.toggle('hidden', b.dataset.tab !== 'skins');
+      if (b.dataset.tab === 'stats') loadStats(); else if (b.dataset.tab === 'users') loadUsers(); else initSkins();
     });
   });
 
@@ -297,6 +323,59 @@
 
       dr.classList.remove('hidden'); $('drawerBg').classList.remove('hidden');
     }).catch(function () {});
+  }
+
+
+  /* skins database */
+  var sk = { page: 1, pages: 1, ready: false }, skTimer;
+  function fillSel(id, arr) { var s = $(id); arr.forEach(function (v) { var o = el('option', '', v); o.value = v; s.appendChild(o); }); }
+  function initSkins() {
+    if (sk.ready) { loadSkins(); return; }
+    api('GET', '/admin/api/skins/filters').then(function (f) {
+      if (!f.loaded) { $('skInfo').textContent = 'Каталог ещё загружается, обновите через минуту'; return; }
+      sk.ready = true; fillSel('skRarity', f.rarities); fillSel('skCat', f.categories); fillSel('skWeapon', f.weapons); loadSkins();
+    }).catch(function () {});
+  }
+  function skQs() { return '?q=' + encodeURIComponent($('skQ').value) + '&rarity=' + encodeURIComponent($('skRarity').value) + '&category=' + encodeURIComponent($('skCat').value) + '&weapon=' + encodeURIComponent($('skWeapon').value) + '&page=' + sk.page; }
+  function loadSkins() {
+    api('GET', '/admin/api/skins' + skQs()).then(function (d) {
+      sk.pages = d.pages; var g = $('skGrid'); g.textContent = '';
+      d.skins.forEach(function (x) {
+        var c = el('div', 'sk'); c.style.setProperty('--c', /^#[0-9a-f]{3,8}$/i.test(x.rarity && x.rarity.color) ? x.rarity.color : '#666');
+        var im = el('div', 'im'); var i = el('img'); i.loading = 'lazy'; i.alt = ''; var u = safeImg(x.image); if (u) i.src = u; im.appendChild(i); c.appendChild(im);
+        c.appendChild(el('div', 'nm', x.pattern || x.name)); c.appendChild(el('div', 'wp', x.weapon || x.category));
+        c.addEventListener('click', function () { openSkin(x); });
+        g.appendChild(c);
+      });
+      if (!d.skins.length) g.appendChild(el('div', 'muted', 'Ничего не найдено'));
+      $('skTotal').textContent = fmt(d.total);
+      $('skInfo').textContent = 'стр. ' + d.page + ' из ' + d.pages;
+    }).catch(function () {});
+  }
+  function skReload() { sk.page = 1; loadSkins(); }
+  $('skQ').addEventListener('input', function () { clearTimeout(skTimer); skTimer = setTimeout(skReload, 300); });
+  ['skRarity', 'skCat', 'skWeapon'].forEach(function (id) { $(id).addEventListener('change', skReload); });
+  $('skPrev').addEventListener('click', function () { if (sk.page > 1) { sk.page--; loadSkins(); } });
+  $('skNext').addEventListener('click', function () { if (sk.page < sk.pages) { sk.page++; loadSkins(); } });
+
+  function openSkin(x) {
+    var dr = $('drawer'); dr.textContent = '';
+    var cl = el('button', 'btn close', '✕'); cl.addEventListener('click', closeDrawer); dr.appendChild(cl);
+    var h = el('h2', '', x.name); h.style.cssText = 'margin:0;font-size:18px;font-weight:500'; dr.appendChild(h);
+    var rr = el('div', 'muted', (x.rarity ? x.rarity.name : '—') + ' · ' + (x.category || '—')); dr.appendChild(rr);
+    var bi = el('div', 'bigimg'); var i = el('img'); i.alt = ''; var u = safeImg(x.image); if (u) i.src = u; bi.appendChild(i); dr.appendChild(bi);
+    var dl = el('div', 'dl');
+    [['Скачать PNG 512', '/admin/api/skins/' + x.id + '/png'], ['Скачать PNG 1024', '/admin/api/skins/' + x.id + '/png?size=1024']].forEach(function (p) {
+      var a = el('a', 'btn primary', p[0]); a.href = p[1]; dl.appendChild(a);
+    });
+    var cp = el('button', 'btn', 'Копировать ссылку'); cp.addEventListener('click', function () { navigator.clipboard.writeText(x.image).then(function () { cp.textContent = 'Скопировано'; setTimeout(function () { cp.textContent = 'Копировать ссылку'; }, 1500); }); });
+    dl.appendChild(cp); dr.appendChild(dl);
+    var kv = el('div', 'kv');
+    [['Оружие', x.weapon || '—'], ['Название', x.pattern || '—'], ['Float', x.minFloat + ' – ' + x.maxFloat], ['StatTrak', x.stattrak ? 'Да' : 'Нет'], ['Souvenir', x.souvenir ? 'Да' : 'Нет'],
+     ['Износ', (x.wears || []).join(', ') || '—'], ['Коллекции', (x.collections || []).join(', ') || '—'], ['Кейсы', (x.crates || []).map(function (c) { return c.name; }).join(', ') || '—'], ['ID', x.id]]
+      .forEach(function (p) { kv.appendChild(el('div', '', p[0])); kv.appendChild(el('div', '', String(p[1]))); });
+    dr.appendChild(kv);
+    dr.classList.remove('hidden'); $('drawerBg').classList.remove('hidden');
   }
 
   fetch('/admin/api/session', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (s) {

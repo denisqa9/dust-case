@@ -200,6 +200,11 @@ function requireAdmin(req, res, next) {
   if (!pool) return res.status(503).json({ error: 'no_database' });
   next();
 }
+function requireAdminOnly(req, res, next) {
+  if (!ADMIN_LOGIN || !ADMIN_PASSWORD) return res.status(503).json({ error: 'admin_not_configured' });
+  if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+  next();
+}
 const adminJson = express.json({ limit: '10kb' });
 const num = (v) => Number(v);
 
@@ -407,6 +412,45 @@ app.get('/api/skins/:id', (req, res) => {
   res.json(x);
 });
 
+
+/* admin: skins database browser + PNG download (protected) */
+function filterSkins(q) {
+  const t = String(q.q || '').trim().toLowerCase().slice(0, 64);
+  const rarity = String(q.rarity || '').toLowerCase();
+  const category = String(q.category || '').toLowerCase();
+  const weapon = String(q.weapon || '').toLowerCase();
+  return skinStore.list.filter((x) =>
+    (!t || x.name.toLowerCase().includes(t)) &&
+    (!rarity || (x.rarity && x.rarity.name.toLowerCase() === rarity)) &&
+    (!category || x.category.toLowerCase() === category) &&
+    (!weapon || x.weapon.toLowerCase() === weapon));
+}
+app.get('/admin/api/skins/filters', requireAdminOnly, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const m = skinStore.meta;
+  res.json({ loaded: !!m, total: m ? m.total : 0, rarities: m ? Object.keys(m.byRarity).sort() : [], categories: m ? Object.keys(m.byCategory).sort() : [], weapons: m ? Object.keys(m.byWeapon).sort() : [] });
+});
+app.get('/admin/api/skins', requireAdminOnly, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if (!skinStore.list.length) return res.status(503).json({ error: 'skins_not_loaded' });
+  const limit = Math.min(60, Math.max(1, parseInt(req.query.limit, 10) || 30));
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const out = filterSkins(req.query);
+  res.json({ total: out.length, page, pages: Math.max(1, Math.ceil(out.length / limit)), skins: out.slice((page - 1) * limit, page * limit) });
+});
+app.get('/admin/api/skins/:id/png', requireAdminOnly, async (req, res) => {
+  const x = skinStore.byId.get(req.params.id);
+  if (!x || !/^https:\/\/community\.(akamai|cloudflare)\.steamstatic\.com\/economy\/image\//.test(x.image)) return res.status(404).json({ error: 'not_found' });
+  const big = req.query.size === '1024';
+  try {
+    const r = await fetch(x.image + (big ? '/1024fx768f' : ''), { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const buf = Buffer.from(await r.arrayBuffer());
+    const fname = x.name.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') + (big ? '_1024' : '_512') + '.png';
+    res.set({ 'Content-Type': 'image/png', 'Cache-Control': 'no-store', 'Content-Disposition': 'attachment; filename="' + fname + '"' });
+    res.send(buf);
+  } catch (e) { res.status(502).json({ error: 'image_fetch_failed' }); }
+});
 
 /* demo live feed: random skins weighted by rarity (real drops will replace this later) */
 const RARITY_WEIGHT = { 'Consumer Grade': 20, 'Industrial Grade': 18, 'Mil-Spec Grade': 30, 'Restricted': 18, 'Classified': 8, 'Covert': 4, 'Extraordinary': 1.5, 'Contraband': 0.2 };
