@@ -6,7 +6,7 @@
 <title>DUST CASE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Big+Shoulders+Display:wght@900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Big+Shoulders+Display:wght@900&family=Inter:wght@500;600;700&family=Bebas+Neue&family=Anton&family=Russo+One&family=Orbitron:wght@600;800&family=Rajdhani:wght@600;700&family=Teko:wght@500;600&family=Barlow+Condensed:wght@600;700&family=Staatliches&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0d0d0f;
@@ -211,6 +211,21 @@
   .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
   .ph { max-width: 1280px; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #6ec6f2, rgba(110,198,242,0) 80%) 1; }
   .ph h2 { font-size: 30px; }
+  /* pack heading font variants (temporary picker) */
+  .fn1 .ph h2 { font-family: "Oswald", sans-serif; font-weight: 500; }
+  .fn2 .ph h2 { font-family: "Bebas Neue", sans-serif; font-weight: 400; }
+  .fn3 .ph h2 { font-family: "Anton", sans-serif; font-weight: 400; }
+  .fn4 .ph h2 { font-family: "Russo One", sans-serif; font-weight: 400; }
+  .fn5 .ph h2 { font-family: "Orbitron", sans-serif; font-weight: 800; }
+  .fn6 .ph h2 { font-family: "Rajdhani", sans-serif; font-weight: 700; }
+  .fn7 .ph h2 { font-family: "Teko", sans-serif; font-weight: 600; }
+  .fn8 .ph h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; }
+  .fn9 .ph h2 { font-family: "Staatliches", sans-serif; font-weight: 400; }
+  .fn10 .ph h2 { font-family: "Chakra Petch", sans-serif; font-weight: 700; }
+  .fn5 .ph h2 { font-size: 26px; } .fn2 .ph h2, .fn9 .ph h2 { font-size: 36px; letter-spacing: 2px; } .fn7 .ph h2 { font-size: 38px; } .fn6 .ph h2 { font-size: 34px; }
+  #fPick2 { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 96vw; background: rgba(13,13,15,.9); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px 10px; font: 600 13px Inter, Arial, sans-serif; color: #fff; }
+  #fPick2 button { background: #232738; border: 1px solid #343a52; color: #fff; padding: 6px 11px; border-radius: 6px; cursor: pointer; font: inherit; }
+  #fPick2 button.on { background: #1f8f5f; border-color: #2fbf85; }
   .chip.active { background: rgba(110,198,242,.3); color: var(--accent); }
 
   @media (max-width: 1000px) {
@@ -222,6 +237,7 @@
 </head>
 <body class="lv1">
 <div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="fillwrap"><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></span></div></div>
+<div id="fPick2"><span>Шрифт:</span><button data-v="1">1. Oswald</button><button data-v="2">2. Bebas Neue</button><button data-v="3">3. Anton</button><button data-v="4">4. Russo One</button><button data-v="5">5. Orbitron</button><button data-v="6">6. Rajdhani</button><button data-v="7">7. Teko</button><button data-v="8">8. Barlow Condensed</button><button data-v="9">9. Staatliches</button><button data-v="10">10. Chakra Petch</button></div>
 <div id="live" aria-label="Живая лента"></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
@@ -260,7 +276,7 @@
     <a class="fc" href="#/cases" style="--c:#f5b83d"><img src="assets/free/gold.webp" alt="Gold"><b>Gold</b><span>Free</span></a>
     <a class="fc" href="#/cases" style="--c:#9db4d2"><img src="assets/free/platinum.webp" alt="Platinum"><b>Platinum</b><span>Free</span></a>
     <a class="fc" href="#/cases" style="--c:#8fe3ff"><img src="assets/free/diamond.webp" alt="Diamond"><b>Diamond</b><span>Free</span></a>
-  </div></div><div class="pack"><div class="ph"><h2>Iceberg Season</h2><span>10 кейсов</span></div><div class="free more">
+  </div></div><div class="pack"><div class="ph"><h2>Seasonal Iceberg</h2><span>10 кейсов</span></div><div class="free more">
     <a class="fc" href="#/cases" style="--c:#e0782a"><img src="assets/cases/harvest.webp" alt="Harvest"><b>Harvest</b><i class="pr"><span class="co"></span><em>149</em></i></a>
     <a class="fc" href="#/cases" style="--c:#e0559a"><img src="assets/cases/neon-rain.webp" alt="Neon Rain"><b>Neon Rain</b><i class="pr"><span class="co"></span><em>249</em></i></a>
     <a class="fc" href="#/cases" style="--c:#5fd0ff"><img src="assets/cases/cryo.webp" alt="Cryo"><b>Cryo</b><i class="pr"><span class="co"></span><em>249</em></i></a>
@@ -496,6 +512,20 @@
 
 
 
+
+
+  /* heading font picker (temporary) */
+  (function () {
+    var btns = document.querySelectorAll('#fPick2 button');
+    function set(v) {
+      document.body.className = document.body.className.replace(/\bfn\d+\b/g, '').trim() + ' fn' + v;
+      btns.forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(v)); });
+      try { localStorage.setItem('fontVariant', v); } catch (e) {}
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.v); }); });
+    var saved = 1; try { saved = parseInt(localStorage.getItem('fontVariant'), 10) || 1; } catch (e) {}
+    set(saved >= 1 && saved <= 10 ? saved : 1);
+  })();
 
   /* live feed (demo drops from the skins catalogue) */
   (function () {
