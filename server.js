@@ -160,13 +160,13 @@ app.get('/auth/steam/return', async (req, res) => {
   }
 });
 
-/* local-only test login: active only when DEV_FAKE_LOGIN=1 AND the request host is localhost */
+/* test login (no Steam): active only while DEV_FAKE_LOGIN=1 is set; fake user is display-only, never stored */
 const DEV_FAKE = process.env.DEV_FAKE_LOGIN === '1';
 const DEV_ID = '76561190000000000';
 const isLocalReq = (req) => ['localhost', '127.0.0.1', '::1'].includes(req.hostname);
 const FAKE_USER = { steamId: DEV_ID, name: 'TestPlayer', avatar: '', coins: 0, keys: 25.77 };
 app.get('/auth/dev', (req, res) => {
-  if (!DEV_FAKE || !isLocalReq(req)) return res.status(404).end();
+  if (!DEV_FAKE) return res.status(404).end();
   setSession(req, res, DEV_ID);
   res.redirect('/');
 });
@@ -174,11 +174,11 @@ app.get('/auth/dev', (req, res) => {
 app.get('/api/me', async (req, res) => {
   res.set('Cache-Control', 'no-store');
   const id = readToken(getCookie(req, COOKIE));
-  if (DEV_FAKE && isLocalReq(req) && readToken(getCookie(req, COOKIE)) === DEV_ID) return res.json({ user: FAKE_USER });
-  if (!id || !pool) return res.json({ user: null });
+  if (DEV_FAKE && id === DEV_ID) return res.json({ user: FAKE_USER, dev: true });
+  if (!id || !pool) return res.json({ user: null, dev: DEV_FAKE });
   try {
     const r = await pool.query('SELECT steam_id, persona_name, avatar_url, balance_coins, balance_keys, banned FROM users WHERE steam_id=$1', [id]);
-    if (!r.rows.length || r.rows[0].banned) return res.json({ user: null });
+    if (!r.rows.length || r.rows[0].banned) return res.json({ user: null, dev: DEV_FAKE });
     const u = r.rows[0];
     res.json({ user: { steamId: u.steam_id, name: u.persona_name, avatar: u.avatar_url, coins: Number(u.balance_coins), keys: Number(u.balance_keys) } });
   } catch (e) { console.error(e); res.json({ user: null }); }

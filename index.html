@@ -80,7 +80,9 @@
   .page.active { animation: pagein .35s ease-out; }
   @keyframes pagein { from { opacity: 0; } to { opacity: 1; } }
 
-  .login-wrap { display: flex; justify-content: flex-end; }
+  .login-wrap { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+  .testbtn { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.08); white-space: nowrap; }
+  .testbtn:hover { background: rgba(255,255,255,.18); }
   .login {
     display: inline-flex; align-items: center; gap: 10px;
     background: linear-gradient(180deg, #236a4d 0%, #185238 100%);
@@ -418,7 +420,12 @@
     var rendered = false;
     function loadUser() {
       return fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); })
-        .then(function (d) { if (d && d.user && !rendered) { rendered = true; render(d.user); } })
+        .then(function (d) {
+          if (d && d.user && !rendered) { rendered = true; var t = document.getElementById('testBtn'); if (t) t.remove(); render(d.user); }
+          else if (d && d.dev && !d.user && !document.getElementById('testBtn')) {
+            var t2 = document.createElement('a'); t2.id = 'testBtn'; t2.className = 'testbtn'; t2.href = '/auth/dev'; t2.textContent = 'Тестовый вход'; loginBtn.parentNode.insertBefore(t2, loginBtn);
+          }
+        })
         .catch(function () {});
     }
     window.__authReady = loadUser();
