@@ -383,21 +383,21 @@
   .cs-go img { width: 18px; height: 18px; }
   /* footer */
   main { min-height: 72vh; }
-  .foot { margin-top: 40px; padding: 34px 24px 40px; background: rgba(14,16,19,.82); border-top: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-align: center; }
+  .foot { margin-top: 24px; padding: 34px 24px 40px; background: linear-gradient(180deg, rgba(110,115,150,.32), rgba(80,85,120,.32)), linear-gradient(90deg, rgba(100,90,90,.2) 0%, rgba(120,125,160,.2) 40%, rgba(135,140,175,.2) 100%); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); border-top: 1px solid rgba(255,255,255,.1); text-align: center; }
   .foot { position: relative; overflow: hidden; min-height: 470px; }
-  .foot::after { content: ""; position: absolute; right: max(0px, calc((100% - 1500px) / 2)); bottom: 0; width: 420px; height: 100%; max-height: 470px; background: url(assets/footer-agent.webp) right bottom / contain no-repeat; opacity: .55; pointer-events: none; }
+  .foot::after { content: ""; position: absolute; right: max(0px, calc((100% - 1500px) / 2)); bottom: 0; width: 420px; height: 100%; max-height: 470px; background: url(assets/footer-agent.webp) right bottom / contain no-repeat; opacity: .85; pointer-events: none; }
   .foot-in { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; }
-  @media (max-width: 1100px) { .foot::after { opacity: .22; } }
-  .foot h3 { margin: 0 0 6px; font: 500 20px Oswald, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
-  .foot .sub { color: rgba(255,255,255,.55); font-size: 13px; }
-  .foot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 26px; }
-  .foot nav a { color: rgba(255,255,255,.6); font-size: 13px; text-decoration: none; } .foot nav a:hover { color: #8ff5c8; }
-  .foot hr { border: 0; border-top: 1px solid rgba(255,255,255,.09); margin: 0 0 24px; }
-  .foot h4 { margin: 0 0 20px; font-size: 16px; font-weight: 700; color: #fff; }
-  .foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 34px; text-align: center; }
-  .foot-grid b { display: block; font-size: 13px; color: #fff; margin-bottom: 6px; }
-  .foot-grid p { margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,.5); }
-  .foot-bot { margin-top: 28px; font-size: 12px; color: rgba(255,255,255,.4); }
+  @media (max-width: 1100px) { .foot::after { opacity: .3; } }
+  .foot h3 { margin: 0 0 6px; font: 400 30px Oswald, sans-serif; letter-spacing: .5px; text-transform: uppercase; color: #fff; }
+  .foot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 26px; margin: 12px 0 26px; }
+  .foot nav a { font: 400 15px Oswald, sans-serif; letter-spacing: .6px; text-transform: uppercase; color: #fff; text-decoration: none; transition: color .3s; } .foot nav a:hover { color: var(--accent); }
+  .foot hr { border: 0; border-top: 1px solid rgba(255,255,255,.12); margin: 0 0 24px; }
+  .foot h4 { margin: 0 0 18px; font: 400 22px Oswald, sans-serif; letter-spacing: .4px; text-transform: uppercase; color: #fff; }
+  .foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
+  .foot-grid > div { background: rgba(48,58,70,.5); border: 1px solid rgba(255,255,255,.07); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 16px 18px; }
+  .foot-grid b { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.9); margin: -16px -18px 12px; padding: 12px 14px; background: rgba(40,48,58,.6); }
+  .foot-grid p { margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,.7); }
+  .foot-bot { margin-top: 26px; font-size: 12px; color: rgba(255,255,255,.55); }
   @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
   .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
   .ph { max-width: 1280px; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #6ec6f2, rgba(110,198,242,0) 80%) 1; }
