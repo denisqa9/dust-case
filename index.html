@@ -150,6 +150,10 @@
   .drop img { width: 100%; flex: 1 1 0; min-height: 0; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
   .drop span { flex: none; max-width: 100%; font-size: 14px; font-weight: 600; color: #e9ecff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+  .drop.online { background: rgba(255,255,255,.07); border-bottom: 3px solid #36a877; justify-content: center; gap: 4px; padding-bottom: 9px; }
+  .drop.online svg { width: 34px; height: 34px; fill: #f2b84b; }
+  .drop.online b { font: 500 22px/1 Oswald, sans-serif; letter-spacing: .5px; color: #fff; }
+  .drop.online span { font-family: "Oswald", sans-serif; font-weight: 400; font-size: 14px; letter-spacing: .5px; color: #8ff5c8; }
   /* live feed variants (temporary picker) */
   :root { --glass: linear-gradient(180deg, rgba(110,115,150,.32), rgba(80,85,120,.32)); }
   #live { transition: height .8s cubic-bezier(.4,0,.2,1), opacity .6s ease; }
@@ -767,15 +771,26 @@
       var t = document.createElement('span'); t.textContent = d.name;
       a.appendChild(im); a.appendChild(t); return a;
     }
+    var onl = null;
+    function online() {
+      onl = document.createElement('div'); onl.className = 'drop online'; onl.title = 'Сейчас на сайте';
+      onl.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.6"/><path d="M5.2 20c.4-3.6 3.2-6.2 6.8-6.2s6.4 2.6 6.8 6.2z"/><circle cx="4.6" cy="9.6" r="2.4"/><path d="M0.6 18c.2-2.5 1.8-4.3 4-4.8-1 1.2-1.6 2.9-1.6 4.8z"/><circle cx="19.4" cy="9.6" r="2.4"/><path d="M23.4 18c-.2-2.5-1.8-4.3-4-4.8 1 1.2 1.6 2.9 1.6 4.8z"/></svg><b>—</b><span>Online</span>';
+      strip.insertBefore(onl, strip.firstChild);
+      var id; try { id = localStorage.getItem('dcClient'); } catch (e) {}
+      if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(10))).map(function (b) { return b.toString(36).padStart(2, '0'); }).join('').slice(0, 20); try { localStorage.setItem('dcClient', id); } catch (e) {} }
+      function ping() { fetch('/api/ping?id=' + id, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { onl.querySelector('b').textContent = Number(j.online).toLocaleString('ru-RU'); }).catch(function () {}); }
+      ping(); setInterval(ping, 25000);
+    }
     function push(d, animate) {
       var c = card(d);
-      if (animate) { c.classList.add('enter'); strip.insertBefore(c, strip.firstChild); void c.offsetWidth; c.classList.remove('enter'); }
+      if (animate) { c.classList.add('enter'); strip.insertBefore(c, onl ? onl.nextSibling : strip.firstChild); void c.offsetWidth; c.classList.remove('enter'); }
       else strip.appendChild(c);
       while (strip.children.length > maxCards()) strip.removeChild(strip.lastChild);
     }
     function get(count) { return fetch('/api/live?count=' + count).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { return j.drops; }); }
     function start() {
       get(maxCards()).then(function (drops) {
+        online();
         drops.forEach(function (d) { push(d, false); });
         (function next() {
           setTimeout(function () {

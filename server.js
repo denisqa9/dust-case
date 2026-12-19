@@ -101,6 +101,17 @@ async function initDb() {
     await pool.query(`INSERT INTO settings (key, value) VALUES ('seed_migrated', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify(list)]);
     console.log('Seed pack added:', name);
   }
+  /* one-time: move the Anime pack right after Dark Fantasy */
+  if (!(await pool.query(`SELECT 1 FROM settings WHERE key='anime_moved'`)).rowCount) {
+    const rows = (await pool.query('SELECT id, name FROM case_packs ORDER BY sort, id')).rows;
+    const an = rows.find((r) => r.name === 'Anime'), df = rows.find((r) => r.name === 'Dark Fantasy');
+    if (an && df) {
+      const ids = rows.filter((r) => r.id !== an.id).map((r) => r.id);
+      ids.splice(ids.indexOf(df.id) + 1, 0, an.id);
+      for (let i = 0; i < ids.length; i++) await pool.query('UPDATE case_packs SET sort=$1 WHERE id=$2', [i, ids[i]]);
+    }
+    await pool.query(`INSERT INTO settings (key, value) VALUES ('anime_moved', '1') ON CONFLICT DO NOTHING`);
+  }
   console.log('Database ready');
 }
 
@@ -712,6 +723,19 @@ app.get('/api/live', (req, res) => {
 });
 
 app.get('/', (req, res) => { res.set('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'index.html')); });
+/* online counter: every open tab pings with a random id; counted while it pinged in the last 70 s */
+const seen = new Map();
+app.get('/api/ping', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const id = String(req.query.id || '');
+  const now = Date.now();
+  if (/^[a-z0-9]{8,40}$/i.test(id)) seen.set(id, now);
+  if (seen.size > 5000 || Math.random() < 0.05) for (const [k, t] of seen) if (now - t > 70000) seen.delete(k);
+  let n = 0;
+  for (const t of seen.values()) if (now - t <= 70000) n++;
+  res.json({ online: n });
+});
+
 app.get('/scenes', (req, res) => { res.set('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'scenes.html')); });
 app.get('/logos.html', (req, res) => res.sendFile(path.join(__dirname, 'logos.html')));
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: 0, etag: true }));
