@@ -385,10 +385,10 @@
   main { min-height: 72vh; }
   .foot { margin-top: 24px; padding: 34px 24px 40px; background: linear-gradient(180deg, rgba(110,115,150,.32), rgba(80,85,120,.32)), linear-gradient(90deg, rgba(100,90,90,.2) 0%, rgba(120,125,160,.2) 40%, rgba(135,140,175,.2) 100%); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); border-top: 1px solid rgba(255,255,255,.1); text-align: center; }
   .foot { position: relative; overflow: hidden; min-height: 470px; }
-  .foot::before, .foot::after { content: ""; position: absolute; bottom: 0; width: 340px; height: 100%; max-height: 300px; background-repeat: no-repeat; background-size: contain; opacity: .9; pointer-events: none; }
+  .foot::before, .foot::after { content: ""; position: absolute; bottom: 0; width: 460px; height: 100%; max-height: 430px; background-repeat: no-repeat; background-size: contain; opacity: .9; pointer-events: none; }
   .foot::before { left: max(0px, calc((100% - 1700px) / 2)); background-image: url(assets/footer-agent-l.webp); background-position: left bottom; }
   .foot::after { right: max(0px, calc((100% - 1700px) / 2)); background-image: url(assets/footer-agent-r.webp); background-position: right bottom; }
-  .foot-in { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+  .foot-in { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
   @media (max-width: 1100px) { .foot::before, .foot::after { opacity: .25; width: 320px; } }
   .foot h3 { margin: 0 0 6px; font: 400 30px Oswald, sans-serif; letter-spacing: .5px; text-transform: uppercase; color: #fff; }
   .foot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 26px; margin: 12px 0 26px; }
