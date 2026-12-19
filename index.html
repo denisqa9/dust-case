@@ -613,6 +613,7 @@
     document.querySelector('.header').classList.toggle('nosub', section !== 'cases');
     document.body.classList.toggle('nolive', section === 'upgrades');
     document.title = 'DUST CASE';
+    if (!toInv) window.scrollTo(0, 0);
     if (toInv) setTimeout(function () { var e = document.getElementById('profInv'); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' }); }, 60);
   }
 
@@ -1031,6 +1032,7 @@
     box.addEventListener('mousedown', function (e) { if (e.target === box) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   })();
+  document.querySelectorAll('.nav a, .chip').forEach(function (a) { a.addEventListener('click', function () { if (a.dataset.page !== 'profile') window.scrollTo(0, 0); }); });
   window.addEventListener('hashchange', route);
   route();
 </script>
