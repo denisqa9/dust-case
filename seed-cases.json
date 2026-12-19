@@ -229,6 +229,72 @@
    ]
   },
   {
+   "name": "Capsules",
+   "showTitle": true,
+   "cases": [
+    {
+     "name": "Sticker Bomb",
+     "image": "assets/capsules/sticker-bomb.webp",
+     "color": "#d87461",
+     "price": 79
+    },
+    {
+     "name": "Full Buy",
+     "image": "assets/capsules/full-buy.webp",
+     "color": "#cf61d8",
+     "price": 129
+    },
+    {
+     "name": "Kawaii",
+     "image": "assets/capsules/kawaii.webp",
+     "color": "#c361d8",
+     "price": 179
+    },
+    {
+     "name": "Panic Stop",
+     "image": "assets/capsules/panic-stop.webp",
+     "color": "#d87c61",
+     "price": 229
+    },
+    {
+     "name": "Mystic Eye",
+     "image": "assets/capsules/mystic-eye.webp",
+     "color": "#af61d8",
+     "price": 299
+    },
+    {
+     "name": "Holo Burst",
+     "image": "assets/capsules/holo-burst.webp",
+     "color": "#d8618f",
+     "price": 399
+    },
+    {
+     "name": "Team Trophy",
+     "image": "assets/capsules/team-trophy.webp",
+     "color": "#618bd8",
+     "price": 499
+    },
+    {
+     "name": "Stained Glass",
+     "image": "assets/capsules/stained-glass.webp",
+     "color": "#d89761",
+     "price": 649
+    },
+    {
+     "name": "Gold Coins",
+     "image": "assets/capsules/gold-coins.webp",
+     "color": "#d88661",
+     "price": 799
+    },
+    {
+     "name": "Golden Rooster",
+     "image": "assets/capsules/golden-rooster.webp",
+     "color": "#d89532",
+     "price": 999
+    }
+   ]
+  },
+  {
    "name": "Dark Fantasy",
    "showTitle": true,
    "cases": [

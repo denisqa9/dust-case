@@ -83,6 +83,24 @@ async function initDb() {
     }
     console.log('Cases seeded');
   }
+  /* packs added to the seed after the database already existed: insert once, right after the preceding seed pack */
+  const seedNow = readSeed();
+  for (const name of ['Capsules']) {
+    const si = seedNow.packs.findIndex((p) => p.name === name);
+    if (si < 0 || (await pool.query('SELECT 1 FROM case_packs WHERE name=$1', [name])).rowCount) continue;
+    const done = (await pool.query(`SELECT value FROM settings WHERE key='seed_migrated'`)).rows[0];
+    const list = done ? JSON.parse(done.value) : [];
+    if (list.includes(name)) continue;
+    const prev = si > 0 ? (await pool.query('SELECT sort FROM case_packs WHERE name=$1', [seedNow.packs[si - 1].name])).rows[0] : null;
+    const at = prev ? prev.sort + 1 : 0;
+    await pool.query('UPDATE case_packs SET sort = sort + 1 WHERE sort >= $1', [at]);
+    const sp = seedNow.packs[si];
+    const pid = (await pool.query('INSERT INTO case_packs (name, show_title, sort) VALUES ($1,$2,$3) RETURNING id', [sp.name, sp.showTitle, at])).rows[0].id;
+    for (const c of sp.cases) await pool.query('INSERT INTO cases (pack_id, name, price, color, image) VALUES ($1,$2,$3,$4,$5)', [pid, c.name, c.price, c.color, c.image]);
+    list.push(name);
+    await pool.query(`INSERT INTO settings (key, value) VALUES ('seed_migrated', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify(list)]);
+    console.log('Seed pack added:', name);
+  }
   console.log('Database ready');
 }
 
