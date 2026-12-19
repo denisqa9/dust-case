@@ -527,6 +527,72 @@
      "price": 299
     }
    ]
+  },
+  {
+   "name": "Anime",
+   "showTitle": true,
+   "cases": [
+    {
+     "name": "Lucky Charm",
+     "image": "assets/anime/lucky-charm.webp",
+     "color": "#d86859",
+     "price": 500
+    },
+    {
+     "name": "Arcane Scholar",
+     "image": "assets/anime/arcane-scholar.webp",
+     "color": "#c561d8",
+     "price": 700
+    },
+    {
+     "name": "Elf Mage",
+     "image": "assets/anime/elf-mage.webp",
+     "color": "#d86261",
+     "price": 900
+    },
+    {
+     "name": "Crimson Sage",
+     "image": "assets/anime/crimson-sage.webp",
+     "color": "#d83d60",
+     "price": 1100
+    },
+    {
+     "name": "Hero Surge",
+     "image": "assets/anime/hero-surge.webp",
+     "color": "#54d8c7",
+     "price": 1400
+    },
+    {
+     "name": "Demon Grimoire",
+     "image": "assets/anime/demon-grimoire.webp",
+     "color": "#d8434e",
+     "price": 1500
+    },
+    {
+     "name": "Thunder Oni",
+     "image": "assets/anime/thunder-oni.webp",
+     "color": "#49cfd8",
+     "price": 1700
+    },
+    {
+     "name": "Cursed Eye",
+     "image": "assets/anime/cursed-eye.webp",
+     "color": "#d861b3",
+     "price": 1900
+    },
+    {
+     "name": "Flame Reaper",
+     "image": "assets/anime/flame-reaper.webp",
+     "color": "#d87b52",
+     "price": 2000
+    },
+    {
+     "name": "Wanted Pirate",
+     "image": "assets/anime/wanted-pirate.webp",
+     "color": "#d86192",
+     "price": 2200
+    }
+   ]
   }
  ]
 }

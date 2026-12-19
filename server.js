@@ -85,7 +85,7 @@ async function initDb() {
   }
   /* packs added to the seed after the database already existed: insert once, right after the preceding seed pack */
   const seedNow = readSeed();
-  for (const name of ['Capsules']) {
+  for (const name of ['Capsules', 'Anime']) {
     const si = seedNow.packs.findIndex((p) => p.name === name);
     if (si < 0 || (await pool.query('SELECT 1 FROM case_packs WHERE name=$1', [name])).rowCount) continue;
     const done = (await pool.query(`SELECT value FROM settings WHERE key='seed_migrated'`)).rows[0];
