@@ -384,7 +384,10 @@
   /* footer */
   main { min-height: 72vh; }
   .foot { margin-top: 40px; padding: 34px 24px 40px; background: rgba(14,16,19,.82); border-top: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-align: center; }
-  .foot-in { max-width: 980px; margin: 0 auto; }
+  .foot { position: relative; overflow: hidden; min-height: 470px; }
+  .foot::after { content: ""; position: absolute; right: max(0px, calc((100% - 1500px) / 2)); bottom: 0; width: 420px; height: 100%; max-height: 470px; background: url(assets/footer-agent.webp) right bottom / contain no-repeat; opacity: .55; pointer-events: none; }
+  .foot-in { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; }
+  @media (max-width: 1100px) { .foot::after { opacity: .22; } }
   .foot h3 { margin: 0 0 6px; font: 500 20px Oswald, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
   .foot .sub { color: rgba(255,255,255,.55); font-size: 13px; }
   .foot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 26px; }
