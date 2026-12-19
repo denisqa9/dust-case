@@ -193,6 +193,8 @@
   .fc { display: flex; flex-direction: column; align-items: center; padding: 14px 12px 16px; border-radius: 10px; cursor: pointer; text-decoration: none; color: #fff;
     background: linear-gradient(180deg, rgba(110,115,150,.32), rgba(80,85,120,.32)); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15);
     border: 1px solid rgba(255,255,255,.12); border-bottom: 3px solid var(--c); transition: transform .18s, border-color .18s; }
+  .fc:focus, .fc:focus-visible, .fc:active { outline: none; }
+  .fc { -webkit-tap-highlight-color: transparent; }
   .fc:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.28); border-bottom-color: var(--c); }
   .fc img { width: 100%; max-width: 230px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
   .fc b { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 20px; letter-spacing: .5px; text-transform: uppercase; margin-top: 4px; }
@@ -379,6 +381,21 @@
   .cs-go { display: inline-flex; align-items: center; gap: 10px; min-width: 260px; justify-content: center; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 19px; letter-spacing: 1px; text-transform: uppercase; color: #fff; padding: 13px 26px; cursor: pointer; background: linear-gradient(180deg, #2fae7b, #1d7d57); border: 1px solid #4fd6a0; box-shadow: inset 0 0 16px rgba(120,245,190,.35); }
   .cs-go:hover:not(:disabled) { filter: brightness(1.1); } .cs-go:disabled { background: #26292d; border-color: rgba(255,255,255,.1); box-shadow: none; color: #7d8389; cursor: not-allowed; }
   .cs-go img { width: 18px; height: 18px; }
+  /* footer */
+  main { min-height: 72vh; }
+  .foot { margin-top: 40px; padding: 34px 24px 40px; background: rgba(14,16,19,.82); border-top: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-align: center; }
+  .foot-in { max-width: 980px; margin: 0 auto; }
+  .foot h3 { margin: 0 0 6px; font: 500 20px Oswald, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
+  .foot .sub { color: rgba(255,255,255,.55); font-size: 13px; }
+  .foot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 26px; }
+  .foot nav a { color: rgba(255,255,255,.6); font-size: 13px; text-decoration: none; } .foot nav a:hover { color: #8ff5c8; }
+  .foot hr { border: 0; border-top: 1px solid rgba(255,255,255,.09); margin: 0 0 24px; }
+  .foot h4 { margin: 0 0 20px; font-size: 16px; font-weight: 700; color: #fff; }
+  .foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 34px; text-align: center; }
+  .foot-grid b { display: block; font-size: 13px; color: #fff; margin-bottom: 6px; }
+  .foot-grid p { margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,.5); }
+  .foot-bot { margin-top: 28px; font-size: 12px; color: rgba(255,255,255,.4); }
+  @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
   .free.more { margin-top: 0; } .pack + .pack { margin-top: 60px; }
   .ph { max-width: 1280px; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #6ec6f2, rgba(110,198,242,0) 80%) 1; }
   .ph h2 { font-size: 30px; font-weight: 400; letter-spacing: .3px; text-shadow: none; }
@@ -492,6 +509,22 @@
   </div></section>
   <section class="page" id="page-contracts"></section>
 </main>
+<footer class="foot"><div class="foot-in">
+  <h3>Dust Case</h3>
+  <div class="sub">Кейсы, апгрейды и контракты по Counter-Strike 2</div>
+  <nav><a href="#" data-soon>Пользовательское соглашение</a><a href="#" data-soon>Контакты</a><a href="#" data-soon>Политика конфиденциальности</a><a href="#" data-soon>Политика использования файлов cookie</a></nav>
+  <hr>
+  <h4>Играйте ответственно</h4>
+  <div class="foot-grid">
+    <div><b>Только для взрослых (18+)</b><p>Доступ к сайту разрешён только совершеннолетним пользователям. Мы не допускаем регистрацию лиц младше 18 лет.</p></div>
+    <div><b>Ответственная игра</b><p>Играйте ради удовольствия и никогда не тратьте больше, чем можете себе позволить. Если игра перестаёт приносить радость, сделайте паузу.</p></div>
+    <div><b>Виртуальные предметы</b><p>Скины, кейсы и токены на сайте являются виртуальными предметами и внутренней валютой платформы.</p></div>
+    <div><b>Не связаны с Valve</b><p>Dust Case не аффилирован с Valve Corporation. Counter-Strike, CS2 и изображения предметов принадлежат их правообладателям.</p></div>
+    <div><b>Вход через Steam</b><p>Мы используем официальную авторизацию Steam и никогда не запрашиваем ваш пароль от аккаунта.</p></div>
+    <div><b>Поддержка</b><p>Остались вопросы или нашли ошибку? Напишите нам через раздел «Контакты».</p></div>
+  </div>
+  <div class="foot-bot">© 2026 Dust Case. Все права защищены.</div>
+</div></footer>
 <script>
 
   /* Pixel squares behind the active nav tab */
@@ -913,6 +946,8 @@
     $('pfApply').addEventListener('click', function () { say($('pfCode').value.trim() ? 'Купоны пока не принимаются' : 'Введите код купона'); });
     $('pfTop').addEventListener('click', function () { say('Пополнение баланса скоро будет доступно'); });
   })();
+
+  document.querySelectorAll('.foot [data-soon]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
 
   /* case opening scene */
   (function () {
