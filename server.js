@@ -724,6 +724,7 @@ app.get('/api/live', (req, res) => {
 
 app.get('/', (req, res) => { res.set('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'index.html')); });
 app.get('/scenes', (req, res) => { res.set('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'scenes.html')); });
+app.get('/logos', (req, res) => { res.set('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'logos.html')); });
 app.get('/logos.html', (req, res) => res.sendFile(path.join(__dirname, 'logos.html')));
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: 0, etag: true }));
 
