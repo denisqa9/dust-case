@@ -55,6 +55,7 @@
     font-family: "Big Shoulders Display", "Oswald", sans-serif; font-weight: 900;
     font-size: 32px; line-height: 1; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
   }
+  .logo-img { height: 62px; width: auto; display: block; }
   .logo .knife { display: inline-block; height: 1.3em; width: auto; vertical-align: -0.28em; margin: 0 3.5px 0 .02em; }
 
   .nav { display: flex; align-items: center; }
@@ -129,15 +130,12 @@
     background: rgba(13,13,15,.45); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px);
     transition: opacity .6s ease, visibility .6s ease; }
   #loader.done { opacity: 0; visibility: hidden; }
-  .ld-logo { position: relative; font-family: "Big Shoulders Display", "Oswald", sans-serif; font-weight: 900;
-    font-size: 36px; line-height: 1; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; user-select: none; }
-  .ld-logo .layer { display: inline-flex; align-items: center; }
-  .ld-logo .base { color: rgba(255,255,255,.16); }
-  .ld-logo .base img { opacity: .16; }
+  .ld-logo { position: relative; line-height: 0; user-select: none; }
+  .ld-logo img { height: 150px; width: auto; display: block; }
+  .ld-logo .base { opacity: .16; }
   .ld-logo .fillwrap { position: absolute; left: 0; top: 0; filter: drop-shadow(0 0 12px rgba(255,255,255,.3)); }
-  .ld-logo .fill { color: #fff; clip-path: inset(calc(100% - var(--p, 0%)) 0 0 0); }
-  .ld-logo img { display: inline-block; height: 1.3em; width: auto; vertical-align: -0.28em; margin: 0 4px 0 .02em; }
-  @media (max-width: 600px) { .ld-logo { font-size: 28px; } }
+  .ld-logo .fill { clip-path: inset(calc(100% - var(--p, 0%)) 0 0 0); }
+  @media (max-width: 600px) { .ld-logo img { height: 110px; } }
 
   /* live feed */
   #live { position: relative; z-index: 1; height: 104px; overflow: hidden; display: flex; gap: 4px; padding: 0;
@@ -419,7 +417,7 @@
 </style>
 </head>
 <body class="lv1">
-<div id="loader" aria-hidden="true"><div class="ld-logo"><span class="layer base">Dust Ca<img src="assets/knife.png" alt="">e</span><span class="fillwrap"><span class="layer fill" id="ldFill">Dust Ca<img src="assets/knife.png" alt="">e</span></span></div></div>
+<div id="loader" aria-hidden="true"><div class="ld-logo"><img class="base" src="assets/logo.webp" alt=""><span class="fillwrap"><img class="fill" id="ldFill" src="assets/logo.webp" alt=""></span></div></div>
 <div class="cs" id="cs"><div class="cs-box"><button class="cs-x" type="button" aria-label="Закрыть">×</button>
   <div class="cs-head"><img id="csImg" alt=""><h2 id="csName"></h2></div>
   <div class="cs-stage" id="csStage"><div class="cs-track" id="csTrack"></div><div class="cs-mark"></div>
@@ -430,7 +428,7 @@
   <canvas class="topo" aria-hidden="true"></canvas>
   <div class="top">
     <a class="logo" href="#/cases">
-      <span aria-label="Dust Case">Dust Ca<img class="knife" src="assets/knife.png" alt="">e</span>
+      <img class="logo-img" src="assets/logo.webp" alt="Dust Drop">
     </a>
     <nav class="nav">
       <a href="#/profile" data-page="profile">Инвентарь</a>
