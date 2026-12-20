@@ -353,32 +353,71 @@
   .pf-stack { display: flex; flex-direction: column; gap: 12px; } .pf-mini { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; color: rgba(255,255,255,.75); font-size: 13px; } .pf-mini b { font-size: 16px; color: #fff; display: flex; align-items: center; gap: 8px; }
   .pf-up { width: 20px; height: 20px; background: url(assets/icons/cases.svg) center / contain no-repeat; display: inline-block; }
   @media (max-width: 1000px) { .pf-grid { grid-template-columns: 1fr; } }
-  /* case opening scene (classic roulette) */
-  .cs { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(6,7,9,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .cs.open { display: flex; }
-  .cs-box { position: relative; width: min(1100px, 94vw); background: rgba(24,27,31,.94); border: 1px solid rgba(255,255,255,.1); padding: 22px 0 26px; text-align: center; }
-  .cs-x { position: absolute; right: 12px; top: 8px; background: none; border: 0; color: rgba(255,255,255,.6); font-size: 30px; line-height: 1; cursor: pointer; } .cs-x:hover { color: #fff; }
-  .cs-head { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .cs-head img { height: 130px; width: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.5)); }
-  .cs-head h2 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 400; font-size: 30px; letter-spacing: .5px; text-transform: uppercase; }
-  .cs-stage { position: relative; height: 190px; margin: 18px 0 20px; background: rgba(0,0,0,.35); border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); overflow: hidden; }
-  .cs-track { position: absolute; left: 0; top: 0; display: flex; will-change: transform; }
-  .cs-it { position: relative; flex: none; width: 150px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; background: linear-gradient(180deg, rgba(150,150,150,.26), rgba(60,62,66,.7)); border-bottom: 5px solid var(--c, #888); overflow: hidden; transition: opacity .5s, transform .4s, box-shadow .4s; }
-  .cs-it img { max-width: 92%; max-height: 62%; object-fit: contain; pointer-events: none; }
-  .cs-it b { font-size: 11px; font-weight: 600; color: #cfd3d8; margin-top: 4px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cs-it.hit { transform: scale(1.08); z-index: 3; box-shadow: 0 0 36px var(--c); } .cs-it.dim { opacity: .28; }
-  .cs-mark { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #3fe0a0; box-shadow: 0 0 14px #3fe0a0; z-index: 5; }
-  .cs-mark::before, .cs-mark::after { content: ""; position: absolute; left: -7px; border: 8px solid transparent; }
-  .cs-mark::before { top: 0; border-top-color: #3fe0a0; } .cs-mark::after { bottom: 0; border-bottom-color: #3fe0a0; }
-  .cs-res { position: absolute; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center; gap: 22px; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 40%, rgba(10,11,13,.95)), rgba(10,11,13,.96) 75%); animation: csin .45s ease-out; }
-  .cs-res.show { display: flex; } @keyframes csin { from { opacity: 0; transform: scale(.96); } }
-  .cs-res img { height: 150px; filter: drop-shadow(0 0 24px var(--c)); animation: cspop .6s cubic-bezier(.2,1.4,.4,1); } @keyframes cspop { from { transform: scale(.4) rotate(-10deg); opacity: 0; } }
-  .cs-res h4 { margin: 0; font: 500 26px Oswald, sans-serif; letter-spacing: .6px; text-transform: uppercase; text-align: left; }
-  .cs-res small { display: block; margin-top: 4px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--c); filter: brightness(1.3); text-align: left; }
-  .cs-act { display: flex; justify-content: center; gap: 10px; }
-  .cs-go { display: inline-flex; align-items: center; gap: 10px; min-width: 260px; justify-content: center; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 19px; letter-spacing: 1px; text-transform: uppercase; color: #fff; padding: 13px 26px; cursor: pointer; background: linear-gradient(180deg, #2fae7b, #1d7d57); border: 1px solid #4fd6a0; box-shadow: inset 0 0 16px rgba(120,245,190,.35); }
-  .cs-go:hover:not(:disabled) { filter: brightness(1.1); } .cs-go:disabled { background: #26292d; border-color: rgba(255,255,255,.1); box-shadow: none; color: #7d8389; cursor: not-allowed; }
-  .cs-go img { width: 18px; height: 18px; }
+  /* case page: full-screen scene */
+  .cs { position: fixed; inset: 0; z-index: 1000; display: none; background: #0c0e12; color: #fff; --c: #9db4d2; overflow: hidden; }
+  .cs.open { display: block; animation: csfade .35s ease; } @keyframes csfade { from { opacity: 0; } }
+  .cs-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 30%, color-mix(in srgb, var(--c) 34%, transparent), transparent 70%), radial-gradient(ellipse 120% 60% at 50% 110%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%), linear-gradient(#0b0d11, #14181e); }
+  .cs-bg::before { content: ""; position: absolute; inset: -12%; background: var(--bgimg) 50% 22% / 62% auto no-repeat; filter: blur(64px) saturate(1.6); opacity: .5; }
+  .cs-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0,0,0,.55) 100%); }
+  .cs-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  .cs-top { position: absolute; left: 0; right: 0; top: 0; z-index: 6; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; background: linear-gradient(rgba(8,9,12,.75), transparent); }
+  .cs-top button { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); color: #fff; font: 500 14px Oswald, sans-serif; letter-spacing: .6px; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); }
+  .cs-top button:hover { background: rgba(255,255,255,.15); } .cs-top svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cs-logo { position: absolute; left: 50%; top: 10px; height: 44px; width: auto; transform: translateX(-50%); }
+  .cs-snd.mute { opacity: .55; }
+  .cs-scroll { position: absolute; inset: 0; overflow-y: auto; z-index: 4; padding-top: 64px; }
+  .cs-hero { position: relative; min-height: 640px; display: flex; flex-direction: column; align-items: center; padding-top: 18px; }
+  .cs-casewrap { position: relative; height: 290px; display: flex; justify-content: center; transition: opacity .5s ease, transform .6s cubic-bezier(.5,0,.2,1); }
+  .cs-case { position: relative; z-index: 1; height: 100%; width: auto; filter: drop-shadow(0 26px 30px rgba(0,0,0,.55)); animation: csfloat 5s ease-in-out infinite; }
+  @keyframes csfloat { 50% { transform: translateY(-12px); } }
+  .cs-glow { position: absolute; left: 50%; top: 52%; width: 520px; height: 360px; margin: -180px 0 0 -260px; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 55%, transparent), transparent); animation: csglow 3.5s ease-in-out infinite; }
+  @keyframes csglow { 50% { opacity: .55; transform: scale(1.12); } }
+  .cs-hero h2 { margin: 14px 0 0; font: 500 38px Oswald, sans-serif; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0,0,0,.6); transition: opacity .4s; }
+  .cs-panel { position: relative; margin-top: 18px; width: min(430px, 92vw); padding: 16px 18px 18px; text-align: center; background: linear-gradient(rgba(30,34,40,.62), rgba(18,20,24,.72)); border: 1px solid color-mix(in srgb, var(--c) 40%, rgba(255,255,255,.12)); backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 0 40px color-mix(in srgb, var(--c) 18%, transparent); transition: opacity .35s, transform .35s; }
+  .cs-msg { min-height: 18px; margin-bottom: 10px; font-size: 13px; color: #b6bcc4; }
+  .cs-row { display: flex; gap: 10px; justify-content: center; }
+  .cs-go { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; font: 600 21px Oswald, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #fff; cursor: pointer; background: linear-gradient(180deg, #2fbf86, #1b8b5f); border: 1px solid #54e3a8; box-shadow: inset 0 0 18px rgba(120,255,200,.25), 0 6px 22px rgba(30,200,130,.25); transition: filter .15s, transform .15s; }
+  .cs-go:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+  .cs-go:disabled { background: #2a2d32; border-color: rgba(255,255,255,.1); box-shadow: none; color: #8b9199; cursor: default; }
+  .cs-go img { width: 20px; height: 20px; }
+  .cs-tb { width: 52px; height: 52px; display: grid; place-items: center; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #9aa1a9; cursor: pointer; }
+  .cs-tb svg { width: 22px; height: 22px; fill: currentColor; } .cs-tb.on { color: #ffd34d; border-color: #ffd34d; background: rgba(255,211,77,.12); box-shadow: 0 0 18px rgba(255,211,77,.25); }
+  .cs-roll { position: absolute; left: 0; right: 0; top: 150px; height: 220px; opacity: 0; pointer-events: none; transition: opacity .5s; background: linear-gradient(90deg, transparent, rgba(8,10,13,.72) 12%, rgba(8,10,13,.72) 88%, transparent); border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .cs-track { position: absolute; left: 0; top: 10px; display: flex; gap: 8px; will-change: transform; }
+  .cs-it { position: relative; flex: none; width: 160px; height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, rgba(255,255,255,.07), color-mix(in srgb, var(--c) 22%, rgba(20,22,26,.9))); border-bottom: 3px solid var(--c); transition: transform .4s, opacity .4s, box-shadow .4s; }
+  .cs-it img { max-width: 88%; max-height: 60%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+  .cs-it b { margin-top: 8px; padding: 0 6px; max-width: 100%; font: 600 12px Montserrat, Arial, sans-serif; color: #dfe3e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cs-it.hit { transform: scale(1.1); z-index: 3; box-shadow: 0 0 44px var(--c); } .cs-it.dim { opacity: .22; }
+  .cs-beam { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: linear-gradient(transparent, #7dffc4 18%, #7dffc4 82%, transparent); box-shadow: 0 0 22px 3px rgba(80,255,180,.55); z-index: 5; }
+  .cs.rolling .cs-roll, .cs.revealed .cs-roll { opacity: 1; }
+  .cs.rolling .cs-casewrap, .cs.revealed .cs-casewrap { opacity: 0; transform: translateY(-40px) scale(.7); pointer-events: none; }
+  .cs.rolling .cs-panel, .cs.revealed .cs-panel, .cs.charging .cs-panel { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  .cs.rolling h2 { opacity: .0; }
+  .cs.charging .cs-case { animation: csshake .12s linear infinite; } .cs.charging .cs-glow { animation: cscharge 1.3s ease-in forwards; }
+  @keyframes csshake { 0% { transform: translate(-3px, 2px) rotate(-1.2deg); } 50% { transform: translate(3px, -2px) rotate(1.2deg); } 100% { transform: translate(-3px, 2px) rotate(-1.2deg); } }
+  @keyframes cscharge { to { transform: scale(2.2); opacity: 1; } }
+  .cs-flash { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 38%, #fff, color-mix(in srgb, var(--c) 70%, #fff) 25%, transparent 65%); }
+  .cs-flash.go { animation: csflash .7s ease-out; } @keyframes csflash { 0% { opacity: .95; } 100% { opacity: 0; } }
+  .cs-res { position: absolute; inset: 0; z-index: 6; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(ellipse at 50% 45%, rgba(6,8,11,.55), rgba(6,8,11,.88)); }
+  .cs.revealed .cs-res { display: flex; animation: csfade .45s ease; }
+  .cs-rays { position: absolute; left: 50%; top: 40%; width: 760px; height: 760px; margin: -380px 0 0 -380px; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rc) 38%, transparent) 0 8deg, transparent 8deg 22deg); -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); animation: csspin 24s linear infinite; }
+  @keyframes csspin { to { transform: rotate(360deg); } }
+  .cs-rimg { position: relative; height: 230px; max-width: 80vw; object-fit: contain; filter: drop-shadow(0 0 34px var(--rc)) drop-shadow(0 14px 18px rgba(0,0,0,.6)); animation: cspop .7s cubic-bezier(.2,1.5,.4,1); } @keyframes cspop { from { transform: scale(.2) rotate(-8deg); opacity: 0; } }
+  .cs-rname { position: relative; margin: 12px 0 0; font: 500 30px Oswald, sans-serif; letter-spacing: .8px; text-transform: uppercase; }
+  .cs-rrar { position: relative; margin-top: 4px; font: 700 13px Montserrat, Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--rc); filter: brightness(1.3); }
+  .cs-rbtn { position: relative; display: flex; gap: 10px; margin-top: 22px; }
+  .cs-rbtn button { height: 46px; padding: 0 26px; font: 600 17px Oswald, sans-serif; letter-spacing: .8px; text-transform: uppercase; color: #fff; cursor: pointer; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); }
+  .cs-rbtn button.main { background: linear-gradient(180deg, #2fbf86, #1b8b5f); border-color: #54e3a8; }
+  .cs-demo { position: relative; margin-top: 14px; font-size: 12px; color: #7e858d; }
+  .cs-items { position: relative; max-width: 1180px; margin: 10px auto 0; padding: 0 20px 60px; }
+  .cs-items h3 { margin: 0 0 14px; font: 500 22px Oswald, sans-serif; letter-spacing: 1px; text-transform: uppercase; text-align: center; color: #d9dde2; }
+  .cs-items h3::before, .cs-items h3::after { content: ""; display: inline-block; width: 60px; height: 1px; margin: 0 14px; vertical-align: middle; background: rgba(255,255,255,.2); }
+  .cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
+  .cs-gi { position: relative; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03)); border-bottom: 3px solid var(--c); backdrop-filter: blur(6px); transition: transform .2s, background .2s; }
+  .cs-gi:hover { transform: translateY(-4px); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 28%, transparent), rgba(255,255,255,.04)); }
+  .cs-gi img { max-width: 80%; max-height: 62%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+  .cs-gi b { margin-top: 8px; padding: 0 8px; max-width: 100%; font: 600 12px Montserrat, Arial, sans-serif; color: #dfe3e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 700px) { .cs-hero h2 { font-size: 28px; } .cs-logo { display: none; } }
   /* footer */
   main { min-height: 72vh; }
   .foot { margin-top: 24px; padding: 34px 24px 40px; border-top: 1px solid rgba(255,255,255,.1); text-align: center; }
@@ -418,11 +457,22 @@
 </head>
 <body class="lv1">
 <div id="loader" aria-hidden="true"><div class="ld-logo"><img class="base" src="assets/logo.svg" alt=""><span class="fillwrap"><img class="fill" id="ldFill" src="assets/logo.svg" alt=""></span></div></div>
-<div class="cs" id="cs"><div class="cs-box"><button class="cs-x" type="button" aria-label="Закрыть">×</button>
-  <div class="cs-head"><img id="csImg" alt=""><h2 id="csName"></h2></div>
-  <div class="cs-stage" id="csStage"><div class="cs-track" id="csTrack"></div><div class="cs-mark"></div>
-    <div class="cs-res" id="csRes"><img id="csRimg" alt=""><div><h4 id="csRname"></h4><small id="csRrar"></small></div></div></div>
-  <div class="cs-act"><button class="cs-go" id="csGo" type="button"></button></div></div></div>
+<div class="cs" id="cs">
+  <div class="cs-bg" id="csBg"></div><canvas class="cs-fx" id="csFx"></canvas>
+  <div class="cs-top"><button type="button" id="csBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Назад к кейсам</button><img class="cs-logo" src="assets/logo.svg" alt=""><button type="button" class="cs-snd" id="csSnd" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
+  <div class="cs-scroll" id="csScroll">
+    <section class="cs-hero" id="csHero">
+      <div class="cs-casewrap"><div class="cs-glow"></div><img id="csImg" class="cs-case" alt=""></div>
+      <h2 id="csName"></h2>
+      <div class="cs-panel"><div class="cs-msg" id="csMsg"></div><div class="cs-row"><button class="cs-go" id="csGo" type="button"></button><button class="cs-tb" id="csTb" type="button" title="Быстрое открытие" aria-label="Быстрое открытие"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></button></div></div>
+      <div class="cs-roll" id="csRoll"><div class="cs-track" id="csTrack"></div><div class="cs-beam"></div></div>
+      <div class="cs-flash" id="csFlash"></div>
+      <div class="cs-res" id="csRes"><div class="cs-rays"></div><img class="cs-rimg" id="csRimg" alt=""><h3 class="cs-rname" id="csRname"></h3><div class="cs-rrar" id="csRrar"></div>
+        <div class="cs-rbtn"><button type="button" class="main" id="csAgain">Открыть ещё раз</button><button type="button" id="csClose">К кейсам</button></div><div class="cs-demo">Демо: предмет не добавляется в инвентарь, баланс не списывается</div></div>
+    </section>
+    <section class="cs-items"><h3>Содержимое кейса</h3><div class="cs-grid" id="csGrid"></div></section>
+  </div>
+</div>
 <div id="live" aria-label="Живая лента"></div>
 <header class="header">
   <canvas class="topo" aria-hidden="true"></canvas>
@@ -952,12 +1002,16 @@
 
   document.querySelectorAll('.foot [data-soon]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
 
-  /* case opening scene */
+  /* case page / opening scene */
   (function () {
-    var box = document.getElementById('cs'), track = document.getElementById('csTrack'), stage = document.getElementById('csStage'),
-        res = document.getElementById('csRes'), go = document.getElementById('csGo'), cur = null, pool = null, busy = false, AC = null;
+    var $ = function (i) { return document.getElementById(i); };
+    var box = $('cs'), track = $('csTrack'), roll = $('csRoll'), res = $('csRes'), go = $('csGo'), tb = $('csTb'), fx = $('csFx'), ctx = fx.getContext('2d'),
+        cur = null, pool = null, items = [], busy = false, turbo = false, muted = false, AC = null, parts = [], raf = 0, CW = 160, GAP = 8;
+    try { turbo = localStorage.getItem('dcTurbo') === '1'; muted = localStorage.getItem('dcMute') === '1'; } catch (e) {}
+    function sync() { tb.classList.toggle('on', turbo); $('csSnd').classList.toggle('mute', muted); }
     function tone(f, d, type, vol, slide) {
-      try { AC = AC || new (window.AudioContext || window.AudioContext)(); } catch (e) { return; }
+      if (muted) return;
+      try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
       var o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, AC.currentTime);
       if (slide) o.frequency.exponentialRampToValueAtTime(slide, AC.currentTime + d);
       g.gain.setValueAtTime(vol || .06, AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d);
@@ -970,59 +1024,107 @@
       return Promise.all([fetch('/api/live?count=40'), fetch('/api/live?count=40')].map(function (p) { return p.then(function (r) { return r.json(); }); }))
         .then(function (r) { var seen = {}; pool = r[0].drops.concat(r[1].drops).filter(function (d) { if (seen[d.id] || !/^https:\/\//.test(d.image)) return false; seen[d.id] = 1; return true; }); return pool; });
     }
-    function pick(t) { var l = pool.filter(function (x) { return tier(x) === t; }); return (l.length ? l : pool)[Math.floor(Math.random() * (l.length || pool.length))]; }
-    function rnd() { return pool[Math.floor(Math.random() * pool.length)]; }
-    function winner() { var r = Math.random(); return pick(r < .62 ? 0 : r < .84 ? 1 : r < .95 ? 2 : 3); }
+    function seeded(str) { var h = 1779033703 ^ str.length; for (var i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return function () { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+    function buildItems() {
+      var r = seeded(cur.name || 'x'), a = pool.slice();
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+      items = a.slice(0, 18).sort(function (x, y) { return tier(y) - tier(x); });
+    }
+    function rnd() { return items[Math.floor(Math.random() * items.length)]; }
+    function winner() {
+      var r = Math.random(), t = r < .62 ? 0 : r < .84 ? 1 : r < .95 ? 2 : 3, l = items.filter(function (x) { return tier(x) === t; });
+      if (!l.length) l = items.filter(function (x) { return tier(x) <= t; });
+      return (l.length ? l : items)[Math.floor(Math.random() * (l.length || items.length))];
+    }
     function card(it) {
       var e = document.createElement('div'); e.className = 'cs-it'; e.style.setProperty('--c', it.color);
       var i = document.createElement('img'); i.src = it.image; i.referrerPolicy = 'no-referrer'; i.alt = ''; e.appendChild(i);
       var b = document.createElement('b'); b.textContent = it.name; e.appendChild(b); return e;
     }
+    function grid() {
+      var g = $('csGrid'); g.textContent = '';
+      items.forEach(function (it) {
+        var e = document.createElement('div'); e.className = 'cs-gi'; e.style.setProperty('--c', it.color); e.title = it.full || it.name;
+        var i = document.createElement('img'); i.src = it.image; i.referrerPolicy = 'no-referrer'; i.alt = ''; i.loading = 'lazy'; e.appendChild(i);
+        var b = document.createElement('b'); b.textContent = it.name; e.appendChild(b); g.appendChild(e);
+      });
+    }
     function setBtn() {
       var logged = document.body.classList.contains('authed');
-      go.textContent = ''; go.disabled = busy || !logged;
+      go.textContent = ''; go.disabled = busy || !logged || !items.length;
+      $('csMsg').textContent = logged ? (turbo ? 'Быстрое открытие включено' : 'Нажмите, чтобы открыть кейс') : 'Войдите через Steam, чтобы открывать кейсы';
       if (!logged) { go.textContent = 'Войдите, чтобы открыть'; return; }
-      go.appendChild(document.createTextNode(busy ? 'Открываем…' : 'Открыть кейс'));
+      go.appendChild(document.createTextNode(busy ? 'Открываем…' : 'Открыть за'));
       if (!busy && cur && cur.price) { var im = document.createElement('img'); im.src = 'assets/icons/coin-green.svg'; im.alt = ''; go.appendChild(im); go.appendChild(document.createTextNode(String(cur.price))); }
     }
-    function idle() {
-      track.textContent = ''; track.style.transform = 'translateX(0)'; res.classList.remove('show');
-      var w = stage.clientWidth, n = Math.ceil(w / 150) + 2;
-      if (!pool) return;
-      for (var i = 0; i < n; i++) track.appendChild(card(rnd()));
-      track.style.transform = 'translateX(' + (-(150 / 2)) + 'px)';
+    /* particles */
+    function size() { fx.width = innerWidth; fx.height = innerHeight; }
+    function ambient() { parts = []; for (var i = 0; i < 70; i++) parts.push({ x: Math.random() * fx.width, y: Math.random() * fx.height, vx: (Math.random() - .5) * .25, vy: -.15 - Math.random() * .4, r: .8 + Math.random() * 2, a: .15 + Math.random() * .4, amb: 1 }); }
+    function burst(col) {
+      var cx = fx.width / 2, cy = fx.height * .42;
+      for (var i = 0; i < 150; i++) { var an = Math.random() * 6.283, sp = 2 + Math.random() * 9; parts.push({ x: cx, y: cy, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 2, r: 1.5 + Math.random() * 3.5, a: 1, col: col, life: 1 }); }
+    }
+    function loop() {
+      if (!box.classList.contains('open')) { raf = 0; return; }
+      ctx.clearRect(0, 0, fx.width, fx.height);
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i];
+        if (p.amb) { p.x += p.vx; p.y += p.vy; if (p.y < -5) { p.y = fx.height + 5; p.x = Math.random() * fx.width; } ctx.fillStyle = 'rgba(255,240,215,' + p.a + ')'; }
+        else { p.x += p.vx; p.y += p.vy; p.vy += .22; p.vx *= .985; p.life -= .012; if (p.life <= 0) { parts.splice(i, 1); continue; } ctx.globalAlpha = p.life; ctx.fillStyle = p.col; }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+      }
+      raf = requestAnimationFrame(loop);
+    }
+    function idleTrack() {
+      track.textContent = ''; track.style.transform = 'translateX(0)';
+      var n = Math.ceil(roll.clientWidth / (CW + GAP)) + 3; for (var i = 0; i < n; i++) track.appendChild(card(rnd()));
     }
     function spin() {
-      if (busy || !pool || !document.body.classList.contains('authed')) return;
-      busy = true; setBtn(); res.classList.remove('show'); track.textContent = '';
-      var win = winner(), N = 64, wi = 54, cards = [], W = stage.clientWidth;
-      for (var i = 0; i < N; i++) { var c = card(i === wi ? win : rnd()); cards.push(c); track.appendChild(c); }
-      var target = wi * 150 + 75 - W / 2 + (Math.random() - .5) * 70, last = -1, t0 = performance.now(), D = 5600;
-      (function f(t) {
-        var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 4), x = target * e;
-        track.style.transform = 'translateX(' + (-x) + 'px)';
-        var idx = Math.floor((x + W / 2) / 150); if (idx !== last) { last = idx; tone(900 + k * 500, .035, 'square', .04); }
-        if (k < 1) { if (box.classList.contains('open')) requestAnimationFrame(f); else busy = false; return; }
-        cards.forEach(function (c, i) { c.classList.add(i === wi ? 'hit' : 'dim'); });
-        setTimeout(function () {
-          res.style.setProperty('--c', win.color);
-          var im = document.getElementById('csRimg'); im.src = win.image; im.referrerPolicy = 'no-referrer';
-          document.getElementById('csRname').textContent = win.full || win.name; document.getElementById('csRrar').textContent = TN[tier(win)];
-          res.classList.add('show'); [0, 4, 7, 12].slice(0, 2 + tier(win)).forEach(function (s, i) { setTimeout(function () { tone(520 * Math.pow(2, s / 12), .5, 'triangle', .09); }, i * 90); });
-          busy = false; setBtn(); go.firstChild.nodeValue = 'Открыть ещё раз';
-        }, 600);
-      })(t0);
+      if (busy || !items.length || !document.body.classList.contains('authed')) return;
+      busy = true; setBtn(); box.classList.remove('revealed');
+      var win = winner(), fast = turbo;
+      function run() {
+        box.classList.remove('charging'); box.classList.add('rolling');
+        var fl = $('csFlash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); tone(180, .5, 'sawtooth', .07, 60);
+        track.textContent = ''; track.style.transform = 'translateX(0)';
+        var N = 62, wi = 52, cards = [], W = roll.clientWidth, STEP = CW + GAP;
+        for (var i = 0; i < N; i++) { var c = card(i === wi ? win : rnd()); cards.push(c); track.appendChild(c); }
+        var target = wi * STEP + CW / 2 - W / 2 + (Math.random() - .5) * (CW * .6), last = -1, t0 = performance.now(), D = fast ? 1900 : 6200;
+        (function f(t) {
+          var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 4), x = target * e;
+          track.style.transform = 'translateX(' + (-x) + 'px)';
+          var idx = Math.floor((x + W / 2) / STEP); if (idx !== last) { last = idx; tone(880 + k * 600, .03, 'square', .035); }
+          if (k < 1) { if (box.classList.contains('open')) requestAnimationFrame(f); else busy = false; return; }
+          cards.forEach(function (c, i) { c.classList.add(i === wi ? 'hit' : 'dim'); });
+          setTimeout(function () {
+            if (!box.classList.contains('open')) { busy = false; return; }
+            box.style.setProperty('--rc', win.color); res.style.setProperty('--rc', win.color);
+            var im = $('csRimg'); im.src = win.image; im.referrerPolicy = 'no-referrer';
+            $('csRname').textContent = win.full || win.name; $('csRrar').textContent = TN[tier(win)];
+            box.classList.add('revealed'); burst(win.color);
+            [0, 4, 7, 12].slice(0, 2 + tier(win)).forEach(function (s, i) { setTimeout(function () { tone(520 * Math.pow(2, s / 12), .5, 'triangle', .09); }, i * 90); });
+            busy = false; setBtn();
+          }, fast ? 350 : 700);
+        })(t0);
+      }
+      if (fast) run(); else { box.classList.add('charging'); tone(70, 1.3, 'sawtooth', .06, 320); setTimeout(function () { if (box.classList.contains('open')) run(); else busy = false; }, 1300); }
     }
-    function close() { box.classList.remove('open'); document.body.style.overflow = ''; busy = false; }
+    function reset() { box.classList.remove('rolling', 'revealed', 'charging'); idleTrack(); }
+    function close() { box.classList.remove('open', 'rolling', 'revealed', 'charging'); document.body.style.overflow = ''; busy = false; }
     window.openCaseScene = function (c) {
-      cur = c; document.getElementById('csImg').src = c.image; document.getElementById('csName').textContent = c.name;
-      box.classList.add('open'); document.body.style.overflow = 'hidden'; busy = false; setBtn(); track.textContent = '';
-      loadPool().then(function () { idle(); setBtn(); });
+      cur = c; $('csImg').src = c.image; $('csName').textContent = c.name;
+      box.style.setProperty('--c', /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#9db4d2'); box.style.setProperty('--bgimg', 'url("' + c.image.replace(/"/g, '') + '")');
+      box.classList.remove('rolling', 'revealed', 'charging'); box.classList.add('open'); document.body.style.overflow = 'hidden'; $('csScroll').scrollTop = 0;
+      busy = false; items = []; setBtn(); sync(); size(); ambient(); if (!raf) raf = requestAnimationFrame(loop);
+      loadPool().then(function () { buildItems(); grid(); idleTrack(); setBtn(); });
     };
     go.addEventListener('click', spin);
-    box.querySelector('.cs-x').addEventListener('click', close);
-    box.addEventListener('mousedown', function (e) { if (e.target === box) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    $('csAgain').addEventListener('click', function () { reset(); setTimeout(spin, 60); });
+    $('csClose').addEventListener('click', close); $('csBack').addEventListener('click', close);
+    tb.addEventListener('click', function () { turbo = !turbo; try { localStorage.setItem('dcTurbo', turbo ? '1' : '0'); } catch (e) {} sync(); setBtn(); });
+    $('csSnd').addEventListener('click', function () { muted = !muted; try { localStorage.setItem('dcMute', muted ? '1' : '0'); } catch (e) {} sync(); });
+    addEventListener('resize', function () { if (box.classList.contains('open')) size(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
   })();
   document.querySelectorAll('.nav a, .chip').forEach(function (a) { a.addEventListener('click', function () { if (a.dataset.page !== 'profile') window.scrollTo(0, 0); }); });
   window.addEventListener('hashchange', route);
